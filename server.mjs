@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { resolve, dirname } from "node:path";
 import { E } from "./engine.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
-const assets=new Set(["index.html","style.css","app.mjs","engine.mjs","rules.mjs","rules-ui.mjs","garden.mjs","garden-ui.mjs","skybox.mjs","worlds.mjs","worlds-ui.mjs","local-room.mjs"]);
+const assets=new Set(["index.html","style.css","app.mjs","engine.mjs","rules.mjs","rules-ui.mjs","garden.mjs","garden-ui.mjs","skybox.mjs","worlds.mjs","worlds-ui.mjs","local-room.mjs","sandbox.mjs","sandbox-ui.mjs","sandbox.css"]);
 const mime=p=>p.endsWith(".mjs")?"text/javascript; charset=utf-8":p.endsWith(".css")?"text/css; charset=utf-8":"text/html; charset=utf-8";
 const token=()=>randomBytes(24).toString("hex");
 const id=()=>randomBytes(8).toString("hex");

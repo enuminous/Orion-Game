@@ -1,0 +1,29 @@
+# Governing sandbox sequence — Beth's correction, 3 December 2026
+
+Attribution: A. Beth Jones / TGS:ATE / ORION, architecture and design. Monolithic LLC, software implementation. The prior Connected Worlds expansion was an implementation prototype made ahead of the approved sequence; it is preserved as inactive work, not a competing canon or approved game progression.
+
+## Governing route
+
+Beth's direct 3 December correction specifies the landing page with summaries of The Ascent, The Orion Chronicles, ORION's Gate, The Playground and Elder's Garden; open the Singularity Room; teach watch, earpiece, glasses and pod in UIAR; then open Orion's Guide to the Galaxy as an encyclopedia; only then release the player into a single tutorial room demonstrating how Kronos and Orion balance into KRION. Elder's Garden is the ancestral tree attached to opening ceremonies and the real game tutorials, outside the sandbox.
+
+## Sources checked
+
+- [Aristotle proposition catalogue](https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code): public catalogue retrieved. RoundThirteen.unsafe_map_only; RoundTwentyFour.helpLevel_step, helpLevel_mono, walkthrough_reached; RoundElevenDeepCrawl.gold_locked_needs_no_pod; RoundSevenRulings.names_unchanged_without_approval. RoundThirteen.gate_needs_garden_and_playground concerns the full platform launch path, not an authorization to place the Garden in the sandbox. Underlying Lean code was not retrieved/replayed.
+- [Starter Sandbox Design, December 2](https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view), fetched again: §3, §5, §6, §9, §11, §12 and §13 give definitions for the current recovered encyclopedia and devices. Its broader sandbox scope is superseded by Beth's direct correction.
+- Orion Chronicles Story Bible, 2 December 2026, §§3a–3d: prior platform and lore definitions. These support summary text, not new playable mechanics.
+
+## Implemented and unresolved
+
+The landing page is an overview; there are no future-world entry buttons. The reducer enforces ordered device introduction, Guide access only after UIAR, and tutorial room access only after the Guide acknowledgment. Players can return to the landing page without forfeiting progress; pause blocks state changes. The Guide is a searchable encyclopedia, not a station gadget. No new game rewards, worlds, biometric access, avatar progression or hardware are implemented in this corrected sandbox. Acknowledging each device and Guide orientation is a minimal interface convention, not a canonical quiz or mandatory mastery system. The content index is not exhaustive. Graphics and layout are technical placeholder choices, not approved art direction. The existing provisional 50/50 numerical meter rule is reused only as a clearly marked demonstration and awaits confirmation against Aristotle. No original proofs are independently replayed.
+
+Outstanding source needs: the exact Aristotle landing-page/Guide source files or export; the canonical UIAR teaching script; the canonical KRION meter equations and tutorial completion rule, if specified. Do not infer or implement unresolved mechanics from silence.
+
+## Source-first development protocol
+
+1. Retrieve the original Aristotle design and exact relevant code/definitions first, with file paths and version/provenance.
+2. Reconcile current Beth rulings against historical material; do not silently fill conflicting or missing rules.
+3. If Aristotle does not answer, ask Beth before implementing that feature.
+4. If Beth has not decided, design together only by explicit agreement.
+5. Commit implementation and tests against the approved design, with gaps clearly identified.
+
+Do not treat the inactive Connected Worlds code as canon or as permission to reopen its destinations. No automatic publication of future game systems without this process.

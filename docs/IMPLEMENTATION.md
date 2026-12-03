@@ -65,3 +65,7 @@ Source: public [Aristotle proposition catalogue](https://aristotle.harmonic.fun/
 ## v0.5.0
 
 See `docs/EXPANSIONS.md` for the implemented local destinations and provisional mechanics. The shared browser profile remains the only persistence service; no production MMO, AI or hardware integration is claimed.
+
+## Current scope correction — 3 December 2026
+
+The earlier implementation sections above are historical records of inactive prototypes. The current index is the ordered sandbox only, as governed by [SANDBOX_SEQUENCE.md](SANDBOX_SEQUENCE.md). Prior code and test suites remain for review, not for player-facing progression.

@@ -28,3 +28,6 @@ jobs:
       - run: node worlds.test.mjs
       - run: node --check local-room.mjs
       - run: node server.test.mjs
+      - run: node --check sandbox.mjs
+      - run: node --check sandbox-ui.mjs
+      - run: node sandbox.test.mjs
