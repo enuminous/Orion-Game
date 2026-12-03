@@ -21,10 +21,10 @@ function render(){
  $("krion").value=E.balance(s);$("krionVal").textContent=E.balance(s);$("identity").textContent=s.avatar.name;$("xp").textContent=s.xp+" XP · "+s.orbs+" Krion orbs";
  $("standing").textContent=s.standing==="structure"?"Structure view":"Relationship view";$("standing").setAttribute("aria-pressed",String(s.standing==="relationship"));$("room").classList.toggle("relationship",s.standing==="relationship"||s.kit.deep);
  $("event").textContent=s.last+(s.paused?" (Paused)":"");
- $("progress").textContent=E.completed(s)+"/"+E.lessons.length;$("lessonProgress").value=E.completed(s);
- $("objective").textContent=l?l[1]:s.skipped?"Free exploration":"The First Breath complete";
+ $("progress").textContent=E.completed(s)+"/"+E.lessons.length;$("lessonProgress").max=E.lessons.length;$("lessonProgress").value=E.completed(s);
+ $("objective").textContent=l?l[1]:E.completed(s)===E.lessons.length?"The First Breath complete":"Free exploration";
  const help=["", " Nudge: ", " Example: ", " First step: ", " Full walkthrough: "];
- let tip=l?l[2]:"Your home remains open. Choose any station.";
+ let tip=l?l[2]:E.completed(s)===E.lessons.length?"You achieved KRION balance by choice. Your home remains open.":"Your home remains open. Choose any station.";
  if(l&&s.help>0)tip+=help[s.help]+(s.help===1?l[3]:s.help===2?l[4]:s.help===3?"Go to "+E.stations.find(x=>x[0]===l[0])[1]+". "+l[3]:walkthrough(l[5]));
  $("guideText").textContent=tip;$("guideMemory").textContent="Spark knows only this local profile's lesson progress, selected station, choices and puzzle results. Spark has no access to other apps or accounts. Completed: "+(s.done.join(", ")||"none")+".";
  const gb=$("guideButtons");gb.replaceChildren();if(l){gb.append(button("Go to station","navigate",l[0],"gold"),button("More help","help"),button("I'm stuck, show me","show"),button("Explore freely","skip"));}else if(s.skipped)gb.append(button("Resume Guide","resumeGuide",null,"gold"));gb.append(button("Study / inhale","study"));
@@ -35,18 +35,23 @@ function render(){
 }
 function walkthrough(id){
  const f=s.filter;
- return ({exit:"At the pod, select Exit pod.",avatar:"At the mirror, enter a name if desired, select any form and palette, then Save avatar.",council:"Read each advisory seat. Select Investigate first, Proceed with caution, or Stop and rest. Your choice is final.",stone:"Open the Stone and select Inspect inventory.",practice:"Select "+E.elements[s.practiceTarget%4]+" on the practice floor.",meditate:"Select Meditate. Your practiced element is integrated.",kit:"Choose Glasses or Lenses. Set simulated location to safe; enable deeper overlay; select Complete lesson.",polyPuzzle:"Select Translate, then select Phrase B (welcome).",stonePuzzle:"Select Inspect tags, then select Item C (repair).",filter3:"Select Reveal target. Current: "+f.valves.join(", ")+". Target: "+E.targets[f.visit].join(", ")+". All active valves move one position per inhale (+1) or exhale (-1). Start each visit at zero. Visit 1: inhale twice; Visit 2: inhale once; Visit 3: exhale once. If already moved, compare the current and target first. Select Check target.",egg:"Select any greeting. The shell cracks as a teaser; full dragon hatching remains Tier 2."})[id]||"Choose the highlighted action.";
+ return ({exit:"At the pod, select Exit pod.",avatar:"At the mirror, enter a name if desired, select any form and palette, then Save avatar.",council:"Read each advisory seat. Select Investigate first, Proceed with caution, or Stop and rest. Your choice is final.",stone:"Open the Stone and select Inspect inventory.",practice:"Select "+E.elements[s.practiceTarget%4]+" on the practice floor.",meditate:"Select Meditate. Your practiced element is integrated.",kit:"Choose Glasses or Lenses. Set simulated location to safe; enable deeper overlay; select Complete lesson.",polyPuzzle:"Select Translate, then select Phrase B (welcome).",stonePuzzle:"Select Inspect tags, then select Item C (repair).",filter3:"Select Reveal target. Current: "+f.valves.join(", ")+". Target: "+E.targets[f.visit].join(", ")+". All active valves move one position per inhale (+1) or exhale (-1). Start each visit at zero. Visit 1: inhale twice; Visit 2: inhale once; Visit 3: exhale once. If already moved, compare the current and target first. Select Check target.",dragonLore:"Open the Guide. Read the five stages in the dragon ladder, then select Read dragon ladder. The egg is earned in the MMO, not here.",firstBreath:"Go to Meditation. Select Regulate / hold. Repeat when ready until Kronos and Orion both read 50 and KRION reads 100. No timer or penalty."})[id]||"Choose the highlighted action.";
 }
 function renderStation(p){
  switch(s.station){
  case "pod":
   heading(p,"The Singularity","Your black poly pod: private navigation hub and home.");
-  p.append(el("div","◉","egg-art"));
+  p.append(el("div","◉","pod-art"));
   note(p,"The luminous outer disc and the room are fictional ORION world design. This is a two-dimensional interactive representation.");
   actions(p,button(s.exited?"Return to room":"Exit pod","exit",null,"gold"),button("Meet Spark","navigate","guide"));break;
  case "guide":
   heading(p,"Orion's Guide to the Galaxy","Spark is a scripted guide dragon. Read one task at a time; ask for the full walkthrough whenever needed.");
   actions(p,button("Study / inhale","study"),button("I'm stuck, show me","show",null,"gold"));
+  const lore=el("section",undefined,"lore-panel spaced");
+  lore.append(el("h3","The dragon ladder — MMO progression"),el("p","ORION fiction · Tier 2. The dragon egg is earned in the wider world, not found or hatched in the Singularity Room.","muted"));
+  const stages=el("ol",undefined,"ladder");for(const stage of ["Organism","Sentient species","Sapient species","Sapient planet","Sapient solar system"])stages.append(el("li",stage));lore.append(stages);
+  note(lore,"Gold-lock all 64 progression nodes through KRION to earn the dragon seed. Reach a sun at the shell boundary to hatch it. No sun, no dragon. The starting Poly remains your room companion.");
+  actions(lore,button(s.done.includes("dragonLore")?"Review dragon ladder":"Read dragon ladder","dragonLore",null,"gold"));p.append(lore);
   detail(p,"Real-world science vs ORION fiction",d=>{d.append(el("p","Real-world mathematics: 4 × 4 × 4 = 64. ORION fiction: the valves, currents, Poly, dragon and room. The transition law is a game design choice, not a validated physical equation."));const a=el("a","Check the mathematical research");a.href="https://github.com/enuminous/MMP";d.append(a);});break;
  case "mirror":{
   heading(p,"Avatar mirror","Appearance is expression, never advantage. Exchange forms freely.");
@@ -73,8 +78,16 @@ function renderStation(p){
   p.append(el("p",s.pending.length+" practice actions awaiting integration.","muted"));break;}
  case "meditation":
   heading(p,"Meditation safe zone","Hold, preserve, integrate. Rest is never a failure state.");
-  note(p,s.pending.length+" pending skills. Meditation brings each current halfway toward 50.");
-  actions(p,button("Meditate / integrate","meditate",null,"gold"),button("Pause and rest","pause"));break;
+  note(p,s.pending.length+" pending skills. Meditation brings each current halfway toward the provisional neutral target of 50, rounded toward neutral.");
+  actions(p,button("Meditate / integrate","meditate",null,"gold"),button("Pause and rest","pause"));
+  if(E.readyForFirstBreath(s)){
+    const complete=s.done.includes("firstBreath");
+    p.append(el("h3",complete?"First Breath complete":"Your first regulated breath","spaced"));
+    const g=grid(p,3);tile(g,String(s.kronos),"Kronos");tile(g,String(s.orion),"Orion");tile(g,String(E.balance(s)),"KRION");
+    note(p,complete?"You chose balance. Your home remains open; no dragon is awarded here.":"Choose a hold to regulate both currents. When both reach 50, KRION reaches 100. This is a game convention, not a biometric measurement.");
+    actions(p,button("Regulate / hold","regulate",null,"gold"));
+  }else note(p,"The Guide will unlock the closing regulated-breath lesson after the other lessons. Meditation is always available.");
+  break;
  case "kit":{
   heading(p,"UIAR kit bench","Simulated wearable tutorial only. No sensors, biometric collection, audio capture or device permissions.");
   const g=grid(p);for(const [title,desc] of [["Watch","Room map and routing"],["Earpiece","Translation and immersion"],["Glasses / lenses","Visual interface"],["Poly pod","Physical anchor"]])tile(g,title,desc);
@@ -83,12 +96,14 @@ function renderStation(p){
   if(s.kit.ear)p.append(el("p","Earpiece enabled in simulation. Try Poly translations.","notice"));
   actions(p,...["Glasses","Lenses"].map(x=>button(x,"kitVisual",x,"",s.kit.visual===x)));
   actions(p,button("Simulated location: "+(s.kit.safe?"safe":"not safe"),"kitSafe",null,"",s.kit.safe),button("Deeper overlay","kitDeep",null,"",s.kit.deep));
-  note(p,s.kit.safe?"Safe simulated location: deeper rendering permitted.":"Not safe: map only. Deeper rendering is blocked.");
+  note(p,s.kit.safe?"Safe simulated location: deeper rendering permitted.":"Not safe: map only. Deeper UIAR rendering is blocked.");
+  detail(p,"Future wearable policy — not implemented",d=>{d.append(el("p","Beth's December 2 design: under 13, no hardware biometrics; ages 13–17, wearables only with parental consent, data tied to the parent account rather than the individual child, no embedded biometrics; adults choose for themselves. This is a proposed Tier 2 policy, not a verified privacy guarantee. The sandbox requests no age, identity, or biometric data."));});
   actions(p,button("Complete lesson","kit",null,"gold"));break;}
  case "poly":{
   heading(p,"Poly alcove","The Poly is the organism; the pod is its biosphere. Your scripted linguistic companion lives here.");
-  p.append(el("div","≈ ◉ ≈","egg-art"));const n=labelInput(p,"Poly name",s.poly.name);const b=el("button","Name Poly");b.onclick=()=>dispatch("polyName",n.value);actions(p,b,button("Spend time together","polyCare"));
+  p.append(el("div","≈ ◉ ≈","pod-art"));const n=labelInput(p,"Poly name",s.poly.name);const b=el("button","Name Poly");b.onclick=()=>dispatch("polyName",n.value);actions(p,b,button("Spend time together","polyCare"));
   p.append(el("p","Care interactions: "+s.poly.care+". Growth, telepathic bond and wider Pod Protocol belong to Tier 2.","muted"));
+  detail(p,"Guide: the Poly's future",d=>{d.append(el("p","ORION fiction: translated conversations feed the Poly's growth. A mature Poly bonds mind to mind, frees the ear slot and may travel alongside the player. Liberation and companion choice belong to the later platform; no growth or capture system is simulated here."));});
   p.append(el("h3","Representation puzzle — translation","spaced"),el("p","Two identical-looking phrases. Identify the one meaning welcome.","muted"));
   actions(p,button("Translate with Poly","translate",null,"gold"));const g=grid(p);["wait","welcome"].forEach((t,i)=>{const d=tile(g,"Phrase "+String.fromCharCode(65+i)+" · ⟐⟐⟐",s.reveal.poly?t:"Untranslated");d.append(button("Choose phrase","polyPuzzle",i));});if(s.puzzles.poly)note(p,"Solved. Safety text is always plain and never garbled.");break;}
  case "filter":{
@@ -100,13 +115,6 @@ function renderStation(p){
   actions(p,button("Inhale +1","filterOp","inhale"),button("Exhale −1","filterOp","exhale"),button("Hold","filterOp","hold"));actions(p,button("Check target","filterCheck",null,"gold"));}
   else note(p,"All three visits completed. No geometry or physics claim follows.");
   detail(p,"Implementation rule",d=>{d.append(el("p","Provisional game rule: each active valve cycles together modulo four, inhale +1, exhale −1, hold unchanged. Three visits activate one, two, then three valves. Standing is represented by your choice, not an inferred mental state. This is not Beth's final quantitative coupling law."));});break;}
- case "egg":{
-  heading(p,"Golden egg","A black egg veined with gold, waiting on its pedestal.");
-  p.append(el("div",s.egg.hatched?"✧ 𓆩◇𓆪 ✧":"⬭","egg-art"));
-  note(p,"Warmth "+s.egg.warmth+"/100. "+(s.egg.hatched?"A small creature has appeared.":E.canHatch(s)?"The introductory lessons are complete. Choose your first words.":"Continue the Guide to prepare the egg."));
-  if(!s.egg.hatched){actions(p,...["Welcome, friend","Who are you?","We can learn together"].map(x=>{const b=button(x,"egg",x);b.disabled=!E.canHatch(s);return b;}));}
-  else{const n=labelInput(p,"Companion name",s.egg.name);const b=el("button","Save name");b.onclick=()=>dispatch("eggName",n.value);p.append(b);note(p,"Your first words: "+s.egg.greeting+". This is a teaser. Full dragon ascension, sun requirement and species choice remain Tier 2.");}
-  break;}
  case "doors":{
   heading(p,"Destination doors","These are planned connections, not working multiplayer destinations.");
   for(const d of E.destinations){const t=tile(p,d,"Under development · Tier 2");t.classList.add("spaced")}

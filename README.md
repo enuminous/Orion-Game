@@ -1,6 +1,6 @@
 # ORION: The First Breath
 
-**Tier 1 Singularity Room — browser starter sandbox, v0.1.0**
+**Tier 1 Singularity Room — browser starter sandbox, v0.2.0**
 
 Conceptual architecture and platform design: A. Beth Jones / TGS:ATE / ORION. Candidate implementation: Matthew Chenoweth Wright / Monolithic LLC. Based on [Starter Sandbox Design, December 2, 2026](https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view). No endorsement, coauthorship or ownership transfer is implied. No claim of physical validation.
 
@@ -12,9 +12,9 @@ Conceptual architecture and platform design: A. Beth Jones / TGS:ATE / ORION. Ca
 
 ## Implemented starter slice
 
-Interactive 2D room and station navigation; persistent avatar customization/exchange; five scripted advisory council seats; Universal Stone inventory, skill and ledger interface; live Kronos/Orion/KRION game meters; elemental training and meditation; simulated UIAR kit with safe-location gate; scripted Poly translations and care; inventory and translation representation puzzles; three Filter visits with increasing coupled valves; golden egg teaser and selectable greeting; Spark tutorial with Never-Stuck help, skip/resume, pause and real-world help links; destination doors marked under development.
+Interactive 2D room and station navigation; persistent avatar customization/exchange; five scripted advisory council seats; Universal Stone inventory, skill and ledger interface; live Kronos/Orion/KRION game meters; elemental training and meditation; simulated UIAR kit with safe-location gate; scripted Poly translations and care; inventory and translation representation puzzles; three Filter visits with increasing coupled valves; Guide-only dragon ladder and a closing player-chosen KRION balance lesson; Spark tutorial with Never-Stuck help, skip/resume, pause and real-world help links; destination doors marked under development.
 
-The First Breath is onboarding, not a separate cosmology quest. The player can freely explore and return to the Guide. The dragon teaser does not establish full dragon ascension.
+The First Breath is onboarding, not a separate cosmology quest. The player can freely explore and return to the Guide. The December 2 revision removes the egg from the room entirely: the egg and hatching are high-level MMO progression, taught by the Guide but not awarded in Tier 1. The First Breath concludes with a deliberate hold achieving KRION balance. Existing v1 local saves and backups migrate to schema v2: the obsolete egg state/lesson is retired, and other progression is retained.
 
 ## Source and model boundaries
 
@@ -39,4 +39,8 @@ node --check engine.mjs
 node --check app.mjs
 ```
 
-Expected regression count for v0.1.0: 601. Tests cover transition inverses, hold, cycles, bounds, puzzle evidence, safe-location gating, profile round-trip, onboarding and pause. Test result is not an independent browser acceptance test. CI workflow is included; inspect the actual Actions run before calling CI verified.
+Regression checks include the v1-to-v2 save migration, removal of the egg and deliberate KRION completion. Tests cover transition inverses, hold, cycles, bounds, puzzle evidence, safe-location gating, profile round-trip, onboarding and pause. Test result is not an independent browser acceptance test. CI workflow is included; inspect the actual Actions run before calling CI verified.
+
+## December 2 design revision
+
+Source: [Starter Sandbox Design](https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view), revised 2026-12-02 (17:34 PST). The source explicitly retires the egg station and changes the closing beat to player-chosen KRION balance. The 50/50 target and rounding-toward-neutral hold are provisional software conventions. No real wearable, identity, age or biometric collection is implemented. Future biometric policy is taught as design intent only; its privacy and compliance claims require independent assessment before implementation.

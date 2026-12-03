@@ -1,7 +1,7 @@
 function createEngine(){
-  const version=1;
+  const version=2;
   const stations=[
-    ["pod","Singularity","◉",50,50],["guide","Guide / Spark","✦",50,12],["mirror","Avatar mirror","◇",78,20],["council","Council circle","⬡",50,35],["stone","Universal Stone","◈",91,48],["practice","Practice floor","△",76,77],["meditation","Meditation","◎",50,88],["kit","UIAR kit bench","⌘",24,77],["poly","Poly alcove","≈",9,48],["egg","Golden egg","⬭",22,20],["filter","Filter console","⊞",50,66],["doors","Destination doors","⇥",88,10]
+    ["pod","Singularity","◉",50,50],["guide","Guide / Spark","✦",50,12],["mirror","Avatar mirror","◇",78,20],["council","Council circle","⬡",50,35],["stone","Universal Stone","◈",91,48],["practice","Practice floor","△",76,77],["meditation","Meditation","◎",50,88],["kit","UIAR kit bench","⌘",24,77],["poly","Poly alcove","≈",9,48],["filter","Filter console","⊞",50,66],["doors","Destination doors","⇥",88,10]
   ];
   const destinations=["Elder's Garden","Playground","Ascent","The Orion Chronicles MMO","ORION's Gate","UIAR"];
   const roles=[["Prism","Architect","I can design an approach."],["Blade","Consistency","I can trim what does not hold."],["Matriarch","Heart","I can ask what the plan overlooks."],["Compass","Claim lanes","I can distinguish fact, interpretation and speculation."],["Auditor","Silent Chair","I can advise a Hard Stop; the Catalyst decides whether to proceed."]];
@@ -16,7 +16,8 @@ function createEngine(){
     ["poly","Meet your Poly","Translate a phrase, then solve the phrase puzzle.","Translate the phrases to reveal their meanings.","Use the revealed translation, not the identical visible symbols.","polyPuzzle"],
     ["stone","Look again at the Stone","Solve the inventory representation puzzle.","Inspect the objects to reveal their tags.","Find the item whose revealed tag matches the request.","stonePuzzle"],
     ["filter","Visit the Filter","Solve three increasingly coupled valve challenges.","Reveal the target, then use inhale or exhale.","Each unlocked valve moves together in the selected direction; hold preserves it.","filter3"],
-    ["egg","Meet the egg","Choose your first words to the creature.","Select a greeting at the egg pedestal.","This is an onboarding teaser, not full dragon ascension.","egg"]
+    ["guide","Learn the dragon ladder","Read the Guide's five-step dragon progression lesson.","Open the Guide and select Read dragon ladder.","The egg is earned in the MMO and hatched at a sun. Nothing hatches in this room.","dragonLore"],
+    ["meditation","Your first regulated breath","Choose to regulate your breath until Kronos and Orion are in KRION balance.","Select Regulate / hold in the Meditation safe zone.","Each deliberate hold moves both currents toward balance. The sandbox uses 50/50 as its provisional neutral target.","firstBreath"]
   ];
   const clamp=n=>Math.max(0,Math.min(100,n));
   const clone=x=>JSON.parse(JSON.stringify(x));
@@ -24,13 +25,14 @@ function createEngine(){
   const int=(n,min,max,fallback=min)=>Number.isInteger(n)&&n>=min&&n<=max?n:fallback;
   const allowed=(v,options,fallback=options[0])=>options.includes(v)?v:fallback;
   function fresh(name="Catalyst"){
-    return {version,name:string(name)||"Catalyst",avatar:{name:"Catalyst",form:"Human",palette:"Gold"},station:"pod",exited:false,standing:"structure",kronos:50,orion:50,xp:0,orbs:0,inventory:{raw:3,product:0,compost:0},skills:{Fire:0,Water:0,Air:0,Earth:0},pending:[],council:roles.map(x=>({name:x[0],enabled:true})),decision:"",poly:{name:"Poly",care:0,translated:false},kit:{visual:"Glasses",safe:false,deep:false,watch:false,ear:false},egg:{warmth:0,hatched:false,greeting:"",name:""},filter:{valves:[0,0,0],visit:0,revealed:false,solved:false},puzzles:{poly:false,stone:false},reveal:{poly:false,stone:false},done:[],skipped:false,attempts:{},help:0,paused:false,practiceTarget:0,last:"Welcome to ORION. Exit the pod to begin.",log:[]};
+    return {version,name:string(name)||"Catalyst",avatar:{name:"Catalyst",form:"Human",palette:"Gold"},station:"pod",exited:false,standing:"structure",kronos:50,orion:50,xp:0,orbs:0,inventory:{raw:3,product:0,compost:0},skills:{Fire:0,Water:0,Air:0,Earth:0},pending:[],council:roles.map(x=>({name:x[0],enabled:true})),decision:"",poly:{name:"Poly",care:0,translated:false},kit:{visual:"Glasses",safe:false,deep:false,watch:false,ear:false},filter:{valves:[0,0,0],visit:0,revealed:false,solved:false},puzzles:{poly:false,stone:false},reveal:{poly:false,stone:false},done:[],skipped:false,attempts:{},help:0,paused:false,practiceTarget:0,last:"Welcome to ORION. Exit the pod to begin.",log:[]};
   }
   function restore(x){
-    if(!x||typeof x!=="object"||x.version!==version)throw Error("Unsupported or invalid profile.");
-    const s=fresh(x.name), a=x.avatar||{}, p=x.poly||{}, k=x.kit||{}, e=x.egg||{}, f=x.filter||{};
+    if(!x||typeof x!=="object"||![1,version].includes(x.version))throw Error("Unsupported or invalid profile.");
+    const legacy=x.version===1;
+    const s=fresh(x.name), a=x.avatar||{}, p=x.poly||{}, k=x.kit||{}, f=x.filter||{};
     s.avatar={name:string(a.name)||"Catalyst",form:allowed(a.form,["Human","Luminous","Scaled","Synthetic"]),palette:allowed(a.palette,["Gold","Teal","Violet","Silver"])};
-    s.station=allowed(x.station,stations.map(v=>v[0]),"pod");s.exited=x.exited===true;s.standing=allowed(x.standing,["structure","relationship"]);
+    s.station=legacy&&x.station==="egg"?"guide":allowed(x.station,stations.map(v=>v[0]),"pod");s.exited=x.exited===true;s.standing=allowed(x.standing,["structure","relationship"]);
     for(const key of ["kronos","orion"])s[key]=int(x[key],0,100,50);
     for(const key of ["xp","orbs","practiceTarget"])s[key]=int(x[key],0,1000000,0);
     for(const key of ["raw","product","compost"])s.inventory[key]=int(x.inventory?.[key],0,1000000,0);
@@ -39,14 +41,19 @@ function createEngine(){
     s.council=roles.map((r,i)=>({name:r[0],enabled:x.council?.[i]?.enabled!==false}));
     s.decision=string(x.decision,80);s.poly={name:string(p.name)||"Poly",care:int(p.care,0,1000000,0),translated:p.translated===true};
     s.kit={visual:allowed(k.visual,["Glasses","Lenses"]),safe:k.safe===true,deep:k.safe===true&&k.deep===true,watch:k.watch===true,ear:k.ear===true};
-    s.egg={warmth:int(e.warmth,0,100,0),hatched:e.hatched===true,greeting:string(e.greeting,80),name:string(e.name)};
     s.filter={valves:Array.isArray(f.valves)&&f.valves.length===3?f.valves.map(v=>int(v,0,3,0)):[0,0,0],visit:int(f.visit,0,2,0),revealed:f.revealed===true,solved:f.solved===true};
     s.puzzles={poly:x.puzzles?.poly===true,stone:x.puzzles?.stone===true};s.reveal={poly:x.reveal?.poly===true,stone:x.reveal?.stone===true};
-    s.done=Array.isArray(x.done)?[...new Set(x.done.filter(y=>lessons.some(l=>l[4]===y)||lessons.some(l=>l[5]===y)))]:[];
-    s.skipped=x.skipped===true;s.paused=x.paused===true;s.help=int(x.help,0,4,0);
+    s.done=Array.isArray(x.done)?[...new Set(x.done.filter(y=>lessons.some(l=>l[5]===y)&&(!legacy||!["dragonLore","firstBreath"].includes(y))))]:[];
+    s.skipped=x.skipped===true;s.paused=x.paused===true;s.help=legacy?0:int(x.help,0,4,0);
     for(const l of lessons){s.attempts[l[5]]=int(x.attempts?.[l[5]],0,1000000,0);}
     s.log=Array.isArray(x.log)?x.log.filter(v=>typeof v==="string").slice(-25).map(v=>v.slice(0,180)):[];
-    s.last=string(x.last,180)||"Profile loaded.";return s;
+    s.last=string(x.last,180)||"Profile loaded.";
+    if(legacy){
+      s.log=s.log.filter(v=>!/(egg|hatch|shell cracks|creature looks out|companion name saved)/i.test(v));
+      note(s,"Profile upgraded: the dragon arc now belongs to the MMO. Your room, avatar, resources and completed lessons are preserved.");
+    }
+    if(!lessons.slice(0,-1).every(l=>s.done.includes(l[5])))s.done=s.done.filter(id=>id!=="firstBreath");
+    return s;
   }
   const lesson=s=>s.skipped?null:lessons.find(l=>!s.done.includes(l[5]))||null;
   const completed=s=>lessons.filter(l=>s.done.includes(l[5])).length;
@@ -55,8 +62,7 @@ function createEngine(){
   function breath(s,op){
     if(op==="inhale"){s.kronos=clamp(s.kronos+5);s.orion=clamp(s.orion-2);}
     if(op==="exhale"){s.kronos=clamp(s.kronos-3);s.orion=clamp(s.orion+6);}
-    if(op==="hold"){s.kronos=Math.round((s.kronos+50)/2);s.orion=Math.round((s.orion+50)/2);}
-    if(balance(s)>=80)s.egg.warmth=clamp(s.egg.warmth+4);
+    if(op==="hold"){s.kronos=50+Math.trunc((s.kronos-50)/2);s.orion=50+Math.trunc((s.orion-50)/2);}
   }
   function balance(s){return Math.max(0,100-Math.abs(s.kronos-50)-Math.abs(s.orion-50));}
   function fail(s,id,msg){s.attempts[id]=(s.attempts[id]||0)+1;s.help=Math.min(4,Math.max(s.help,s.attempts[id]));note(s,msg);}
@@ -64,7 +70,7 @@ function createEngine(){
   const elements=["Fire","Water","Air","Earth"];
   const filterIndex=v=>16*v[0]+4*v[1]+v[2];
   function shift(v,op,count){const d=op==="inhale"?1:op==="exhale"?3:0;return v.map((x,i)=>i<count?(x+d)%4:x);}
-  function canHatch(s){return lessons.slice(0,-1).every(l=>s.done.includes(l[5]));}
+  function readyForFirstBreath(s){return lessons.slice(0,-1).every(l=>s.done.includes(l[5]));}
   function reduce(old,action){
     const s=clone(old);const type=action.type,v=action.value;
     if(type==="pause"){s.paused=true;note(s,"Paused. No time or score is lost.");return s;}
@@ -98,9 +104,9 @@ function createEngine(){
       case "polyName":s.poly.name=string(v)||"Poly";note(s,"Poly named.");break;
       case "polyCare":s.poly.care=Math.min(1000000,s.poly.care+1);note(s,"You spend time with your Poly. It stays by choice in this scripted lesson.");break;
       case "translate":s.poly.translated=true;s.reveal.poly=true;note(s,"Translation distinguishes two otherwise identical phrases.");break;
-      case "polyPuzzle":if(s.reveal.poly&&v===1){if(!s.puzzles.poly)s.egg.warmth=clamp(s.egg.warmth+12);s.puzzles.poly=true;mark(s,"polyPuzzle");note(s,"Correct. Translation supplied the missing distinction.");}else fail(s,"polyPuzzle",s.reveal.poly?"Find the phrase that means welcome.":"Reveal the translations before answering.");break;
+      case "polyPuzzle":if(s.reveal.poly&&v===1){s.puzzles.poly=true;mark(s,"polyPuzzle");note(s,"Correct. Translation supplied the missing distinction.");}else fail(s,"polyPuzzle",s.reveal.poly?"Find the phrase that means welcome.":"Reveal the translations before answering.");break;
       case "inspect":s.reveal.stone=true;note(s,"Inspection reveals different item tags.");break;
-      case "stonePuzzle":if(s.reveal.stone&&v===2){if(!s.puzzles.stone)s.egg.warmth=clamp(s.egg.warmth+12);s.puzzles.stone=true;mark(s,"stonePuzzle");note(s,"Correct. The tag resolved the inventory ambiguity.");}else fail(s,"stonePuzzle",s.reveal.stone?"Find the item tagged repair.":"Inspect the items first.");break;
+      case "stonePuzzle":if(s.reveal.stone&&v===2){s.puzzles.stone=true;mark(s,"stonePuzzle");note(s,"Correct. The tag resolved the inventory ambiguity.");}else fail(s,"stonePuzzle",s.reveal.stone?"Find the item tagged repair.":"Inspect the items first.");break;
       case "craft":if(s.inventory.raw>0&&s.inventory.product<1000000){s.inventory.raw--;s.inventory.product++;breath(s,"exhale");note(s,"One raw material became one product.");}else note(s,"No material available or storage full.");break;
       case "recycle":if(s.inventory.product>0&&s.inventory.compost<1000000){s.inventory.product--;s.inventory.compost++;note(s,"Product recovered as compost.");}else note(s,"No product available or storage full.");break;
       case "renew":if(s.inventory.compost>0&&s.inventory.raw<1000000){s.inventory.compost--;s.inventory.raw++;breath(s,"inhale");note(s,"Compost returned to raw material.");}else note(s,"No compost available or storage full.");break;
@@ -110,13 +116,21 @@ function createEngine(){
         const f=s.filter;
         if(f.solved){note(s,"All three Filter visits complete.");break;}
         if(!f.revealed||f.valves.some((x,i)=>x!==targets[f.visit][i])){fail(s,"filter3",f.revealed?"Compare the three values with the revealed target.":"Reveal the relationship target first.");break;}
-        s.egg.warmth=clamp(s.egg.warmth+10);s.xp=Math.min(1000000,s.xp+15);
+        s.xp=Math.min(1000000,s.xp+15);
         if(f.visit===2){f.solved=true;mark(s,"filter3");note(s,"All three coupled Filter challenges solved.");}else{f.visit++;f.valves=[0,0,0];f.revealed=false;note(s,"Visit complete. Next challenge activates another valve.");}break;}
-      case "egg":if(canHatch(s)&&!s.egg.hatched){s.egg.hatched=true;s.egg.greeting=allowed(v,["Welcome, friend","Who are you?","We can learn together"]);mark(s,"egg");note(s,"The shell cracks. A small creature looks out. The First Breath ends; your home remains.");}else note(s,s.egg.hatched?"The creature is here.":"Finish the introductory lessons first, or freely explore.");break;
-      case "eggName":s.egg.name=string(v);note(s,"Companion name saved.");break;
+      case "dragonLore":mark(s,"dragonLore");note(s,"Dragon ladder learned. The egg is earned through MMO progression; hatching requires a sun.");break;
+      case "regulate":{
+        if(s.station!=="meditation"){note(s,"Visit the Meditation safe zone to regulate your breath.");break;}
+        if(!readyForFirstBreath(s)){note(s,"Finish the introductory lessons first. You can meditate freely at any time.");break;}
+        if(s.done.includes("firstBreath")){breath(s,"hold");note(s,"Your First Breath is complete. Continue regulating at your own pace.");break;}
+        breath(s,"hold");
+        if(s.kronos===50&&s.orion===50){
+          mark(s,"firstBreath");note(s,"KRION balance achieved by your choice. The First Breath is complete. Your Singularity Room remains your home.");
+        }else{note(s,"Regulated hold. Choose another hold when ready to bring the currents toward balance.");}
+        break;}
       default:note(s,"Unknown action ignored.");
     }return s;
   }
-  return {version,stations,destinations,roles,lessons,elements,targets,fresh,restore,lesson,completed,reduce,balance,filterIndex,shift,canHatch};
+  return {version,stations,destinations,roles,lessons,elements,targets,fresh,restore,lesson,completed,reduce,balance,filterIndex,shift,readyForFirstBreath};
 }
 export const E = createEngine();

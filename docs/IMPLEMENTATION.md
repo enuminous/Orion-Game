@@ -6,7 +6,7 @@ This is a first candidate software realization, not the complete Tier 2 global p
 | Requirement | Implementation | Limit |
 |---|---|---|
 | Room | Interactive SVG station map, direct navigation, 12 station targets | 2D not 3D; no collision physics |
-| First Breath | 11 sequential objectives; optional free exploration | One tutorial path plus greetings/council decisions, no full branching narrative |
+| First Breath | 12 sequential objectives; optional free exploration | One tutorial path plus player-chosen regulation/council decisions, no full branching narrative |
 | Never-Stuck | task, nudge, example, first step, full walkthrough; four failed attempts escalate; show immediately | Scripted lesson-specific guidance; no automatic completion or live assistant |
 | Don't Panic | explicit pause/resume, three steps and real-world help | No inferred distress; no gameplay clock; no crisis service |
 | Avatar mirror | name, form and palette persisted; exchange freely | Cosmetic glyphs, not full character models |
@@ -18,10 +18,10 @@ This is a first candidate software realization, not the complete Tier 2 global p
 | Poly | two phrase translations, name and care | no real language translation, growth or labor |
 | Filter | 64 configs, grouped cyclic operations, three visits | authored modulo-four rule; does not establish the physical or canonical coupling |
 | Representation puzzles | translation, inventory tags, revealed Filter targets | toy scripted evidence; not Lean proof |
-| Egg | warmth, onboarding gate, selectable greeting/name | teaser only; full hatching at sun deferred |
+| Dragon ladder | Guide-only five-stage lesson | no egg, hatching, or dragon companion in Tier 1 |
 | Destinations | six labeled doors | no external shared world yet |
 | Persistence | local named profiles and JSON backups, validation | no auth/cloud; browser data can be lost |
-| Human control | reversible navigation, mute seats, skip, pause | no trapping; tutorial gate only for egg |
+| Human control | reversible navigation, mute seats, skip, pause | no trapping; tutorial gate only for first regulated breath |
 | Open/public | static source, no paid APIs | public source alone is not an open-source license; obtain explicit license approval |
 
 ## Filter transition law
@@ -34,3 +34,7 @@ Inhale: K += 5, O -= 2; exhale: K -= 3, O += 6; hold: each moves halfway toward 
 The app has no timer, external network requests for gameplay, live AI or sensor collection. Escape from a dialog remains possible; explicit Don't Panic blocks reducer gameplay changes until resume. The safety gate is a demonstration. No player is required to use hardware. Real-world help is available via the pause dialog, with no diagnostic inference. A future platform should independently review minors' privacy and any biometric design before collection.
 
 Before calling this production-ready, test on desktop and mobile browsers, keyboard and screen reader, storage-denied environments, import corruption, long sessions, multiple tabs and deployment. Obtain Beth's review of mechanics, license, art direction and narrative. No actual hardware or multiplayer is part of this release.
+
+## Revision 0.2.0 — 2026-12-02
+
+The updated design explicitly places the dragon egg and full dragon arc in Tier 2. Eleven room stations remain, with twelve tutorial objectives. The Guide teaches the five-step ladder and the sun requirement; the final tutorial action is a player-selected regulated hold. The provisional target is Kronos = Orion = 50 (KRION = 100); integer rounding now moves toward neutral, so either extreme reaches neutral in at most six holds. This is a design implementation choice, not the canonical KRION equation. v1 local profiles and imports migrate to v2, retiring the egg state and obsolete egg lesson, retaining avatar, inventory, meters, skills, other completed lessons and Poly. Old egg station redirects to Guide. The new lore and closing balance lesson remain to be completed. No Tier 2 identity, age, sensor or biometric collection is implemented. Proposed wearable age rules are informational only; parent-account linkage by itself does not establish anonymity or compliance.
