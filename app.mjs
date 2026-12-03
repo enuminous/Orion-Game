@@ -1,3 +1,5 @@
+import { R } from "./rules.mjs";
+import { renderOrbPanel } from "./rules-ui.mjs";
 import { renderGardenMap, renderGardenStation, gardenTip } from "./garden-ui.mjs";
 import { E } from "./engine.mjs";
 const $=id=>document.getElementById(id), KEY="orion-first-breath-v1";
@@ -19,7 +21,7 @@ const elementIcons={Fire:"△",Water:"≈",Air:"≋",Earth:"◇"};
 function render(){
  const l=E.lesson(s), inGarden=s.world==="garden";
  for(const k of ["kronos","orion"]){$(k).value=s[k];$(k+"Val").textContent=s[k]}
- $("krion").value=E.balance(s);$("krionVal").textContent=E.balance(s);$("identity").textContent=s.avatar.name;$("xp").textContent=s.xp+" XP · "+s.orbs+" Krion orbs";
+ $("krion").value=E.balance(s);$("krionVal").textContent=E.balance(s);$("identity").textContent=s.avatar.name;$("xp").textContent=s.xp+" XP · "+s.orbs+" Krion orbs · "+R.lockedCount(s.rules)+"/64 locks";
  $("standing").textContent=s.standing==="structure"?"Structure view":"Relationship view";$("standing").setAttribute("aria-pressed",String(s.standing==="relationship"));$("room").classList.toggle("relationship",s.standing==="relationship"||s.kit.deep);
  $("event").textContent=s.last+(s.paused?" (Paused)":"");
  $("worldLabel").textContent=inGarden?"GAIANET · ELDER\u0027S GARDEN":"LAYER 0 · PERSONAL HOME";$("worldTitle").textContent=inGarden?"Elder\u0027s Garden":"Singularity Room";$("room").hidden=inGarden;$("gardenMap").hidden=!inGarden;$("quick").hidden=inGarden;
@@ -74,15 +76,18 @@ function renderStation(p){
   p.append(el("h3","Representation puzzle — inventory","spaced"),el("p","Find the item tagged repair. All three appear as identical stones until inspected.","muted"));
   actions(p,button("Inspect tags","inspect"));const q=grid(p,3);["build","archive","repair"].forEach((tag,i)=>{const t=tile(q,"◇ Stone "+String.fromCharCode(65+i),s.reveal.stone?tag:"Unrecognized");t.append(button("Choose","stonePuzzle",i));});
   if(s.puzzles.stone)note(p,"Solved: tags supplied the missing distinction.");
+  renderOrbPanel(p,s,{el,button,actions,note,tile,grid,detail,dispatch});
   detail(p,"Resource-cycle practice",d=>{d.append(el("p","A bounded room demonstration, not the full Tier 2 economy. Raw → product → compost → raw."));actions(d,button("Craft","craft"),button("Recycle","recycle"),button("Renew","renew"));});break;}
  case "practice":{
   heading(p,"Elemental practice","Match the target element. Practice earns XP and a Krion orb; meditation integrates skills.");
   note(p,"Target: "+elementIcons[E.elements[s.practiceTarget%4]]+" "+E.elements[s.practiceTarget%4]);
+  note(p,s.rules.selected===null?"No skill orb in the training slot. Regular practice still works; select an orb at the Universal Stone to earn orb progress.":"Training orb "+(s.rules.selected+1)+" · "+s.rules.orbs[s.rules.selected].level+" integrated + "+s.rules.orbs[s.rules.selected].pending+" pending.");
   const g=grid(p);for(const name of E.elements)g.append(button(elementIcons[name]+" "+name,"practice",name,"element"));
   p.append(el("p",s.pending.length+" practice actions awaiting integration.","muted"));break;}
  case "meditation":
   heading(p,"Meditation safe zone","Hold, preserve, integrate. Rest is never a failure state.");
   note(p,s.pending.length+" pending skills. Meditation brings each current halfway toward the provisional neutral target of 50, rounded toward neutral.");
+  note(p,"Skill-orb meditation integrates pending levels. A level-100 orb gold-locks only when both currents are neutral. Locks remain permanent.");
   actions(p,button("Meditate / integrate","meditate",null,"gold"),button("Pause and rest","pause"));
   if(E.readyForFirstBreath(s)){
     const complete=s.done.includes("firstBreath");
@@ -121,12 +126,17 @@ function renderStation(p){
   detail(p,"Implementation rule",d=>{d.append(el("p","Provisional game rule: each active valve cycles together modulo four, inhale +1, exhale −1, hold unchanged. Three visits activate one, two, then three valves. Standing is represented by your choice, not an inferred mental state. This is not Beth's final quantitative coupling law."));});break;}
  case "doors":{
   heading(p,"Destination doors","These are planned connections, not working multiplayer destinations.");
-  for(const d of E.destinations){const open=d==="Elder\u0027s Garden";const t=tile(p,d,open?"GaiaNet expansion · open":"Under development · Tier 2");t.classList.add("spaced");if(open){const b=button("Enter Elder\u0027s Garden","gardenEnter",null,"gold");b.disabled=!s.exited;t.append(b);if(!s.exited)t.append(el("small","Exit your pod first."));}}
+  for(const d of E.destinations){
+    const id=R.portId(d==="Ascent"?"The Ascent":d),open=id==="garden",eligible=R.eligible(id,R.unlocked(s)),energy=R.energy(id)||"Unassigned";
+    const t=tile(p,d,(open?"GaiaNet expansion · open":eligible?"Prerequisites met · not yet built":"Under development · route not yet unlocked")+" · "+energy);t.classList.add("spaced");
+    if(open){const b=button("Enter Elder's Garden","gardenEnter",null,"gold");b.disabled=!eligible;t.append(b);if(!eligible)t.append(el("small","Exit your pod first."));}
+  }
   note(p,"The Singularity Room stays your home. Elder’s Garden is a local playable expansion, not a shared MMO world. You can leave at any time and retain your local save.");break;}
  }
 }
 const rel=$("relationships");for(const st of E.stations){if(st[0]==="pod")continue;const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","M50 50 L"+st[3]+" "+st[4]);rel.append(path);}
 $("standing").onclick=()=>dispatch("standing");
+$("escapePod").onclick=()=>dispatch("escapePod",null,true);
 $("panic").onclick=()=>{dispatch("pause");const l=E.lesson(s);$("nextStep").textContent="2. "+(s.world==="garden"?"Choose Return home or rest when ready.":l?l[2]:"Choose a room station when ready.");$("panicDialog").showModal();};
 $("continue").onclick=()=>{$("panicDialog").close();dispatch("resume");};
 $("rest").onclick=()=>$("panicDialog").close();

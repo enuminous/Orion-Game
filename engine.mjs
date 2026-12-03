@@ -1,6 +1,7 @@
+import { R } from "./rules.mjs";
 import { G } from "./garden.mjs";
 function createEngine(){
-  const version=3;
+  const version=4;
   const stations=[
     ["pod","Singularity","◉",50,50],["guide","Guide / Spark","✦",50,12],["mirror","Avatar mirror","◇",78,20],["council","Council circle","⬡",50,35],["stone","Universal Stone","◈",91,48],["practice","Practice floor","△",76,77],["meditation","Meditation","◎",50,88],["kit","UIAR kit bench","⌘",24,77],["poly","Poly alcove","≈",9,48],["filter","Filter console","⊞",50,66],["doors","Destination doors","⇥",88,10]
   ];
@@ -26,10 +27,10 @@ function createEngine(){
   const int=(n,min,max,fallback=min)=>Number.isInteger(n)&&n>=min&&n<=max?n:fallback;
   const allowed=(v,options,fallback=options[0])=>options.includes(v)?v:fallback;
   function fresh(name="Catalyst"){
-    return {version,name:string(name)||"Catalyst",avatar:{name:"Catalyst",form:"Human",palette:"Gold"},station:"pod",world:"home",garden:G.fresh(),exited:false,standing:"structure",kronos:50,orion:50,xp:0,orbs:0,inventory:{raw:3,product:0,compost:0},skills:{Fire:0,Water:0,Air:0,Earth:0},pending:[],council:roles.map(x=>({name:x[0],enabled:true})),decision:"",poly:{name:"Poly",care:0,translated:false},kit:{visual:"Glasses",safe:false,deep:false,watch:false,ear:false},filter:{valves:[0,0,0],visit:0,revealed:false,solved:false},puzzles:{poly:false,stone:false},reveal:{poly:false,stone:false},done:[],skipped:false,attempts:{},help:0,paused:false,practiceTarget:0,last:"Welcome to ORION. Exit the pod to begin.",log:[]};
+    return {version,name:string(name)||"Catalyst",avatar:{name:"Catalyst",form:"Human",palette:"Gold"},station:"pod",world:"home",garden:G.fresh(),rules:R.fresh(),exited:false,standing:"structure",kronos:50,orion:50,xp:0,orbs:0,inventory:{raw:3,product:0,compost:0},skills:{Fire:0,Water:0,Air:0,Earth:0},pending:[],council:roles.map(x=>({name:x[0],enabled:true})),decision:"",poly:{name:"Poly",care:0,translated:false},kit:{visual:"Glasses",safe:false,deep:false,watch:false,ear:false},filter:{valves:[0,0,0],visit:0,revealed:false,solved:false},puzzles:{poly:false,stone:false},reveal:{poly:false,stone:false},done:[],skipped:false,attempts:{},help:0,paused:false,practiceTarget:0,last:"Welcome to ORION. Exit the pod to begin.",log:[]};
   }
   function restore(x){
-    if(!x||typeof x!=="object"||![1,2,version].includes(x.version))throw Error("Unsupported or invalid profile.");
+    if(!x||typeof x!=="object"||![1,2,3,version].includes(x.version))throw Error("Unsupported or invalid profile.");
     const legacy=x.version===1;
     const s=fresh(x.name), a=x.avatar||{}, p=x.poly||{}, k=x.kit||{}, f=x.filter||{};
     s.avatar={name:string(a.name)||"Catalyst",form:allowed(a.form,["Human","Luminous","Scaled","Synthetic"]),palette:allowed(a.palette,["Gold","Teal","Violet","Silver"])};
@@ -49,8 +50,9 @@ function createEngine(){
     for(const l of lessons){s.attempts[l[5]]=int(x.attempts?.[l[5]],0,1000000,0);}
     s.log=Array.isArray(x.log)?x.log.filter(v=>typeof v==="string").slice(-25).map(v=>v.slice(0,180)):[];
     s.last=string(x.last,180)||"Profile loaded.";
-    s.garden=x.version===version?G.restore(x.garden):G.fresh();
-    s.world=x.version===version&&x.world==="garden"&&s.exited&&s.garden.visited?"garden":"home";
+    s.garden=x.version>=3?G.restore(x.garden):G.fresh();
+    s.rules=x.version===version?R.restore(x.rules):R.fresh();
+    s.world=x.version>=3&&x.world==="garden"&&s.exited&&s.garden.visited?"garden":"home";
     if(legacy){
       s.log=s.log.filter(v=>!/(egg|hatch|shell cracks|creature looks out|companion name saved)/i.test(v));
       note(s,"Profile upgraded: the dragon arc now belongs to the MMO. Your room, avatar, resources and completed lessons are preserved.");
@@ -68,12 +70,13 @@ function createEngine(){
     if(op==="hold"){s.kronos=50+Math.trunc((s.kronos-50)/2);s.orion=50+Math.trunc((s.orion-50)/2);}
   }
   function balance(s){return Math.max(0,100-Math.abs(s.kronos-50)-Math.abs(s.orion-50));}
-  function fail(s,id,msg){s.attempts[id]=(s.attempts[id]||0)+1;s.help=Math.min(4,Math.max(s.help,s.attempts[id]));note(s,msg);}
+  function fail(s,id,msg){s.attempts[id]=(s.attempts[id]||0)+1;s.help=Math.max(s.help,R.helpLevel(s.attempts[id]));note(s,msg);}
   const targets=[[2,0,0],[1,1,0],[3,3,3]];
   const elements=["Fire","Water","Air","Earth"];
   const filterIndex=v=>16*v[0]+4*v[1]+v[2];
   function shift(v,op,count){const d=op==="inhale"?1:op==="exhale"?3:0;return v.map((x,i)=>i<count?(x+d)%4:x);}
   function readyForFirstBreath(s){return lessons.slice(0,-1).every(l=>s.done.includes(l[5]));}
+  function integrateOrbs(s){const result=R.meditate(s.rules,R.safeZone(s),R.goldBalance(s));if(result.integrated||result.locked)note(s,s.last+" | Skill orbs: "+result.integrated+" levels integrated, "+result.locked+" gold locks.");}
   function reduce(old,action){
     const s=clone(old);const type=action.type,v=action.value;
     if(type==="pause"){s.paused=true;note(s,"Paused. No time or score is lost.");return s;}
@@ -83,9 +86,18 @@ function createEngine(){
     if(type==="resumeGuide"){s.skipped=false;note(s,"Guide resumed.");return s;}
     if(type==="help"){s.help=Math.min(4,s.help+1);return s;}
     if(type==="show"){s.help=4;return s;}
-    if(typeof type==="string"&&G.action(s,type,v,{note,breath}))return s;
+    if(type==="escapePod"){
+      s.world="home";s.station="meditation";note(s,"Escape pod: returned safely. All inventory, pending abilities, skill levels, gold locks and garden progress retained.");return s;
+    }
+    if(type==="gardenEnter"&&!R.eligible("garden",R.unlocked(s))){note(s,"Exit the Singularity pod before visiting the Garden.");return s;}
+    if(typeof type==="string"&&G.action(s,type,v,{note,breath})){
+      if(type==="gardenRest"&&R.safeZone(s))integrateOrbs(s);
+      return s;
+    }
     if(s.paused){note(s,"Paused. Resume before changing game state.");return s;}
     switch(type){
+      case "orbSelect":if(s.world==="home"&&s.station==="stone"&&R.select(s.rules,v))note(s,"Training slot: orb "+(v+1)+" ("+R.group(v)+").");else note(s,"Choose an unlocked training orb at the Universal Stone.");break;
+      case "orbTransfer":if(s.world==="home"&&s.station==="stone"&&R.transfer(s.rules,v?.from,v?.to,v?.amount))note(s,"Energy redistributed. Total energy and gold locks unchanged; no transfer bonus.");else note(s,"Transfer refused. Select a gold-locked source and another orb in the same skill set, with sufficient energy.");break;
       case "exit": s.exited=true;mark(s,"exit");note(s,"You step into your Singularity Room.");break;
       case "avatar": {const a=v||{};s.avatar={name:string(a.name)||"Catalyst",form:allowed(a.form,["Human","Luminous","Scaled","Synthetic"]),palette:allowed(a.palette,["Gold","Teal","Violet","Silver"])};mark(s,"avatar");note(s,"Avatar saved. Appearance changes no stats.");break;}
       case "copilot": {const i=int(v,0,4,-1);if(i>=0){s.council[i].enabled=!s.council[i].enabled;note(s,"Advisory seat preference saved.");}break;}
@@ -97,8 +109,8 @@ function createEngine(){
         const target=elements[s.practiceTarget%4];
         if(v!==target){fail(s,"practice","That is not the requested element. Read the target and try again.");break;}
         if(s.pending.length>=100){note(s,"Integrate your pending practice in meditation first.");break;}
-        s.pending.push(target);s.practiceTarget=(s.practiceTarget+1)%1000000;s.xp=Math.min(1000000,s.xp+10);s.orbs=Math.min(1000000,s.orbs+1);breath(s,"exhale");mark(s,"practice");note(s,target+" practiced. Meditate to integrate it.");break;}
-      case "meditate":for(const item of s.pending)s.skills[item]=Math.min(1000000,s.skills[item]+1);s.pending=[];breath(s,"hold");if(s.done.includes("practice"))mark(s,"meditate");note(s,"Skills integrated; currents settled. Rest as long as you choose.");break;
+        s.pending.push(target);s.practiceTarget=(s.practiceTarget+1)%1000000;s.xp=Math.min(1000000,s.xp+10);s.orbs=Math.min(1000000,s.orbs+1);breath(s,"exhale");mark(s,"practice");note(s,target+" practiced. Meditate to integrate it.");if(R.train(s.rules,R.trainingZone(s)))note(s,s.last+" One pending skill-orb level and one earned energy point recorded.");break;}
+      case "meditate":for(const item of s.pending)s.skills[item]=Math.min(1000000,s.skills[item]+1);s.pending=[];breath(s,"hold");if(s.done.includes("practice"))mark(s,"meditate");note(s,"Skills integrated; currents settled. Rest as long as you choose.");integrateOrbs(s);break;
       case "kitVisual":s.kit.visual=allowed(v,["Glasses","Lenses"]);note(s,"Visual interface selected (simulation only).");break;
       case "kitSafe":s.kit.safe=!s.kit.safe;if(!s.kit.safe)s.kit.deep=false;note(s,"Simulated location is "+(s.kit.safe?"safe":"not safe")+".");break;
       case "kitDeep":s.kit.deep=s.kit.safe&&!s.kit.deep;note(s,s.kit.safe?"Overlay changed.":"Map only: simulated safety gate blocks deeper immersion.");break;
@@ -135,6 +147,6 @@ function createEngine(){
       default:note(s,"Unknown action ignored.");
     }return s;
   }
-  return {version,stations,destinations,roles,lessons,elements,targets,fresh,restore,lesson,completed,reduce,balance,filterIndex,shift,readyForFirstBreath,G};
+  return {version,stations,destinations,roles,lessons,elements,targets,fresh,restore,lesson,completed,reduce,balance,filterIndex,shift,readyForFirstBreath,G,R};
 }
 export const E = createEngine();

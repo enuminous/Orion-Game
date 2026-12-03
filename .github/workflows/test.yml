@@ -19,3 +19,6 @@ jobs:
       - run: node --check garden-ui.mjs
       - run: node test.mjs
       - run: node garden.test.mjs
+      - run: node --check rules.mjs
+      - run: node --check rules-ui.mjs
+      - run: node rules.test.mjs

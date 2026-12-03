@@ -48,9 +48,9 @@ function runTests(E){
     }
   }
   ok(enc.size===64,"exactly 64 configs");
-  const back=E.restore(JSON.parse(JSON.stringify(s)));ok(back.done.includes("firstBreath")&&back.avatar.name==="Pilot"&&back.filter.solved&&back.version===3,"v2 round trip");
+  const back=E.restore(JSON.parse(JSON.stringify(s)));ok(back.done.includes("firstBreath")&&back.avatar.name==="Pilot"&&back.filter.solved&&back.version===4,"v2 round trip");
   const legacy=E.restore({...s,version:1,station:"egg",done:[...s.done.filter(id=>!["dragonLore","firstBreath"].includes(id)),"egg"],egg:{warmth:100,hatched:true,greeting:"Welcome, friend",name:"Old dragon"}});
-  ok(legacy.version===3&&legacy.station==="guide"&&!Object.hasOwn(legacy,"egg"),"v1 migration retires egg");
+  ok(legacy.version===4&&legacy.station==="guide"&&!Object.hasOwn(legacy,"egg"),"v1 migration retires egg");
   ok(legacy.avatar.name==="Pilot"&&legacy.filter.solved&&legacy.xp===s.xp&&legacy.orbs===s.orbs&&JSON.stringify(legacy.inventory)===JSON.stringify(s.inventory),"v1 migration preserves progress");
   ok(E.completed(legacy)===10&&E.lesson(legacy)[5]==="dragonLore"&&!legacy.done.includes("firstBreath"),"v1 onboarding continuation");
   let extreme={...s,kronos:100,orion:0,done:s.done.filter(id=>id!=="firstBreath")};

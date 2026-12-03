@@ -1,6 +1,6 @@
 # ORION: The First Breath
 
-**v0.3.0 — The First Breath + Elder's Garden (GaiaNet)**
+**v0.4.0 — The First Breath + GaiaNet + Executable Rule Engine**
 
 Conceptual architecture and platform design: A. Beth Jones / TGS:ATE / ORION. Candidate implementation: Matthew Chenoweth Wright / Monolithic LLC. Based on [Starter Sandbox Design, December 2, 2026](https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view). No endorsement, coauthorship or ownership transfer is implied. No claim of physical validation.
 
@@ -52,3 +52,9 @@ Enter through the existing destination doors after exiting the Singularity pod. 
 The Garden's old house, event-horizon fence, raspberry portals, kitchen-table micro-world concept, paths and named biomes come from A. Beth Jones / TGS:ATE’s *Orion Chronicles Story Bible* (2026-12-02, sections 2 and 3c). Soil/water/biodiversity and recovery-window review adapt the Crystal Creek proposal. Map, meters, crop yields, rewards, trial rules and construction choices are provisional implementation details, not settled canon. The full 120-node skybox, live raids, shared MMO, hardware and dragon progression remain unimplemented. No external network or paid services are required for play. Existing v1/v2 local saves migrate to schema v3; v0.2 onboarding remains intact.
 
 Additional modules: `garden.mjs` (pure state and reducer), `garden-ui.mjs` (map and station UI), `garden.test.mjs` (regression tests). Run `node garden.test.mjs` in addition to `node test.mjs`.
+
+## v0.4.0 — Aristotle-informed rule engine
+
+The Universal Stone now includes 64 candidate skill orbs in four sets (Iron, Gold, Copper, Silver). Select an unsealed orb, practice successfully, and integrate pending levels through Meditation or the Garden Campfire. Gold lock requires level 100 and balanced currents in a safe zone. A gold-locked orb can transfer existing energy within its set without changing the lock or level; transfers award no energy bonus. Krion Orb currency remains separate. The escape pod returns to the home safe zone without deleting any progress. Destination doors show the Round 13 route and energy class, while unbuilt destinations remain unavailable. Existing v1–v3 saves migrate to schema v4 without inferring or awarding new orbs from old XP.
+
+`rules.mjs`, `rules-ui.mjs`, `rules.test.mjs` implement and test a bounded translation of the public Aristotle theorem catalogue. See `docs/RULE_LEDGER.md` for exact source identifiers, model boundaries, and deferred rules. Original Lean proof source and dependency audit are not independently replayed. The JavaScript regression suite is not a Lean proof. Run `node rules.test.mjs` alongside the existing tests.
