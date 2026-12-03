@@ -1,4 +1,6 @@
 import { R } from "./rules.mjs";
+import { W } from "./worlds.mjs";
+import { renderExpansionMap, renderExpansion, expansionTip, renderGardenCapstone } from "./worlds-ui.mjs";
 import { renderOrbPanel } from "./rules-ui.mjs";
 import { renderGardenMap, renderGardenStation, gardenTip } from "./garden-ui.mjs";
 import { E } from "./engine.mjs";
@@ -19,12 +21,14 @@ function grid(parent,n=2){const g=el("div",undefined,"grid"+n);parent.append(g);
 function detail(parent,label,fn){const d=el("details");d.append(el("summary",label));parent.append(d);fn(d);}
 const elementIcons={Fire:"△",Water:"≈",Air:"≋",Earth:"◇"};
 function render(){
- const l=E.lesson(s), inGarden=s.world==="garden";
+ const l=E.lesson(s), inGarden=s.world==="garden", inExpansion=Object.hasOwn(W.worlds,s.world);
  for(const k of ["kronos","orion"]){$(k).value=s[k];$(k+"Val").textContent=s[k]}
  $("krion").value=E.balance(s);$("krionVal").textContent=E.balance(s);$("identity").textContent=s.avatar.name;$("xp").textContent=s.xp+" XP · "+s.orbs+" Krion orbs · "+R.lockedCount(s.rules)+"/64 locks";
  $("standing").textContent=s.standing==="structure"?"Structure view":"Relationship view";$("standing").setAttribute("aria-pressed",String(s.standing==="relationship"));$("room").classList.toggle("relationship",s.standing==="relationship"||s.kit.deep);
  $("event").textContent=s.last+(s.paused?" (Paused)":"");
- $("worldLabel").textContent=inGarden?"GAIANET · ELDER\u0027S GARDEN":"LAYER 0 · PERSONAL HOME";$("worldTitle").textContent=inGarden?"Elder\u0027s Garden":"Singularity Room";$("room").hidden=inGarden;$("gardenMap").hidden=!inGarden;$("quick").hidden=inGarden;
+ $("worldLabel").textContent=inExpansion?"ORION · "+W.worlds[s.world].energy:inGarden?"GAIANET · ELDER'S GARDEN":"LAYER 0 · PERSONAL HOME";
+ $("worldTitle").textContent=inExpansion?W.worlds[s.world].name:inGarden?"Elder's Garden":"Singularity Room";
+ $("room").hidden=inGarden||inExpansion;$("gardenMap").hidden=!inGarden;$("expansionMap").hidden=!inExpansion;$("quick").hidden=inGarden||inExpansion;
  $("progress").textContent=E.completed(s)+"/"+E.lessons.length;$("lessonProgress").max=E.lessons.length;$("lessonProgress").value=E.completed(s);
  $("objective").textContent=l?l[1]:E.completed(s)===E.lessons.length?"The First Breath complete":"Free exploration";
  const help=["", " Nudge: ", " Example: ", " First step: ", " Full walkthrough: "];
@@ -33,10 +37,12 @@ function render(){
  $("guideText").textContent=tip;$("guideMemory").textContent="Spark knows only this local profile's lesson progress, selected station, choices and puzzle results. Spark has no access to other apps or accounts. Completed: "+(s.done.join(", ")||"none")+".";
  const gb=$("guideButtons");gb.replaceChildren();if(l){gb.append(button("Go to station","navigate",l[0],"gold"),button("More help","help"),button("I'm stuck, show me","show"),button("Explore freely","skip"));}else if(s.skipped)gb.append(button("Resume Guide","resumeGuide",null,"gold"));gb.append(button("Study / inhale","study"));
  if(inGarden){renderGardenMap($("gardenMap"),s,{el,button,dispatch});$("objective").textContent="Elder’s Garden · "+s.garden.role;$("guideText").textContent=gardenTip(s);$("guideMemory").textContent="Spark knows this local profile’s garden choices and discoveries. No outside access. The First Breath progress is retained.";$("progress").textContent=s.garden.solved.length+"/4 micro-worlds";$("lessonProgress").max=4;$("lessonProgress").value=s.garden.solved.length;gb.replaceChildren(button("Return home","gardenHome",null,"gold"),button("Study / inhale","study"));}
+ else if(inExpansion){renderExpansionMap($("expansionMap"),s,{el,button,dispatch});$("objective").textContent=W.worlds[s.world].name;$("guideText").textContent=expansionTip(s);$("guideMemory").textContent="Spark knows only local expansion discoveries, choices and progress. No live AI or shared account.";$("progress").textContent=s.expansion.visited.length+"/5 destinations";$("lessonProgress").max=5;$("lessonProgress").value=s.expansion.visited.length;gb.replaceChildren(button("Return home","expHome",null,"gold"),button("Escape to safe zone","escapePod"));}
  else for(const target of ["stations","quick"]){const box=$(target);box.replaceChildren();for(const st of E.stations){const b=el("button",target==="quick"?st[1]:undefined,target==="stations"?"station":"");b.type="button";b.setAttribute("aria-label",st[1]);b.setAttribute("aria-pressed",String(s.station===st[0]));if(target==="stations"){b.style.left=st[3]+"%";b.style.top=st[4]+"%";b.append(el("span",st[2]),el("div",st[1]));if(l&&l[0]===st[0])b.classList.add("objective");}b.onclick=()=>dispatch("navigate",st[0],true);box.append(b);}}
  const st=E.stations.find(x=>x[0]===s.station);$("playerMarker").style.left=st[3]+"%";$("playerMarker").style.top=(st[4]+5)+"%";
  const p=$("stationContent");p.replaceChildren();if(s.paused){heading(p,"Paused","The room is idle. No timer, penalty or automatic action.");actions(p,button("Resume game","resume",null,"gold"));}
- else if(inGarden)renderGardenStation(p,s,{el,button,actions,heading,note,tile,grid,detail});
+ else if(inGarden){renderGardenStation(p,s,{el,button,actions,heading,note,tile,grid,detail});if(s.garden.zone==="house")renderGardenCapstone(p,s,{el,button,actions,note});}
+ else if(inExpansion)renderExpansion(p,s,{el,button,actions,heading,note,tile,grid,detail,dispatch,labelInput});
  else renderStation(p);
 }
 function walkthrough(id){
@@ -125,19 +131,20 @@ function renderStation(p){
   else note(p,"All three visits completed. No geometry or physics claim follows.");
   detail(p,"Implementation rule",d=>{d.append(el("p","Provisional game rule: each active valve cycles together modulo four, inhale +1, exhale −1, hold unchanged. Three visits activate one, two, then three valves. Standing is represented by your choice, not an inferred mental state. This is not Beth's final quantitative coupling law."));});break;}
  case "doors":{
-  heading(p,"Destination doors","These are planned connections, not working multiplayer destinations.");
+  heading(p,"Destination doors","All six destinations have local playable slices. Follow the launch route; no multiplayer server is connected.");
   for(const d of E.destinations){
-    const id=R.portId(d==="Ascent"?"The Ascent":d),open=id==="garden",eligible=R.eligible(id,R.unlocked(s)),energy=R.energy(id)||"Unassigned";
-    const t=tile(p,d,(open?"GaiaNet expansion · open":eligible?"Prerequisites met · not yet built":"Under development · route not yet unlocked")+" · "+energy);t.classList.add("spaced");
-    if(open){const b=button("Enter Elder's Garden","gardenEnter",null,"gold");b.disabled=!eligible;t.append(b);if(!eligible)t.append(el("small","Exit your pod first."));}
+    const id=R.portId(d==="Ascent"?"The Ascent":d),eligible=id==="garden"?R.eligible(id,R.unlocked(s)):W.eligible(id,s);
+    const t=tile(p,d,(eligible?"Open · local playable":"Locked · follow launch route")+" · "+(R.energy(id)||"Unassigned"));t.classList.add("spaced");
+    const b=button("Enter "+d,id==="garden"?"gardenEnter":"expEnter",id,"gold");b.disabled=!eligible;t.append(b);
+    if(!eligible)t.append(el("small",id==="garden"||id==="uiar"?"Exit the pod first.":id==="playground"?"Visit Elder's Garden first.":id==="gate"?"Visit Playground and Ascent or Chronicles first.":"Visit Playground first."));
   }
-  note(p,"The Singularity Room stays your home. Elder’s Garden is a local playable expansion, not a shared MMO world. You can leave at any time and retain your local save.");break;}
+  note(p,"The Singularity Room stays your home. Garden → Playground → Ascent or Chronicles → ORION’s Gate. UIAR is a standalone simulation. Every destination permits a return home.");break;}
  }
 }
 const rel=$("relationships");for(const st of E.stations){if(st[0]==="pod")continue;const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","M50 50 L"+st[3]+" "+st[4]);rel.append(path);}
 $("standing").onclick=()=>dispatch("standing");
 $("escapePod").onclick=()=>dispatch("escapePod",null,true);
-$("panic").onclick=()=>{dispatch("pause");const l=E.lesson(s);$("nextStep").textContent="2. "+(s.world==="garden"?"Choose Return home or rest when ready.":l?l[2]:"Choose a room station when ready.");$("panicDialog").showModal();};
+$("panic").onclick=()=>{dispatch("pause");const l=E.lesson(s);$("nextStep").textContent="2. "+(s.world!=="home"?"Choose Return home or rest when ready.":l?l[2]:"Choose a room station when ready.");$("panicDialog").showModal();};
 $("continue").onclick=()=>{$("panicDialog").close();dispatch("resume");};
 $("rest").onclick=()=>$("panicDialog").close();
 $("panicDialog").addEventListener("cancel",()=>{persist()});

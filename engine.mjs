@@ -1,7 +1,8 @@
+import { W } from "./worlds.mjs";
 import { R } from "./rules.mjs";
 import { G } from "./garden.mjs";
 function createEngine(){
-  const version=4;
+  const version=5;
   const stations=[
     ["pod","Singularity","◉",50,50],["guide","Guide / Spark","✦",50,12],["mirror","Avatar mirror","◇",78,20],["council","Council circle","⬡",50,35],["stone","Universal Stone","◈",91,48],["practice","Practice floor","△",76,77],["meditation","Meditation","◎",50,88],["kit","UIAR kit bench","⌘",24,77],["poly","Poly alcove","≈",9,48],["filter","Filter console","⊞",50,66],["doors","Destination doors","⇥",88,10]
   ];
@@ -27,10 +28,10 @@ function createEngine(){
   const int=(n,min,max,fallback=min)=>Number.isInteger(n)&&n>=min&&n<=max?n:fallback;
   const allowed=(v,options,fallback=options[0])=>options.includes(v)?v:fallback;
   function fresh(name="Catalyst"){
-    return {version,name:string(name)||"Catalyst",avatar:{name:"Catalyst",form:"Human",palette:"Gold"},station:"pod",world:"home",garden:G.fresh(),rules:R.fresh(),exited:false,standing:"structure",kronos:50,orion:50,xp:0,orbs:0,inventory:{raw:3,product:0,compost:0},skills:{Fire:0,Water:0,Air:0,Earth:0},pending:[],council:roles.map(x=>({name:x[0],enabled:true})),decision:"",poly:{name:"Poly",care:0,translated:false},kit:{visual:"Glasses",safe:false,deep:false,watch:false,ear:false},filter:{valves:[0,0,0],visit:0,revealed:false,solved:false},puzzles:{poly:false,stone:false},reveal:{poly:false,stone:false},done:[],skipped:false,attempts:{},help:0,paused:false,practiceTarget:0,last:"Welcome to ORION. Exit the pod to begin.",log:[]};
+    return {version,name:string(name)||"Catalyst",avatar:{name:"Catalyst",form:"Human",palette:"Gold"},station:"pod",world:"home",garden:G.fresh(),rules:R.fresh(),expansion:W.fresh(),exited:false,standing:"structure",kronos:50,orion:50,xp:0,orbs:0,inventory:{raw:3,product:0,compost:0},skills:{Fire:0,Water:0,Air:0,Earth:0},pending:[],council:roles.map(x=>({name:x[0],enabled:true})),decision:"",poly:{name:"Poly",care:0,translated:false},kit:{visual:"Glasses",safe:false,deep:false,watch:false,ear:false},filter:{valves:[0,0,0],visit:0,revealed:false,solved:false},puzzles:{poly:false,stone:false},reveal:{poly:false,stone:false},done:[],skipped:false,attempts:{},help:0,paused:false,practiceTarget:0,last:"Welcome to ORION. Exit the pod to begin.",log:[]};
   }
   function restore(x){
-    if(!x||typeof x!=="object"||![1,2,3,version].includes(x.version))throw Error("Unsupported or invalid profile.");
+    if(!x||typeof x!=="object"||![1,2,3,4,version].includes(x.version))throw Error("Unsupported or invalid profile.");
     const legacy=x.version===1;
     const s=fresh(x.name), a=x.avatar||{}, p=x.poly||{}, k=x.kit||{}, f=x.filter||{};
     s.avatar={name:string(a.name)||"Catalyst",form:allowed(a.form,["Human","Luminous","Scaled","Synthetic"]),palette:allowed(a.palette,["Gold","Teal","Violet","Silver"])};
@@ -51,8 +52,12 @@ function createEngine(){
     s.log=Array.isArray(x.log)?x.log.filter(v=>typeof v==="string").slice(-25).map(v=>v.slice(0,180)):[];
     s.last=string(x.last,180)||"Profile loaded.";
     s.garden=x.version>=3?G.restore(x.garden):G.fresh();
-    s.rules=x.version===version?R.restore(x.rules):R.fresh();
+    s.rules=x.version>=4?R.restore(x.rules):R.fresh();
+    s.expansion=x.version===version?W.restore(x.expansion):W.fresh();
     s.world=x.version>=3&&x.world==="garden"&&s.exited&&s.garden.visited?"garden":"home";
+    if(x.version===version&&Object.hasOwn(W.worlds,x.world)&&s.exited&&s.expansion.visited.includes(x.world)&&W.eligible(x.world,s))s.world=x.world;
+    // A malformed imported snapshot cannot bypass the dragon prerequisites.
+    if(!W.earnedSeed(s)||!W.hasSun(s)){const d=W.fresh().dragon;s.expansion.dragon=d;}
     if(legacy){
       s.log=s.log.filter(v=>!/(egg|hatch|shell cracks|creature looks out|companion name saved)/i.test(v));
       note(s,"Profile upgraded: the dragon arc now belongs to the MMO. Your room, avatar, resources and completed lessons are preserved.");
@@ -90,6 +95,7 @@ function createEngine(){
       s.world="home";s.station="meditation";note(s,"Escape pod: returned safely. All inventory, pending abilities, skill levels, gold locks and garden progress retained.");return s;
     }
     if(type==="gardenEnter"&&!R.eligible("garden",R.unlocked(s))){note(s,"Exit the Singularity pod before visiting the Garden.");return s;}
+    if(W.action(s,type,v,{note,breath,integrate:integrateOrbs}))return s;
     if(typeof type==="string"&&G.action(s,type,v,{note,breath})){
       if(type==="gardenRest"&&s.world==="garden"&&s.garden.zone==="campfire"&&R.safeZone(s))integrateOrbs(s);
       return s;
@@ -147,6 +153,6 @@ function createEngine(){
       default:note(s,"Unknown action ignored.");
     }return s;
   }
-  return {version,stations,destinations,roles,lessons,elements,targets,fresh,restore,lesson,completed,reduce,balance,filterIndex,shift,readyForFirstBreath,G,R};
+  return {version,stations,destinations,roles,lessons,elements,targets,fresh,restore,lesson,completed,reduce,balance,filterIndex,shift,readyForFirstBreath,G,R,W};
 }
 export const E = createEngine();

@@ -61,3 +61,7 @@ Schema v3: v1/v2 migrations initialize new garden state without deleting existin
 ## v0.4.0 — executable specification layer
 
 Source: public [Aristotle proposition catalogue](https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code), and Story Bible 2026-12-02 §3b. The project provides named propositions reported Proved; the underlying complete proof sources were not obtained. The new module translates selected rules into pure predicates and reducer transitions. See `RULE_LEDGER.md`. New live scope: orb practice, pending integration, gold lock, energy transfers, lossless escape, door eligibility and energy classes. Future-only predicates for recording consent, collective capstone, skybox access and translation are not deployed multiplayer, recording, skybox or translation services. No original proof or empirical theory is certified. Schema v4 preserves old room and garden progress; local save data is user-controlled and not authoritative or tamper-proof. Four sets of 16, neutral 50/50, one energy per earned training event and the single training slot are provisional conventions; no transfer bonus, marksman rewards, trading or dragon ascension.
+
+## v0.5.0
+
+See `docs/EXPANSIONS.md` for the implemented local destinations and provisional mechanics. The shared browser profile remains the only persistence service; no production MMO, AI or hardware integration is claimed.

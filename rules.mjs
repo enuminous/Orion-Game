@@ -21,7 +21,7 @@ function createRules(){
  const matrix=q=>q.orbs.map((o,i)=>o.gold?i:null);
  const total=q=>q.orbs.reduce((n,o)=>n+o.energy,0);
  const groupTotal=(q,z)=>q.orbs.reduce((n,o,i)=>n+(group(i)===z?o.energy:0),0);
- const safeZone=s=>!s.paused&&((s.world==="home"&&s.station==="meditation")||(s.world==="garden"&&s.garden.zone==="campfire"));
+ const safeZone=s=>!s.paused&&((s.world==="home"&&s.station==="meditation")||(s.world==="garden"&&s.garden.zone==="campfire")||s.expansion?.zone?.[s.world]==="camp");
  const trainingZone=s=>!s.paused&&s.world==="home"&&s.station==="practice";
  const goldBalance=s=>s.kronos===50&&s.orion===50;
  function select(q,i){if(!isIndex(i)||q.orbs[i].gold)return false;q.selected=i;return true;}
@@ -47,13 +47,14 @@ function createRules(){
  // Eligibility is not deployment: no unbuilt destination is made playable by this model.
  function eligible(id,u){
   if(id==="home")return true;
+  if(id==="uiar")return !!u.home;
   if(id==="garden")return !!u.home;
   if(id==="playground")return !!(u.home&&u.garden);
   if(id==="ascent"||id==="chronicles")return !!(u.home&&u.garden&&u.playground);
   if(id==="gate")return !!(u.home&&u.garden&&u.playground&&(u.ascent||u.chronicles));
   return false;
  }
- const unlocked=s=>({home:s.exited===true,garden:s.exited===true&&s.garden.visited===true,playground:false,ascent:false,chronicles:false,gate:false});
+ const unlocked=s=>({home:s.exited===true,garden:s.exited===true&&s.garden.visited===true,playground:s.expansion?.visited?.includes("playground")===true,ascent:s.expansion?.visited?.includes("ascent")===true,chronicles:s.expansion?.visited?.includes("chronicles")===true,gate:s.expansion?.visited?.includes("gate")===true});
  const portId=name=>ports.find(p=>p[1]===name)?.[0]||null;
  const energy=id=>ports.find(p=>p[0]===id)?.[2]||null;
  const unanimous=v=>Array.isArray(v)&&v.length>0&&v.every(x=>x===true);

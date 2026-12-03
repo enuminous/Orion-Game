@@ -73,7 +73,7 @@ const saved=snapshot({rules:s.rules,inventory:s.inventory,garden:s.garden,pendin
 s=act(s,"escapePod");ok(s.world==="home"&&s.station==="meditation"&&s.paused,"escape available while paused");
 ok(snapshot({rules:s.rules,inventory:s.inventory,garden:s.garden,pending:s.pending,skills:s.skills,xp:s.xp,orbs:s.orbs})===saved,"no escape loss");
 s=act(s,"resume");const before=snapshot(s.rules);s=act(s,"avatar",{name:"Test",form:"Scaled",palette:"Gold"});ok(snapshot(s.rules)===before,"cosmetic changes preserve orbs");
-const loaded=E.restore(JSON.parse(JSON.stringify(s)));ok(loaded.version===4&&snapshot(loaded.rules)===snapshot(s.rules)&&loaded.garden.plots[0]===1,"v4 roundtrip");
-const v3=E.restore({...s,version:3,rules:undefined});ok(v3.version===4&&v3.garden.plots[0]===1&&R.total(v3.rules)===0&&v3.xp===s.xp,"v3 migration preserves garden, no fabricated locks");
+const loaded=E.restore(JSON.parse(JSON.stringify(s)));ok(loaded.version===5&&snapshot(loaded.rules)===snapshot(s.rules)&&loaded.garden.plots[0]===1,"v4 roundtrip");
+const v3=E.restore({...s,version:3,rules:undefined});ok(v3.version===5&&v3.garden.plots[0]===1&&R.total(v3.rules)===0&&v3.xp===s.xp,"v3 migration preserves garden, no fabricated locks");
 const bad=R.restore({selected:99,orbs:[{level:0,pending:101,energy:-1,gold:true}]});ok(bad.selected===null&&!bad.orbs[0].gold&&bad.orbs[0].pending===0&&bad.orbs[0].energy===0,"malformed save");
 console.log(JSON.stringify({ruleChecks:n,failed:0},null,2));

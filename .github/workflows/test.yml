@@ -22,3 +22,7 @@ jobs:
       - run: node --check rules.mjs
       - run: node --check rules-ui.mjs
       - run: node rules.test.mjs
+      - run: node --check skybox.mjs
+      - run: node --check worlds.mjs
+      - run: node --check worlds-ui.mjs
+      - run: node worlds.test.mjs

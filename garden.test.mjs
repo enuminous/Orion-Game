@@ -33,7 +33,7 @@ s=act(s,"gardenGo","fence");s=act(s,"gardenGo","storm");s=act(s,"gardenObserve")
 s=act(s,"gardenGo","fence");s=act(s,"gardenGo","ghostie");const oldXP=s.xp;s=act(s,"gardenMemorial","Listen quietly");ok(s.garden.solved.includes("ghostie")&&s.xp===oldXP,"optional remembrance no reward");
 s=act(s,"gardenGo","fence");s=act(s,"gardenGo","pyramid");s=act(s,"gardenPyramid","bridge");ok(!s.garden.solved.includes("pyramid"),"pyramid requires evidence");s=act(s,"gardenObserve");s=act(s,"gardenPyramid","bridge");ok(s.garden.solved.length===4,"all four nested trials");
 const saved=E.restore(JSON.parse(JSON.stringify(s)));ok(saved.world==="garden"&&saved.garden.zone==="pyramid"&&saved.garden.solved.length===4&&saved.garden.built[0]==="rain","v3 round trip");
-const v2=E.restore({...s,version:2,world:undefined,garden:undefined});ok(v2.version===4&&v2.world==="home"&&v2.inventory.raw===s.inventory.raw&&!v2.garden.visited,"v2 migration");
+const v2=E.restore({...s,version:2,world:undefined,garden:undefined});ok(v2.version===5&&v2.world==="home"&&v2.inventory.raw===s.inventory.raw&&!v2.garden.visited,"v2 migration");
 const invalid=E.restore({...s,garden:{...s.garden,health:{soil:-1,water:101,biodiversity:80},seeds:3,plots:[3,3,3],zone:"bad"}});ok(invalid.garden.health.soil===72&&invalid.garden.health.water===72&&invalid.garden.seeds===3&&invalid.garden.plots.every(x=>x===0)&&invalid.garden.zone==="house","save normalization");
 s=act(s,"gardenHome");s=act(s,"gardenPlant",0);ok(s.world==="home"&&s.garden.plots[0]===0,"world boundary");
 s=act(s,"gardenEnter");s=act(s,"gardenGo","campfire");s.pending=["Fire"];const fire=s.skills.Fire;s=act(s,"gardenRest");ok(s.pending.length===0&&s.skills.Fire===fire+1,"shared skill integration");

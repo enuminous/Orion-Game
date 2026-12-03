@@ -1,6 +1,6 @@
 # ORION: The First Breath
 
-**v0.4.0 — The First Breath + GaiaNet + Executable Rule Engine**
+**v0.5.0 — ORION connected local worlds**
 
 Conceptual architecture and platform design: A. Beth Jones / TGS:ATE / ORION. Candidate implementation: Matthew Chenoweth Wright / Monolithic LLC. Based on [Starter Sandbox Design, December 2, 2026](https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view). No endorsement, coauthorship or ownership transfer is implied. No claim of physical validation.
 
@@ -58,3 +58,7 @@ Additional modules: `garden.mjs` (pure state and reducer), `garden-ui.mjs` (map 
 The Universal Stone now includes 64 candidate skill orbs in four sets (Iron, Gold, Copper, Silver). Select an unsealed orb, practice successfully, and integrate pending levels through Meditation or the Garden Campfire. Gold lock requires level 100 and balanced currents in a safe zone. A gold-locked orb can transfer existing energy within its set without changing the lock or level; transfers award no energy bonus. Krion Orb currency remains separate. The escape pod returns to the home safe zone without deleting any progress. Destination doors show the Round 13 route and energy class, while unbuilt destinations remain unavailable. Existing v1–v3 saves migrate to schema v4 without inferring or awarding new orbs from old XP.
 
 `rules.mjs`, `rules-ui.mjs`, `rules.test.mjs` implement and test a bounded translation of the public Aristotle theorem catalogue. See `docs/RULE_LEDGER.md` for exact source identifiers, model boundaries, and deferred rules. Original Lean proof source and dependency audit are not independently replayed. The JavaScript regression suite is not a Lean proof. Run `node rules.test.mjs` alongside the existing tests.
+
+## v0.5.0 — connected world expansion
+
+All planned destination doors have playable **local** slices. Follow Garden → Playground → Ascent or Chronicles → Gate; UIAR is independently accessible after pod exit. Includes arena movement, schematic editor, classrooms, Codex, ability forge, Crystal Creek settlement, environmental recovery/council approval, scripted Poly evolution, local market, 600-cell adjacency exploration, quest-gated solar travel, 64-lock dragon hatch, provisional 144-node morph progression, 13 sequential trials, and hardware/consent simulations. Existing saves migrate to schema 5. No real multiplayer service or hardware is connected. See [Expansion ledger](docs/EXPANSIONS.md).
