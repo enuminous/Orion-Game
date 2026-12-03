@@ -1,6 +1,6 @@
 # ORION: The First Breath
 
-**Tier 1 Singularity Room — browser starter sandbox, v0.2.0**
+**v0.3.0 — The First Breath + Elder's Garden (GaiaNet)**
 
 Conceptual architecture and platform design: A. Beth Jones / TGS:ATE / ORION. Candidate implementation: Matthew Chenoweth Wright / Monolithic LLC. Based on [Starter Sandbox Design, December 2, 2026](https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view). No endorsement, coauthorship or ownership transfer is implied. No claim of physical validation.
 
@@ -44,3 +44,11 @@ Regression checks include the v1-to-v2 save migration, removal of the egg and de
 ## December 2 design revision
 
 Source: [Starter Sandbox Design](https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view), revised 2026-12-02 (17:34 PST). The source explicitly retires the egg station and changes the closing beat to player-chosen KRION balance. The 50/50 target and rounding-toward-neutral hold are provisional software conventions. No real wearable, identity, age or biometric collection is implemented. Future biometric policy is taught as design intent only; its privacy and compliance claims require independent assessment before implementation.
+
+## v0.3.0 — Elder’s Garden
+
+Enter through the existing destination doors after exiting the Singularity pod. No onboarding completion is required. Choose Keeper, Builder or Hybrid, cultivate three reusable seed beds, share materials with the Universal Stone, test two builds against Gaia's vote at the kitchen table, integrate skills at the Campfire and enter four raspberry portals. Return home at any time, including when paused. The room remains the permanent hub.
+
+The Garden's old house, event-horizon fence, raspberry portals, kitchen-table micro-world concept, paths and named biomes come from A. Beth Jones / TGS:ATE’s *Orion Chronicles Story Bible* (2026-12-02, sections 2 and 3c). Soil/water/biodiversity and recovery-window review adapt the Crystal Creek proposal. Map, meters, crop yields, rewards, trial rules and construction choices are provisional implementation details, not settled canon. The full 120-node skybox, live raids, shared MMO, hardware and dragon progression remain unimplemented. No external network or paid services are required for play. Existing v1/v2 local saves migrate to schema v3; v0.2 onboarding remains intact.
+
+Additional modules: `garden.mjs` (pure state and reducer), `garden-ui.mjs` (map and station UI), `garden.test.mjs` (regression tests). Run `node garden.test.mjs` in addition to `node test.mjs`.

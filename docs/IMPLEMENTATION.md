@@ -38,3 +38,22 @@ Before calling this production-ready, test on desktop and mobile browsers, keybo
 ## Revision 0.2.0 — 2026-12-02
 
 The updated design explicitly places the dragon egg and full dragon arc in Tier 2. Eleven room stations remain, with twelve tutorial objectives. The Guide teaches the five-step ladder and the sun requirement; the final tutorial action is a player-selected regulated hold. The provisional target is Kronos = Orion = 50 (KRION = 100); integer rounding now moves toward neutral, so either extreme reaches neutral in at most six holds. This is a design implementation choice, not the canonical KRION equation. v1 local profiles and imports migrate to v2, retiring the egg state and obsolete egg lesson, retaining avatar, inventory, meters, skills, other completed lessons and Poly. Old egg station redirects to Guide. The new lore and closing balance lesson remain to be completed. No Tier 2 identity, age, sensor or biometric collection is implemented. Proposed wearable age rules are informational only; parent-account linkage by itself does not establish anonymity or compliance.
+
+## v0.3.0 — Garden expansion
+
+Source: A. Beth Jones / TGS:ATE, *Orion Chronicles Story Bible*, 2 December 2026, §2 (Crystal Creek) and §3c (Elder's Garden/GaiaNet, Campfire). Codex entries are proposals; the implementation is a reviewable prototype, not canon approval.
+
+| Source concept | Working slice | Limits |
+|---|---|---|
+| Old house, fence, kitchen table | Garden hub and interactive 2D location map | no real 600-cell skybox or 3D movement |
+| Raspberry toroidal portals | Four enterable nested local trials | no physical or networked worlds |
+| Keepers / Builders / Hybrids | freely changeable role preference | no class restriction |
+| Mycelial Gardens | inspect and reconnect network | fictional healing |
+| Toroidal Storms | four-phase rotation, evidence and hold | provisional dynamics |
+| Ghostie Groves | optional fictional remembrance, no reward/disclosure | no mental-health assessment |
+| Pyramid Nexuses | evidence-based path puzzle | solo introductory trial, no raid |
+| Crystal Creek Gaia vote | three health metrics, fixed pre-build baseline, three recovery turns, review/rework/cancel | provisional local model; no real-world ecological prediction |
+| Campfire | integrate pending skills, regulate currents | no combat or PvP |
+| Circular economy | three reusable seeds, crops produce shared raw/compost, build consumes two raw | bounded toy economy |
+
+Schema v3: v1/v2 migrations initialize new garden state without deleting existing profile progress. `world` separates the home hub and Garden; location is validated on restore. Garden actions are reducer-guarded, gameplay is paused by Don't Panic, and home return is always available. Health is clamped, crop stages are explicit, projects preserve a baseline until accepted or cancelled, trials reward once. Review tests verify these properties for the implemented model, not platform-wide production security or accessibility. Numeric rules are implementation proposals. No biometrics, accounts, MMO or dragon egg added.

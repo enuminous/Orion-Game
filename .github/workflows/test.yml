@@ -15,4 +15,7 @@ jobs:
           node-version: '22'
       - run: node --check engine.mjs
       - run: node --check app.mjs
+      - run: node --check garden.mjs
+      - run: node --check garden-ui.mjs
       - run: node test.mjs
+      - run: node garden.test.mjs
