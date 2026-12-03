@@ -1,3 +1,4 @@
+import { installLocalRoom } from "./local-room.mjs";
 import { R } from "./rules.mjs";
 import { W } from "./worlds.mjs";
 import { renderExpansionMap, renderExpansion, expansionTip, renderGardenCapstone } from "./worlds-ui.mjs";
@@ -159,3 +160,5 @@ $("createProfile").onclick=()=>{if(Object.keys(book.profiles).length>=50){$("pro
 $("exportProfile").onclick=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download="orion-profile.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),500);};
 $("importProfile").onchange=async ev=>{const f=ev.target.files[0];try{if(!f||f.size>200000||Object.keys(book.profiles).length>=50)throw Error("Invalid file or profile limit reached.");const p=E.restore(JSON.parse(await f.text()));persist();const id=newId();book.profiles[id]=p;book.active=id;s=p;persist();render();profileUI();$("profileMessage").textContent="Profile imported."}catch(e){$("profileMessage").textContent="Import rejected: "+e.message}ev.target.value="";};
 persist();render();
+
+installLocalRoom(document.querySelector("footer").parentNode.insertBefore(document.createElement("div"),document.querySelector("footer")));

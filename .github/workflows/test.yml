@@ -26,3 +26,5 @@ jobs:
       - run: node --check worlds.mjs
       - run: node --check worlds-ui.mjs
       - run: node worlds.test.mjs
+      - run: node --check local-room.mjs
+      - run: node server.test.mjs
