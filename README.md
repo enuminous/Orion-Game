@@ -18,3 +18,7 @@ This is an implementation correction based on Beth's explicit sequence. The curr
 Run locally: `python3 -m http.server 8000`, open http://localhost:8000. No sensors, AI APIs, accounts or paid services required. The new sandbox uses a distinct browser storage key; old Connected Worlds profiles are not deleted, migrated or exposed by default. The legacy reducer, tests, and development server remain inactive with respect to the player-facing sandbox.
 
 Test: `node sandbox.test.mjs`; CI also retains the historical engine and server regression tests.
+
+## Source packet revision, 3 December 2026
+
+The new materials compiled at Beth's direction establish the public landing definitions, Guide family and absence of canonical numeric KRION rules. The landing summaries now use [Beth's ORION Global Project definitions](https://www.tgsate.com/orion-global-project). The Guide organizes 37 recovered entries with topical filtering, claim-type labels and original-source links; it remains an incomplete index. The meter sandbox explicitly distinguishes momentary balance from a historical demonstration. No canonical completion or new destination is awarded. Existing storage key and save schema remain unchanged. See the source ledger for open design decisions.

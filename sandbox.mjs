@@ -7,33 +7,290 @@ function createSandbox(){
  {id:"pod",name:"Poly pod",description:"The kit’s physical anchor. The Poly is the organism; the pod is its biosphere. The starter linguistic Poly helps with translation.",demo:"Preview pod"}
  ];
  const platforms=[
- ["The Ascent","Education, skill lines, classrooms, lessons, tests and training quests."],
- ["The Orion Chronicles","The planned role-playing MMO: character development, exploration, crafting, cities and community projects."],
- ["ORION's Gate","The thirteen-stage gauntlet."],
- ["The Playground","The social and interactive platform, including shared activities and the Polygon Arena."],
- ["Elder's Garden","The ancestral tree, attached to the opening ceremonies and real game tutorials."]
- ];
+  [
+    "The Ascent",
+    "A standalone education platform designed for accredited learning, diplomas and STEM certifications. Human execution is to be demonstrated cryptographically; the Zero AI Automation rule permits tutoring but requires students to do their own assessed work. Advancement is merit-based."
+  ],
+  [
+    "The Orion Chronicles",
+    "The planned MMO and experiential game-world layer. Its purpose is to let participants experience the ORION philosophy through play."
+  ],
+  [
+    "ORION's Gate",
+    "The global community projects platform for moving theory toward verified real-world deployment. Submissions are intended to pass the 13-Level Gauntlet, with epistemic tags and adversarial audits; humans retain the final deployment decision."
+  ],
+  [
+    "The Playground",
+    "The public-facing social and creative community front door, distinct from the formal project record and the MMO."
+  ],
+  [
+    "Elder's Garden",
+    "The capstone home and global community ancestral tree: wisdom archives, family archives and lineages, public profiles and life-bubbles, celebrations and graduations, and active tutorials/onboarding. It belongs to opening ceremonies and real game tutorials, outside this sandbox."
+  ]
+];
+ const links={"global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
+ const sourceNames={"global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
  const guide=[
- ["ORION Global Project","The larger platform encompasses The Ascent, The Orion Chronicles, ORION's Gate, The Playground and Elder's Garden. This starter sandbox is only the landing page, Singularity Room and one meter tutorial room.","Beth's 3 December 2026 sequence","Platform"],
- ["Singularity Room","The player's private navigation and personal home environment. UIAR is taught here first, followed by orientation to the Guide.","Starter Sandbox Design §5; Beth's 3 December correction","Platform"],
- ["UIAR","Universally Integrated Augmented Reality: the kit, helper agents and world-state they connect to. The browser sandbox teaches the kit without collecting biometric or hardware data.","Starter Sandbox Design §11","Technology"],
- ["Watch","Map and routing, including heading and distance; vitals belong to future hardware, not this sandbox.","Starter Sandbox Design §11","Technology"],
- ["Earpiece","Audio, Poly translation and the deeper-immersion toggle.","Starter Sandbox Design §11","Technology"],
- ["Glasses and lenses","Alternative visual output interfaces. In the simulation, an unsafe location permits map output only.","Starter Sandbox Design §11; Aristotle RoundThirteen.unsafe_map_only","Technology"],
- ["Poly and pod","The Poly is the organism and the pod its biosphere. Linguistic Polys translate; safety messages must always remain understandable. Growth and ascension belong to the real game.","Starter Sandbox Design §12; Aristotle RoundElevenDeepCrawl.gold_locked_needs_no_pod","ORION fiction"],
- ["Kronos","The kinetic current: spread, appetite, motion and the push that scatters. It is not a moral faction.","Starter Sandbox Design §9; Story Bible §3b","ORION game lore"],
- ["Orion","The structuring current: lock, pattern, form and the pull that holds. It is not a moral faction.","Starter Sandbox Design §9; Story Bible §3b","ORION game lore"],
- ["KRION","Regulated balance between Kronos and Orion, held by choice rather than maximizing one current. The exact numerical balance rule for the final game is not recovered here.","Starter Sandbox Design §9; Story Bible §3b","ORION game lore"],
- ["Inhale, exhale and hold","Inhale gathers and learns; exhale creates and releases; hold preserves and integrates. These are operations, not additional valve configurations.","Starter Sandbox Design §3 and §13","ORION game lore"],
- ["Standing","Different renderings can expose different relationships in the same environment. Evidence is still required; a different view does not automatically prove truth.","Starter Sandbox Design §4","ORION game lore"],
- ["Catalyst and council","Five advisory seats support the human Catalyst: Prism, Blade, Matriarch, Compass and Auditor. The human holds the final call. The sandbox has no live AI.","Starter Sandbox Design §7; Story Bible §3c","Governance"],
- ["Dragon progression","The dragon egg belongs to high-level MMO progression: organism, sentient species, sapient species, sapient planet, sapient solar system. All 64 character nodes must be gold-locked to earn the dragon seed; hatching requires a sun. No egg or hatch exists in this sandbox.","Starter Sandbox Design §7 and §20; Story Bible §3d","ORION fiction"],
- ["The Ascent",platforms[0][1],"Story Bible §3a","Future platform"],
- ["The Orion Chronicles",platforms[1][1],"Story Bible §3a","Future platform"],
- ["ORION's Gate",platforms[2][1],"Starter Sandbox Design §15; Beth's 3 December correction","Future platform"],
- ["The Playground",platforms[3][1],"Story Bible §3a","Future platform"],
- ["Elder's Garden",platforms[4][1]+" Not part of the starter sandbox.","Beth's 3 December correction","Future platform"]
- ];
+  [
+    "ORION Global Project",
+    "The ORION Engine is the umbrella coordination framework for distinct community, education, MMO and project environments. This sandbox introduces the Singularity, UIAR, Guide and one meter room.",
+    "global",
+    "Platform",
+    "Design record"
+  ],
+  [
+    "Engine philosophy",
+    "Capability does not automatically become authority. Learning, testing and improvement do not by themselves grant execution or deployment rights.",
+    "global",
+    "Governance",
+    "Design record"
+  ],
+  [
+    "Sovereign Singularity",
+    "The intended private encrypted personal home and navigation hub, with avatar and copilot management. This browser demonstration uses local storage, not encrypted accounts.",
+    "global",
+    "Platform",
+    "Design record"
+  ],
+  [
+    "The Ascent",
+    "A standalone education platform designed for accredited learning, diplomas and STEM certifications. Human execution is to be demonstrated cryptographically; the Zero AI Automation rule permits tutoring but requires students to do their own assessed work. Advancement is merit-based.",
+    "global",
+    "Platform",
+    "Future design"
+  ],
+  [
+    "The Orion Chronicles",
+    "The planned MMO and experiential game-world layer. Its purpose is to let participants experience the ORION philosophy through play.",
+    "global",
+    "Platform",
+    "Future design"
+  ],
+  [
+    "ORION's Gate",
+    "The global community projects platform for moving theory toward verified real-world deployment. Submissions are intended to pass the 13-Level Gauntlet, with epistemic tags and adversarial audits; humans retain the final deployment decision.",
+    "global",
+    "Platform",
+    "Future design"
+  ],
+  [
+    "The Playground",
+    "The public-facing social and creative community front door, distinct from the formal project record and the MMO.",
+    "global",
+    "Platform",
+    "Future design"
+  ],
+  [
+    "Elder's Garden",
+    "The capstone home and global community ancestral tree: wisdom archives, family archives and lineages, public profiles and life-bubbles, celebrations and graduations, and active tutorials/onboarding. It belongs to opening ceremonies and real game tutorials, outside this sandbox.",
+    "global",
+    "Platform",
+    "Future design"
+  ],
+  [
+    "UIAR",
+    "Universally Integrated Augmented Reality: the kit, helper agents and persistent world-state. Screens remain a baseline option. This sandbox collects no biometric or hardware data.",
+    "starter",
+    "Technology",
+    "Design record"
+  ],
+  [
+    "Watch",
+    "The map and routing interface (route, heading, distance); real vitals belong to future hardware, not this sandbox.",
+    "starter",
+    "Technology",
+    "Design record"
+  ],
+  [
+    "Earpiece",
+    "Audio, translation through the Poly and a toggle for deeper immersion.",
+    "starter",
+    "Technology",
+    "Design record"
+  ],
+  [
+    "Glasses or lenses",
+    "Alternative visual interfaces. The modeled safety gate grants only map-level output when the simulated reading is unsafe.",
+    "aristotle",
+    "Technology",
+    "Model result reported proved"
+  ],
+  [
+    "Poly and pod",
+    "The Poly is the organism; the pod is its biosphere and the kit's physical anchor. Linguistic Polys translate. Safety messages remain understandable even without a pod.",
+    "starter",
+    "Lore",
+    "ORION fiction"
+  ],
+  [
+    "Translation safety",
+    "The catalogue's PolyPod model makes safety text understandable regardless of ordinary language access. Gold-locked languages need no pod in that model.",
+    "aristotle",
+    "Governance",
+    "Model result reported proved"
+  ],
+  [
+    "Orion's Guide to the Galaxy",
+    "A navigable encyclopedia and teaching framework. Entries point to original sources rather than copying their documents. The tutorial is the Guide.",
+    "starter",
+    "Guide",
+    "Design record"
+  ],
+  [
+    "How to Navigate the Cosmos",
+    "The HUD and Hitchhiker's-Guide-style instructional handbook, the front door for the team. The compiled corpus does not yet exist.",
+    "starter",
+    "Guide",
+    "Recovered design description"
+  ],
+  [
+    "Never-Stuck tutorial",
+    "Help climbs from one task sentence through a nudge, worked example and first step to a full walkthrough. A player may request the highest rung immediately. Help does not decline within a task.",
+    "aristotle",
+    "Guide",
+    "Model result reported proved"
+  ],
+  [
+    "One Thing filter",
+    "Present one main teaching action at a time; keep additional details available on request.",
+    "starter",
+    "Guide",
+    "Design record"
+  ],
+  [
+    "Real and magic",
+    "Label fictional lore, mathematical statements, proposals and design records separately. Let players consult the original source.",
+    "starter",
+    "Guide",
+    "Design record"
+  ],
+  [
+    "Don't Panic",
+    "Always available and free: breathe and pause, one concrete next step, ask a friend. Spark is the guide character. The future design describes a Synergy badge for asking; no badge or reward is issued in this sandbox.",
+    "starter",
+    "Guide",
+    "Design record"
+  ],
+  [
+    "Time-In",
+    "Never isolate a player without a promise. The sandbox has no forced isolation or timed lockout.",
+    "starter",
+    "Guide",
+    "Recovered design description"
+  ],
+  [
+    "Universal Stone",
+    "The Guide's future in-world pocket interface for statistics, inventory, progression, map, social, macros, ledger, curriculum and vault. Craftable tiers are optional; Krion Orbs earned in play enhance Stones and other chassis. The encyclopedia is not dependent on this item.",
+    "starter",
+    "Technology",
+    "Future design"
+  ],
+  [
+    "Codex of Everything",
+    "The future deep library of the Guide, unlocked through the Hidden Key cipher quest. It grants knowledge rather than authority and never bypasses privacy or child-safety rules.",
+    "starter",
+    "Guide",
+    "Future design"
+  ],
+  [
+    "Kronos",
+    "Kinetic current: spread, appetite, motion, the push that scatters. Not a moral faction.",
+    "starter",
+    "Energy",
+    "ORION game lore"
+  ],
+  [
+    "Orion",
+    "Structuring current: lock, pattern, form, the pull that holds. Not a moral faction.",
+    "starter",
+    "Energy",
+    "ORION game lore"
+  ],
+  [
+    "KRION",
+    "Regulated balance between the two currents, held by choice rather than maximizing one. There is no settled numerical increment table, balance criterion or tutorial completion condition in the recovered record.",
+    "starter",
+    "Energy",
+    "ORION game lore"
+  ],
+  [
+    "Inhale",
+    "Gather information, absorb resources, investigate and learn.",
+    "starter",
+    "Energy",
+    "ORION game lore"
+  ],
+  [
+    "Exhale",
+    "Create, communicate, transform and release.",
+    "starter",
+    "Energy",
+    "ORION game lore"
+  ],
+  [
+    "Hold",
+    "Preserve, defend, store and suspend transformation. Indefinite holding can produce stagnation; it is not a universal winning operation.",
+    "starter",
+    "Energy",
+    "ORION game lore"
+  ],
+  [
+    "Standing",
+    "Observer intent selects among available possibilities. A different rendering may expose new relationships but does not itself establish truth.",
+    "starter",
+    "Energy",
+    "ORION game lore"
+  ],
+  [
+    "Filter — 64 configurations",
+    "Three four-way choices give 4³ = 64 configurations. Inhale, exhale and hold are transitions, not additional independent coordinates; 192 is not the canonical configuration count.",
+    "starter",
+    "Geometry",
+    "Mathematical count and design convention"
+  ],
+  [
+    "Skybox — 120 vertices",
+    "The regular 600-cell has 120 vertices, 720 edges and 12 neighbors per vertex. This mathematical count is distinct from character progression. No skybox is playable in this sandbox.",
+    "aristotle",
+    "Geometry",
+    "Mathematics"
+  ],
+  [
+    "Dragon morph — 144",
+    "The dragon's shell-scale harmonic progression is 12 × 12 = 144, not a skybox vertex count. The 64-node character grid is separate.",
+    "starter",
+    "Lore",
+    "ORION fiction"
+  ],
+  [
+    "Dragon progression",
+    "The golden egg is high-level MMO progression. Gold-locking 64 character nodes produces the seed; a sun is required for hatching. The ladder runs organism → sentient species → sapient species → sapient planet → sapient solar system. No egg exists in this sandbox.",
+    "starter",
+    "Lore",
+    "ORION fiction"
+  ],
+  [
+    "Catalyst and council",
+    "Prism, Blade, Matriarch, Compass and Auditor advise the human Catalyst. The human retains the final decision; capability does not grant authority.",
+    "starter",
+    "Governance",
+    "Design record"
+  ],
+  [
+    "Architecture equation 10",
+    "ρ″ = −V′(ρ) − γρ′ + D(ρ,k). The interpretive breath equation concerns an architectural streamline; it is not a Kronos/Orion HUD meter formula or validated physical law.",
+    "blueprint",
+    "Energy",
+    "Interpretive architecture"
+  ],
+  [
+    "Current sandbox meter model",
+    "The existing 0–100 numerical values and neutral point are Monolithic's provisional software demonstration. They are not canonical KRION equations and create no game progression or credential.",
+    "starter",
+    "Energy",
+    "Provisional implementation"
+  ]
+];
  const fresh=()=>({version,page:"landing",uiar:0,guideDone:false,tutorialDone:false,safe:false,deep:false,visual:"Glasses",kronos:50,orion:50,demonstrated:false,paused:false,help:0,notice:"Welcome to the ORION Global Project."});
  const bounded=(v,lo,hi,d)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:d;
  function restore(x){
@@ -62,9 +319,9 @@ function createSandbox(){
   if(s.paused)return msg("Resume before continuing the tutorial.");
   if(t==="enter"&&s.page==="landing"){s.page="singularity";return msg("Welcome to your Singularity Room. UIAR comes first.");}
   if(t==="returnRoom"){s.page="singularity";return msg("Returned to the Singularity Room.");}
-  if(t==="openGuide"){if(s.page==="singularity"&&s.uiar===4){s.page="guide";return msg("Orion's Guide to the Galaxy is open.");}return msg("Complete the four UIAR introductions first.");}
+  if(t==="openGuide"){if(s.page==="singularity"&&s.uiar===4){s.page="guide";s.help=0;return msg("Orion's Guide to the Galaxy is open.");}return msg("Complete the four UIAR introductions first.");}
   if(t==="finishGuide"){if(s.page==="guide"&&s.uiar===4){s.guideDone=true;return msg("Guide orientation complete. You may enter the one tutorial room.");}return msg("Open the Guide after UIAR first.");}
-  if(t==="enterTutorial"){if(s.page==="guide"&&s.uiar===4&&s.guideDone){s.page="tutorial";return msg("One tutorial room: observe how Kronos and Orion regulate into KRION.");}return msg("Complete UIAR and Guide orientation before entering.");}
+  if(t==="enterTutorial"){if(s.page==="guide"&&s.uiar===4&&s.guideDone){s.page="tutorial";s.help=0;return msg("One tutorial room: observe how Kronos and Orion regulate into KRION.");}return msg("Complete UIAR and Guide orientation before entering.");}
   if(s.page==="singularity"){
    if(t==="deviceDone"&&s.uiar<4&&v===devices[s.uiar].id){s.uiar++;s.help=0;return msg(s.uiar===4?"UIAR introduction complete. Open Orion's Guide to the Galaxy.":"Device introduction complete. Continue to the next device.");}
    if(t==="safe"){s.safe=!s.safe;if(!s.safe)s.deep=false;return msg(s.safe?"Simulated safe location. Deeper visual output can now be demonstrated.":"Map only. Deeper overlay disabled.");}
@@ -76,11 +333,11 @@ function createSandbox(){
    if(v==="exhale"){s.kronos=clamp(s.kronos-3);s.orion=clamp(s.orion+6);}
    if(v==="hold"){s.kronos=50+Math.trunc((s.kronos-50)/2);s.orion=50+Math.trunc((s.orion-50)/2);}
    if(!balanced(s))s.demonstrated=true;
-   if(s.demonstrated&&balanced(s)){s.tutorialDone=true;return msg("You have demonstrated regulated KRION balance. This completes the current sandbox; no future world opens.");}
+   if(s.demonstrated&&balanced(s)){s.tutorialDone=true;return msg("The provisional model is at its neutral point. A demonstration is recorded, not canonical completion or a permanent lock.");}
    return msg("Observe the currents. Choose another operation when ready.");
   }
   return msg("That action is not available at this step.");
  }
- return {version,devices,platforms,guide,fresh,restore,reduce,score,balanced};
+ return {version,devices,platforms,guide,links,sourceNames,fresh,restore,reduce,score,balanced};
 }
 export const S = createSandbox();
