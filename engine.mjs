@@ -91,7 +91,7 @@ function createEngine(){
     }
     if(type==="gardenEnter"&&!R.eligible("garden",R.unlocked(s))){note(s,"Exit the Singularity pod before visiting the Garden.");return s;}
     if(typeof type==="string"&&G.action(s,type,v,{note,breath})){
-      if(type==="gardenRest"&&R.safeZone(s))integrateOrbs(s);
+      if(type==="gardenRest"&&s.world==="garden"&&s.garden.zone==="campfire"&&R.safeZone(s))integrateOrbs(s);
       return s;
     }
     if(s.paused){note(s,"Paused. Resume before changing game state.");return s;}

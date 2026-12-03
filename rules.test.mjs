@@ -64,6 +64,8 @@ ok(s.rules.orbs[0].gold&&R.lockedCount(s.rules)===1,"live safe meditation lock")
 s=act(s,"navigate","stone");s=act(s,"orbTransfer",{from:0,to:1,amount:40});
 ok(s.rules.orbs[0].energy===60&&s.rules.orbs[1].energy===40&&s.rules.orbs[0].gold,"live transfer");
 s=act(s,"orbSelect",1);s=act(s,"navigate","practice");s=act(s,"practice",E.elements[s.practiceTarget%4]);
+s=act(s,"navigate","meditation");s=act(s,"gardenRest");
+ok(s.rules.orbs[1].level===0&&s.rules.orbs[1].pending===1,"wrong-world campfire action cannot integrate");
 s=act(s,"gardenEnter");s=act(s,"gardenGo","campfire");s=act(s,"gardenRest");
 ok(s.rules.orbs[1].level===1&&s.rules.orbs[1].pending===0,"Campfire integration");
 s=act(s,"gardenGo","beds");s=act(s,"gardenPlant",0);s=act(s,"pause");
