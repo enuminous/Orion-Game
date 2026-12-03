@@ -291,6 +291,18 @@ function createSandbox(){
     "Provisional implementation"
   ]
 ];
+ const evidence={
+  "How to Navigate the Cosmos": "Materials for Millie, Request 2(b); original HUD/HHttG handbook not retrieved.",
+  "Never-Stuck tutorial": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md reported in archive. Catalogue reports RoundTwentyFour.helpLevel_step, helpLevel_mono and walkthrough_reached.",
+  "One Thing filter": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md not retrieved.",
+  "Real and magic": "Materials for Millie, Request 2(c) and 2(e); the Guide rules and search pilot are described, not independently replayed.",
+  "Don't Panic": "Materials for Millie, Request 2(d); full helper design, Synergy badge and real-distress safeguard reported; only pause, local next-step hint and direct help links are implemented.",
+  "Time-In": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md not retrieved.",
+  "Universal Stone": "Materials for Millie, Request 2(g); Beth’s dictation described in the compilation; original dictation not retrieved.",
+  "Codex of Everything": "Materials for Millie, Request 2(f); original Hidden Key source not retrieved.",
+  "Architecture equation 10": "Materials for Millie, Request 3; Blueprint equation 10 identified there. Live Blueprint could not be opened during this review.",
+  "Current sandbox meter model": "Materials for Millie, Request 3; confirmed provisional Monolithic implementation. No canonical increments, tolerance or completion condition."
+};
  const fresh=()=>({version,page:"landing",uiar:0,guideDone:false,tutorialDone:false,safe:false,deep:false,visual:"Glasses",kronos:50,orion:50,demonstrated:false,paused:false,help:0,notice:"Welcome to the ORION Global Project."});
  const bounded=(v,lo,hi,d)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:d;
  function restore(x){
@@ -338,6 +350,6 @@ function createSandbox(){
   }
   return msg("That action is not available at this step.");
  }
- return {version,devices,platforms,guide,links,sourceNames,fresh,restore,reduce,score,balanced};
+ return {version,devices,platforms,guide,links,sourceNames,evidence,fresh,restore,reduce,score,balanced};
 }
 export const S = createSandbox();
