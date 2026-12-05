@@ -31,3 +31,5 @@ jobs:
       - run: node --check sandbox.mjs
       - run: node --check sandbox-ui.mjs
       - run: node sandbox.test.mjs
+      - run: node --check portal-rules.mjs && node --check labs/portals/ui.mjs
+      - run: node portal-rules.test.mjs
