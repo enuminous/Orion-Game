@@ -1,4 +1,5 @@
-import { S } from "./sandbox.mjs";
+import { ORION } from "./orion-engine.mjs";
+const S=ORION.sandbox;
 import { renderPractice } from "./krion-ui.mjs";
 import { archiveTree,archiveLock,shelf,guideArchiveSource,understands } from "./archive-sources.mjs";
 const $=id=>document.getElementById(id);
@@ -40,7 +41,7 @@ grid.append(card);}sec.append(grid);const authority=el("article",undefined,"tile
   if(s.uiar===4)actions(p,button("Open Orion's Guide to the Galaxy","openGuide"));
   const d=S.devices[current];title(p,d.name,d.description);
   const demo=el("div",undefined,"demo");
-  if(d.id==="watch"){demo.append(el("strong","Simulated watch map"),el("p","You are in the Singularity Room. Route to the UIAR introduction and Guide station.","muted"));const map=el("div",undefined,"map-demo");map.append(el("span","◉ You are here"),el("span","⌘ UIAR"),el("span","▤ Guide"),el("span","↩ Landing"));demo.append(map);}
+  if(d.id==="watch"){demo.append(el("strong",s.hub+" · shared connection hub"),el("p","The wristband and pocket Universal Stone route the same map and wearable connections. You are in the Singularity Room.","muted"));actions(demo,button("Wristband","hub","Wristband",s.hub!=="Wristband"),button("Universal Stone","hub","Universal Stone",s.hub!=="Universal Stone"));const map=el("div",undefined,"map-demo");map.append(el("span","◉ You are here"),el("span","⌘ UIAR"),el("span","▤ Guide"),el("span","↩ Landing"));demo.append(map);}
   if(d.id==="earpiece"){
    demo.append(el("strong","Poly translation demonstration"),el("p","Try the translation rules. These are fictional language samples; no microphone or real translator is used.","muted"));
    const ordinary=el("p"),safety=el("p"),controls=el("div",undefined,"actions");
