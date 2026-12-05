@@ -39,7 +39,7 @@ doIt("apple");equal(s.apple,{weight:4,used:true},"once-only transform");deny("ap
 zone("arena");doIt("expArenaObserve");doIt("expMove","E");doIt("expMove","E");doIt("expMove","S");doIt("expArenaCast","Water");equal(s.core.expansion.arena.completed,1,"arena movement and casting");
 for(let i=0;i<3;i++){doIt("morphBoss");solveRun(s.morphAttempt,"morphBreath");equal(s.morphRound,i+1,"sequential cumulative morph battle");}
 deny("morphBoss");
-zone("workshop");doIt("expBuildTile",{i:0,tile:"path"});equal(s.core.expansion.schematic[0],"path","schematic retained");
+zone("workshop");doIt("expBuildTile",{i:0,tile:"path"});equal(s.core.expansion.schematic[0],"path","schematic retained");deny("educationalQuest",12);doIt("educationalQuest",24);ok(s.educationalKit&&s.ascent.practicePassed,"world quest transfers practice record");
 travel("ascent");doIt("watermelon",50);ok(s.watermelon,"dry mass puzzle");
 for(let i=0;i<W.lessons.length;i++){doIt("expStudyChoose",i);doIt("expStudyRead");doIt("expStudyAnswer",W.lessons[i][3]);}
 equal(s.core.expansion.study.done.length,8,"eight local lessons");
