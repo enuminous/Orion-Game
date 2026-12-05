@@ -37,3 +37,9 @@ Do not treat the inactive Connected Worlds code as canon or as permission to reo
 Ask Beth before replacing placeholder meter values, choosing a final completion criterion, specifying indefinite-hold dynamics, changing art direction or expanding beyond source-supported entries. The missing source archive still prevents independent Lean replay. Original proof claims are not independently certified.
 
 The Guide explicitly distinguishes source-family links from exact archive evidence: entries recovered from the December 3 packet identify the relevant subsection or named underlying file, and mark any related link as related rather than a direct quotation or independently examined original. No private Drive document is republished.
+
+## Ascent brief integration, 4 December 2026
+
+The supplied *Ascent — ORION's Education Hub* brief updates the reference layer only. The landing page and Guide now summarize the three learning routes, optional future educational access port, mastery progression, Zero AI Automation design goal, and safeguards still to be implemented. The Guide contains 43 recovered entries. See [ASCENT_DESIGN.md](ASCENT_DESIGN.md) for source and scope.
+
+A separate experimental developer lab is stored under labs/ascent. It is not linked as a playable destination and is not an authorization to open the school, deploy child-facing services, or change the existing route. The sample arithmetic curriculum and self-check are not canon, a credential, or independent human-execution evidence. All previous source-first rules and unresolved KRION questions stand.
