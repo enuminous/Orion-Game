@@ -47,3 +47,6 @@ A separate experimental developer lab is stored under labs/ascent. It is not lin
 ## December 5 superseding ruling
 
 [Portal, UIAR and lore record](PORTAL_RULINGS.md): the old Genesis Portal dragon-unlock creation gate is superseded by the creature handler and architect/crafter training gate. Star claiming and dragon hatching are separate. The 49-entry Guide and UIAR tutorial language reflect the new ruling; the existing route and meter behavior remain unchanged. The standalone portal lab is not a playable sandbox destination.
+
+
+The later December 5 travel clarification adds a 50th Guide entry and a standalone landlocked/dominion eligibility exercise. It does not open another destination in the playable sandbox. See [PORTAL_RULINGS.md](PORTAL_RULINGS.md).
