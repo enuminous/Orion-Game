@@ -1,4 +1,4 @@
-import {stages,variant,actionReason,currentIntent,isBalanced,available,solve,step} from "./krion-practice.mjs";
+import {stages,variant,actionReason,currentIntent,isBalanced,available,solve,step,practiceHelp,begin} from "./krion-practice.mjs";
 
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const labels={inhale:"Inhale",exhale:"Exhale",hold:"Hold",act:"Carry out intent",meditate:"Meditate"};
@@ -14,18 +14,24 @@ function meter(label,description,value,kind){
  fill.style.width=value+"%";track.append(fill,zone);track.setAttribute("role","meter");track.setAttribute("aria-label",label+" — "+description);track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow",String(value));card.append(head,track,el("small",description));return card;
 }
 function hints(s,r,v){
- if(!s.help||r.status!=="playing")return null;
- const p=el("div",undefined,"kr-hint");p.append(el("span","SPARK · "+["","Nudge","Worked example","Next action","Walkthrough"][s.help],"overline"));
- const intent=currentIntent(r);
- if(s.help===1){
-  p.append(el("p",intent?actionReason(r,"act")||"Your intent is ready. Carry it out.":actionReason(r,"meditate")||"Your completed intent is ready to integrate."));
+ const level=practiceHelp(s.practice);if(!level||r.status==="won")return null;
+ const p=el("div",undefined,"kr-hint");p.setAttribute("role","status");p.append(el("span","SPARK · "+["","Nudge","Worked example","First step","Walkthrough"][level]+" · "+level+"/4","overline"));
+ const base=r.status==="retry"?begin(r.id):r;
+ const name=(a,op)=>op==="act"?currentIntent(a)?.name||"Carry out intent":op==="meditate"?"Meditate · integrate":labels[op];
+ if(level===1){
+  const intent=currentIntent(base);p.append(el("p",intent?actionReason(base,"act")||"Tap "+intent.name+".":actionReason(base,"meditate")||"Tap Meditate · integrate."));
  }else{
-  const path=solve(r);
-  if(!path||!path.length){p.append(el("p","No complete route remains in this practice window. You can reconsider and retry without losing integrated learning."));}
-  else if(s.help===2){
-   const next=step(r,path[0]);p.append(el("p","For example, choosing "+labels[path[0]]+" here would leave Kronos at "+next.k+", Orion at "+next.o+" and "+next.spark+" gathered spark"+(next.spark===1?"":"s")+". You still choose each action."));
-  }else if(s.help===3){p.append(el("p","Try "+labels[path[0]]+" next. "+(path[0]==="act"?"The current intent is ready.":path[0]==="meditate"?"Integrate what you accomplished.":"This brings the practice toward a completed intent and integration.")));}
-  else{const list=el("ol");for(const op of path)list.append(el("li",labels[op]));p.append(el("p","One route from your current state. Use it as a guide, not an automatic action."),list);}
+  const path=solve(base);
+  if(!path?.length){p.append(el("p","Tap Reconsider & retry to begin a new attempt. Your learning stays saved."));}
+  else if(level===2){
+   const sample=begin("light"),next=step(sample,"inhale");p.append(el("p","Example: tap Inhale with no gathered sparks. You get "+next.spark+" spark. Check which current your task needs."));
+  }else if(level===3){
+   const next=step(base,path[0]);p.append(el("p","First step, worked out: tap "+name(base,path[0])+". This leaves Kronos at "+next.k+", Orion at "+next.o+" and "+next.spark+" gathered spark"+(next.spark===1?"":"s")+". You still choose the action."));
+  }else{
+   if(r.status==="retry")p.append(el("p","Tap Reconsider & retry before following these steps."));
+   const list=el("ol");let state=base;for(const op of path){list.append(el("li","Tap "+name(state,op)+"."));state=step(state,op)}
+   p.append(el("p","Follow these "+path.length+" steps, one at a time. You choose each action."),list);
+  }
  }
  return p;
 }
@@ -74,14 +80,15 @@ export function renderPractice(s,send){
    }p.append(breath);
    if(!intent&&v.stability>1)p.append(el("small","Integrated-intent steadiness: "+r.stable+" of "+v.stability+" balanced choices required."));
    const help=hints(s,r,v);if(help)p.append(help);
-   controls(p,button("More help",send,"help",null,{secondary:true,id:"kr-help"}),button("Show walkthrough",send,"show",null,{secondary:true,id:"kr-show"}));
+   controls(p,button("More help",send,"practiceHelp","more",{secondary:true,id:"kr-help"}),button("Show walkthrough",send,"practiceHelp","show",{secondary:true,id:"kr-show"}));
   }else if(r.status==="won"){
    p.append(el("div",undefined,"kr-success"));const success=p.children[p.children.length-1];success.append(el("h3","Intent accomplished · learning integrated"),el("p","You carried your chosen intent through action, returned to balance and meditated. This is local tutorial progress, not a credential or deployment right."));
    nextPractice(p,s,send);
    controls(p,button("Practice again",send,"practiceStart",r.id,{secondary:true,id:"kr-retry"}));
   }else{
    const fail=el("div",undefined,"kr-reconsider");fail.append(el("h3","Reconsider your approach"),el("p","The practice window has ended without completing and integrating the full intent. Earlier learning is retained. There is no death or penalty. Retry this practice when you choose."));p.append(fail);
-   controls(p,button("Reconsider & retry",send,"practiceStart",r.id,{id:"kr-retry"}));
+   const help=hints(s,r,v);if(help)p.append(help);
+   controls(p,button("Reconsider & retry",send,"practiceStart",r.id,{id:"kr-retry"}),button("Show walkthrough",send,"practiceHelp","show",{secondary:true,id:"kr-show"}));
   }
   controls(p,button("Practice ladder",send,"practiceLeave",null,{secondary:true,id:"kr-ladder"}));
  }
