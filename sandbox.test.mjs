@@ -22,10 +22,13 @@ ok(S.guide.some(r=>r[0]==="Dragon dominion — landlocked travel"&&r[1].includes
 s=act(s,"travelOffPlanet");ok(s.page==="landing","no ordinary travel destination in sandbox");
 s=act(s,"enterTutorial");ok(s.page==="landing","cannot bypass landing");
 s=act(s,"enter");ok(s.page==="singularity","enter room");
+ok(S.canReviewDevice(s,0)&&!S.canReviewDevice(s,1)&&S.displayedDevice(s,3)===0,"first introduction ordered");
 s=act(s,"openGuide");ok(s.page==="singularity","UIAR precedes guide");
 s=act(s,"deviceDone","pod");ok(s.uiar===0,"cannot skip device");
 s=act(s,"deep");ok(!s.deep,"unsafe map only");s=act(s,"safe");s=act(s,"deep");ok(s.deep,"safe simulated overlay");s=act(s,"safe");ok(!s.deep,"unsafe clears");
-for(const d of S.devices){s=act(s,"deviceDone",d.id);ok(s.uiar===S.devices.indexOf(d)+1,"device order");}
+for(const d of S.devices){s=act(s,"deviceDone",d.id);ok(s.uiar===S.devices.indexOf(d)+1,"device order");ok(S.canReviewDevice(s,0)&&S.displayedDevice(s,0)===0,"earlier device review available");ok(S.displayedDevice(s,null)===Math.min(s.uiar,3),"default next introduction");}
+for(let i=0;i<4;i++)ok(S.canReviewDevice(s,i)&&S.displayedDevice(s,i)===i,"all introduced device tabs available");
+const reviewed=act(s,"deviceDone","watch");ok(reviewed.uiar===4,"review does not advance or reset");
 s=act(s,"enterTutorial");ok(s.page==="singularity","guide first");
 s=act(s,"openGuide");ok(s.page==="guide"&&S.guide.length>=19,"encyclopedia open");
 s=act(s,"enterTutorial");ok(s.page==="guide","requires orientation");
