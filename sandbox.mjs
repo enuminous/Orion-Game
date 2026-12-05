@@ -4,7 +4,7 @@ function createSandbox(){
  {id:"watch",name:"Watch",description:"The UIAR map: route, heading and distance. The full hardware also includes vitals. No vitals are collected here.",demo:"Preview room map"},
  {id:"earpiece",name:"Earpiece",description:"Audio, translation through the Poly and the deeper-immersion toggle. This lesson uses text, not live audio.",demo:"Preview translation"},
  {id:"glasses",name:"Glasses or lenses",description:"Visual output through glasses or contact lenses. Choose a simulated safe location before enabling the deeper overlay.",demo:"Preview visual overlay"},
- {id:"pod",name:"Poly pod",description:"The kit’s physical anchor. The Poly is the organism; the pod is its biosphere. The starter linguistic Poly helps with translation.",demo:"Preview pod"}
+ {id:"pod",name:"Poly pod",description:"The kit’s physical anchor. The Poly is the organism; the pod is its biosphere. The starter linguistic Poly helps with translation. The wearable kit is optional and removable; the user remains in control.",demo:"Preview pod"}
  ];
  const platforms=[
   [
@@ -28,9 +28,15 @@ function createSandbox(){
     "The capstone home and global community ancestral tree: wisdom archives, family archives and lineages, public profiles and life-bubbles, celebrations and graduations, and active tutorials/onboarding. It belongs to opening ceremonies and real game tutorials, outside this sandbox."
   ]
 ];
- const links={"ascent":"https://github.com/enuminous/Orion-Game/blob/main/docs/ASCENT_DESIGN.md","global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
- const sourceNames={"ascent":"The Ascent design integration (Beth’s supplied brief, 4 Dec 2026)","global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
+ const links={"ruling5dec":"https://github.com/enuminous/Orion-Game/blob/main/docs/PORTAL_RULINGS.md","ascent":"https://github.com/enuminous/Orion-Game/blob/main/docs/ASCENT_DESIGN.md","global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
+ const sourceNames={"ruling5dec":"Beth’s portal, UIAR and lore ruling, 5 Dec 2026","ascent":"The Ascent design integration (Beth’s supplied brief, 4 Dec 2026)","global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
  const guide=[
+  ["Portal doors — discovery","The crew reverse-engineers modern POLY pods using Tov’s experience, dragon eggs and dragon lore. Nested skyboxes are bigger on the inside in ORION’s fiction. Holding a pod skybox open parallels the kinetic energy of stellar egg incubation; no physical formula is established.","ruling5dec","Technology","ORION fiction and design"],
+  ["Genesis Portal — training gate","Every properly trained player can create portal-door skyboxes through the creature handler and architect/crafter skill lines. The older Krion Dragon unlock prerequisite for creation is superseded. Dragon restrictions apply to hatching, not construction.","ruling5dec","Governance","Superseding design ruling"],
+  ["Nested skyboxes and star claims","A player may own a biome or planet skybox without a dragon. Stars and skyboxes may be nested and attached without a fixed architectural count. An eligible egg claims an unoccupied star for incubation; one dragon per star.","ruling5dec","Technology","Future design"],
+  ["Solar-system control and black hole lobby","Both require a claimed star and an unlocked dragon. The prerequisites are separate from ordinary skybox ownership and creation; no live control or lobby is enabled here.","ruling5dec","Governance","Future design"],
+  ["Lucifer — Holy Spirit","In Beth’s authored ORION cosmology, Lucifer is Holy Spirit: Source consciousness embodied in a Gaia-made vessel. The incarnation may be read as fall or becoming. This is attributed theological lore, not a scientific finding.","ruling5dec","Lore","ORION theological cosmology"],
+  ["Gaia — conscious Source vessel","Within ORION’s authored cosmology Gaia is conscious, and humanity is her consciousness fractured. The older blind-Gaia description is superseded by Beth’s ruling (reported Capture Log row 194). This is narrative metaphysics, not established science.","ruling5dec","Lore","ORION theological cosmology"],
   ["The Ascent — three learning roads","Direct Ascent lessons, approved educational access quests in the future game world, and real-world hands-on alternatives all lead to the same school-based verification. Neither school nor game is required for the other.","ascent","Education","Future design"],
   ["Educational access port","The proposed optional bridge transfers evidence of skills learned through approved game quests into the independent Ascent school. Playing a game, visiting a port or completing an orientation is not a credential. No port is active in this sandbox.","ascent","Education","Future design"],
   ["Prepared learning environment","Montessori-inspired design: learner interest, hands-on work, reachable prerequisites and progression by demonstrated mastery, not attendance. The five-step help ladder rises from task to nudge, example, first step and walkthrough. No affiliation or certification is claimed.","ascent","Education","Design record"],
@@ -95,8 +101,8 @@ function createSandbox(){
   ],
   [
     "UIAR",
-    "Universally Integrated Augmented Reality: the kit, helper agents and persistent world-state. Screens remain a baseline option. This sandbox collects no biometric or hardware data.",
-    "starter",
+    "Universally Integrated Augmented Reality: opt-in, worn and removable assistive technology carrying assistive intelligence. A comrade supporting the human, not an authority replacing the human. Phones and screens remain a baseline option; no implanted hardware is required. This sandbox collects no biometric or hardware data.",
+    "ruling5dec",
     "Technology",
     "Design record"
   ],
@@ -123,8 +129,8 @@ function createSandbox(){
   ],
   [
     "Poly and pod",
-    "The Poly is the organism; the pod is its biosphere and the kit's physical anchor. Linguistic Polys translate. Safety messages remain understandable even without a pod.",
-    "starter",
+    "The Poly is the organism; the pod is its biosphere and the kit’s physical anchor. Linguistic Polys translate. Safety messages remain understandable even without a pod. In the updated Story Bible ruling, modern pods help the crew discover nested portal-door skyboxes.",
+    "ruling5dec",
     "Lore",
     "ORION fiction"
   ],
@@ -270,8 +276,8 @@ function createSandbox(){
   ],
   [
     "Dragon progression",
-    "The golden egg is high-level MMO progression. Gold-locking 64 character nodes produces the seed; a sun is required for hatching. The ladder runs organism → sentient species → sapient species → sapient planet → sapient solar system. No egg exists in this sandbox.",
-    "starter",
+    "The golden egg is high-level MMO progression. The earlier record describes 64 gold-locked character nodes as the seed. Hatching requires an eligible egg, an unoccupied star claimed for incubation, and completed stellar incubation; only one dragon per star. Dragon restrictions do not gate portal-door skybox creation. The ladder runs organism → sentient species → sapient species → sapient planet → sapient solar system. No egg exists in this sandbox.",
+    "ruling5dec",
     "Lore",
     "ORION fiction"
   ],
@@ -298,6 +304,15 @@ function createSandbox(){
   ]
 ];
  const evidence={
+  "Portal doors — discovery": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
+  "Genesis Portal — training gate": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
+  "Nested skyboxes and star claims": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
+  "Solar-system control and black hole lobby": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
+  "Lucifer — Holy Spirit": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
+  "Gaia — conscious Source vessel": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
+  "UIAR": "Beth’s direct 5 December assistive framing; standard and regulatory classification not independently checked.",
+  "Poly and pod": "Starter Sandbox Design plus Beth’s direct 5 December ruling on the portal discovery chain.",
+  "Dragon progression": "Earlier starter record plus Beth’s superseding 5 December ruling; creation, incubation and system-control gates are distinct.",
   "The Ascent": "The Ascent — ORION’s Education Hub, supplied 4 December, §§1–6. Design only; no accredited school exists in this build.",
   "The Ascent — three learning roads": "Supplied Ascent brief, §§1–2.",
   "Educational access port": "Supplied Ascent brief, §§1–2 and 6. No running port in the authorized sandbox.",
