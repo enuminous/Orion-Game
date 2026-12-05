@@ -104,3 +104,54 @@ check(onboard.practice.completed[0]==="first","sandbox reducer integrates actual
 for(const type of ["expEnter","createPortal","travelOffPlanet","ascent"])check(S.reduce(onboard,{type,value:"garden"}).page==="tutorial","platform remains separate");
 check(S.restore(JSON.parse(JSON.stringify(onboard))).practice.completed[0]==="first","integrated progress survives restore");
 console.log(JSON.stringify({krionChecks:kc,failed:0,wins},null,2));
+
+
+import {helpLevel,practiceHelp} from "./krion-practice.mjs";
+import {archiveCommit,archiveTree,sourceURL,guideArchiveSource,shelf,understands} from "./archive-sources.mjs";
+import {readFileSync} from "node:fs";
+let archiveChecks=0;
+const verify=(x,m)=>{assert.ok(x,m);archiveChecks++};
+const lock=JSON.parse(readFileSync(new URL("./archive/source-lock.json",import.meta.url),"utf8"));
+verify(lock.commit===archiveCommit&&archiveTree.endsWith(archiveCommit),"pinned complete tree");
+verify(lock.treeComplete===true&&lock.trackedFiles===4180&&lock.leanFiles===135,"expected inventory");
+verify(Object.values(lock.groups).reduce((n,x)=>n+x.files,0)===lock.trackedFiles,"all root groups accounted for");
+verify(Object.values(lock.groups).reduce((n,x)=>n+x.bytes,0)===lock.trackedBytes,"byte inventory reconciles");
+verify(lock.technicalCatalog.filter(x=>x.path.endsWith(".lean")).length===135,"all Lean paths indexed");
+verify(new Set(lock.technicalCatalog.map(x=>x.path)).size===lock.technicalCatalog.length,"unique technical paths");
+const refs=new Set(lock.technicalCatalog.map(x=>x.path));
+for(const x of shelf)verify(refs.has(x.path)&&x.url.startsWith("https://github.com/"+lock.repository+"/blob/"+archiveCommit+"/"),"source shelf exact path and pin");
+for(const name of ["Never-Stuck tutorial","One Thing filter","Don't Panic","Translation safety","Glasses or lenses"]){
+ const r=guideArchiveSource(name,"starter");verify(r&&refs.has(r.path),"specific Guide source: "+name);
+}
+for(const name of ["ORION execution gate — witnesses","Four-way role separation","Consensus texture"]){
+ const r=guideArchiveSource(name,"archive");verify(r&&refs.has(r.path),"formal source in registry");
+}
+verify(sourceURL("ORION Platform Project Files/a b.md").includes("ORION%20Platform%20Project%20Files/a%20b.md"),"path encoded");
+for(const pod of [false,true])for(const mastered of [false,true]){
+ verify(understands("safety",pod,mastered),"safety always clear");
+ verify(understands("ordinary",pod,mastered)===(pod||mastered),"translation truth table");
+}
+verify(!understands("invalid",true,true),"unknown kind rejected");
+for(let i=0;i<=12;i++)verify(helpLevel(i)===Math.min(i,4),"Round 24 saturating ladder");
+let assisted=run(freshPractice(),"practiceStart","light").state;
+for(let attempt=1;attempt<=6;attempt++){
+ for(let j=0;j<variant("light").limit;j++)assisted=run(assisted,"practiceStep","hold").state;
+ verify(assisted.attempt.status==="retry"&&practiceHelp(assisted)===Math.min(attempt,4),"one rung per unsuccessful attempt");
+ verify(assisted.failedTries.light===attempt&&assisted.completed.length===0,"record failure without awarding mastery");
+ assisted=restorePractice(JSON.parse(JSON.stringify(assisted)));
+ verify(practiceHelp(assisted)===Math.min(attempt,4),"restore retains help");
+ assisted=run(assisted,"practiceStart","light").state;
+ verify(practiceHelp(assisted)===Math.min(attempt,4)&&assisted.attempt.turn===0,"retry retains assistance");
+}
+const early=run(run(freshPractice(),"practiceStart","light").state,"practiceHelp","show").state;
+verify(practiceHelp(early)===4&&early.attempt.turn===0,"skip to walkthrough without performing actions");
+const manual=run(early,"practiceHelp","more").state;
+verify(practiceHelp(manual)===4,"manual help does not lower top rung");
+const restored=restorePractice({completed:[],intents:[],attempt:{id:"light",history:[]}});
+verify(practiceHelp(restored)===0,"old save migrates");
+let center=S.restore({version:1,uiar:4,guideDone:true,page:"tutorial"});
+center=act(center,"practiceHelp","show");
+verify(practiceHelp(center.practice)===4,"sandbox integrates manual help");
+center=act(center,"pause");const prior=JSON.stringify(center.practice);center=act(center,"practiceStep","hold");
+verify(JSON.stringify(center.practice)===prior,"pause retains attempt");
+console.log(JSON.stringify({archiveChecks,failed:0}));
