@@ -35,3 +35,7 @@ The rules distinguish planned eligibility from implementation. Visiting the Gard
 ## Reproduction
 
 Run `node test.mjs`, `node garden.test.mjs`, `node rules.test.mjs`. Review CI for the actual commit. Independent proof review requires the original source archive or repository, exact theorem statements, dependency/toolchain pins, kernel replay, and comparison with the executable transitions. Status of original Lean replay: NOT RUN.
+
+## Superseding creation rule — 5 December 2026
+
+Beth's supplied ruling, recorded in [PORTAL_RULINGS.md](PORTAL_RULINGS.md), supersedes the older Aristotle Genesis Portal dragon-unlock **creation** prerequisite. `R.canCreatePortalSkybox` uses creature handler and architect/crafter training findings only. The prior quest/key predicate governs entry into a particular gated skybox, not creation. Hatching and claimed-star/unlocked-dragon system/lobby prerequisites are separately modeled in `portal-rules.mjs`. Historical single-dragon code remains inactive; this update is not a replay or amendment of the original Aristotle proofs.
