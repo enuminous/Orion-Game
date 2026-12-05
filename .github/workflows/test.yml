@@ -38,3 +38,4 @@ jobs:
       - run: node sandbox-ui.test.mjs
       - run: node --check orion-engine.mjs && node --check platform/platform-ui.mjs
       - run: node orion-engine.test.mjs
+      - run: node platform-ui.test.mjs
