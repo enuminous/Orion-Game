@@ -62,7 +62,7 @@ function uiar(p){
  heading(p,"UIAR · Universally Integrated Augmented Reality","Assistive technology carrying assistive intelligence. Every connection is optional. No physical devices or sensors are accessed.");
  const pref=s.wear;
  for(const [k,label,opts] of [["hub","Connection hub",["Wristband","Universal Stone"]],["visual","Rendering interface",["None","Glasses","Lenses"]],["muted","Mute a rendering filter",["Neither","Kronos","Orion"]]]){
-  p.append(el("h3",label));actions(p,...opts.map(v=>button(v,"wear",{key:k,value:v},"",pref[k]===v)));
+  p.append(el("h3",label));actions(p,...opts.map(v=>button(k==="hub"?"Use "+v:v,"wear",{key:k,value:v},"",pref[k]===v)));
  }
  actions(p,button("Earpiece: "+(pref.ear?"on":"off"),"wear",{key:"ear",value:!pref.ear}),button("Simulated safe location: "+(pref.safe?"yes":"no"),"wear",{key:"safe",value:!pref.safe}),off(button("Deep rendering: "+(pref.depth?"on":"off"),"wear",{key:"depth",value:!pref.depth}),!pref.safe||pref.visual==="None"),button("Raw Feed: "+(pref.raw?"on":"off"),"wear",{key:"raw",value:!pref.raw}));
  actions(p,button("Disconnect visual layer","wear",{key:"visual",value:"None"}));currentScene(p);
