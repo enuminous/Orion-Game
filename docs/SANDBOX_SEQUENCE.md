@@ -54,3 +54,7 @@ The later December 5 travel clarification adds a 50th Guide entry and a standalo
 ## Aristotle archive recovery and UIAR review controls — 5 December 2026
 
 The October 42-file archive was recovered and checked; this resolves the absence of that historical bundle, not all missing later source files. See [ARISTOTLE_INTEGRATION.md](ARISTOTLE_INTEGRATION.md). The Guide's 20 new entries expand the source-traced index to 70. A separate mechanics lab illustrates archived proposals without opening a destination. Beth's direct later rulings remain governing. Her UIAR feedback is implemented as selectable device review buttons; first-time teaching order and progress/save rules are unchanged.
+
+## KRION tutorial approval — 5 December 2026 (latest ruling)
+
+Beth approves the five-practice ladder and specifies high kinetic Kronos, flow Orion, breathwork, purposeful intent and meditation. The single room now contains playable practices with provisional tuning, not a free-meter score. Incomplete intent leads to reconsideration and retry without losing integrated learning. The separate platform route (Engine → Singularity → Elder's Garden → Playground → Ascent or Chronicles → ORION's Gate) stands unchanged and is not unlocked. This supersedes the earlier free-meter-only description, not the approved sandbox order. See [KRION_PRACTICE.md](KRION_PRACTICE.md).
