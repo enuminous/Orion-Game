@@ -39,3 +39,8 @@ Run `node test.mjs`, `node garden.test.mjs`, `node rules.test.mjs`. Review CI fo
 ## Superseding creation rule — 5 December 2026
 
 Beth's supplied ruling, recorded in [PORTAL_RULINGS.md](PORTAL_RULINGS.md), supersedes the older Aristotle Genesis Portal dragon-unlock **creation** prerequisite. `R.canCreatePortalSkybox` uses creature handler and architect/crafter training findings only. The prior quest/key predicate governs entry into a particular gated skybox, not creation. Hatching and claimed-star/unlocked-dragon system/lobby prerequisites are separately modeled in `portal-rules.mjs`. Historical single-dragon code remains inactive; this update is not a replay or amendment of the original Aristotle proofs.
+
+
+## Travel-gate clarification — 5 December 2026
+
+The [follow-up ruling](PORTAL_RULINGS.md#follow-up-the-quest-is-the-road-the-claim-is-the-key) adds star-specific quest completion as the only pre-dominion route to the central star, and the full quest–claim–dragon-unlock gate for ordinary travel. `R.canReachStarViaQuest`, `R.starHasDominion`, `R.canTravelOffPlanet`, and the control/lobby predicates expose the executable interpretation. The generic historical `canEnterSkybox` quest/key predicate is not an alternative to this travel gate. The older single-dragon progression is inactive. No original Aristotle proof is replayed or amended.
