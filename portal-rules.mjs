@@ -42,6 +42,15 @@ export function step(old,e){
  const box=id=>find(s.boxes,id),star=id=>find(s.stars,id),egg=id=>find(s.eggs,id);
  const allowedHost=b=>b&& (b.owner===null||b.owner===a||e.hostPermission===true);
  switch(e.type){
+  case "lockAscendedPod":{
+   // Distinct from crafted portal creation: the organism's existing biosphere becomes a door.
+   if(typeof e.pod!=="string"||!validActor(e.pod)||e.ascensionComplete!==true)return fail("ascension_evidence_required");
+   if(s.boxes.some(b=>b.originPod===e.pod&&b.owner===a))return fail("pod_already_locked");
+   const p=box(e.parent);if(!allowedHost(p))return fail("host_permission_unresolved");
+   const id="box-"+s.boxes.length;
+   s.boxes.push({id,parent:p.id,owner:a,kind:"biome",originPod:e.pod});
+   return pass("ascended_pod_environment_locked",id);
+  }
   case "createPortal":{
    if(!canCreatePortalSkybox(e.training))return fail("training_required");
    if(!kinds.includes(e.kind))return fail("invalid_kind");
