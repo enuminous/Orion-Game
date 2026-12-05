@@ -22,3 +22,13 @@ Test: `node sandbox.test.mjs`; CI also retains the historical engine and server 
 ## Source packet revision, 3 December 2026
 
 The new materials compiled at Beth's direction establish the public landing definitions, Guide family and absence of canonical numeric KRION rules. The landing summaries now use [Beth's ORION Global Project definitions](https://www.tgsate.com/orion-global-project). The Guide organizes 37 recovered entries with topical filtering, claim-type labels and original-source links; it remains an incomplete index. The meter sandbox explicitly distinguishes momentary balance from a historical demonstration. No canonical completion or new destination is awarded. Existing storage key and save schema remain unchanged. See the source ledger for open design decisions.
+
+## Ascent brief integration — 4 December 2026
+
+The landing and recovered Guide now distinguish the independent Ascent school, optional educational access quests, real-world learning alternatives, common mastery verification and the separate authority gate. Six additional source-tagged education entries bring the Guide to 43 entries. The authorized sandbox route, save key, and KRION conventions are unchanged.
+
+[Read the design integration and safeguarding boundaries](docs/ASCENT_DESIGN.md).
+
+An isolated [ASCENT-001 developer lab](labs/ascent/index.html) illustrates one sample skill through three selectable routes, a common self-check and a local exportable record. It is not part of the playable sandbox, an accredited school, a human-authorship verification service, or a youth pilot. Run the local HTTP server above and navigate to `http://localhost:8000/labs/ascent/`. No real educational port is connected. No accounts, personal data collection, biometrics, or authority grants.
+
+Test the standalone model: `node labs/ascent/model.test.mjs`. The prototype's curriculum and assessment are illustrative implementation decisions awaiting design and educator review.
