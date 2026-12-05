@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import {canCreatePortalSkybox,fresh,step,meetsSolarPrerequisites,meetsLobbyPrerequisites} from "./portal-rules.mjs";
+let n=0;
+const ok=(p,m)=>{assert.ok(p,m);n++};
+const qualified={creatureHandler:true,architectCrafter:true};
+for(const h of [true,false,null,1])for(const c of [true,false,null,1])for(const dragon of [true,false]){
+ const training={creatureHandler:h,architectCrafter:c,dragon};
+ const expected=h===true&&c===true;
+ ok(canCreatePortalSkybox(training)===expected,"training independent of dragon");
+ const r=step(fresh(),{type:"createPortal",actor:"A",parent:"root",kind:"planet",training});
+ ok(r.ok===expected,"creation agrees with training gate");
+}
+let s=fresh();
+const act=(type,params={},actor="A")=>{
+ const before=s,r=step(s,{type,actor,...params});
+ if(!r.ok)ok(r.state===before,"denied action leaves state unchanged");
+ s=r.state;return r;
+};
+ok(!act("createPortal",{parent:"root",kind:"planet",training:{creatureHandler:true}}).ok,"one skill missing");
+ok(!act("createPortal",{parent:"missing",kind:"planet",training:qualified}).ok,"parent exists");
+const biome=act("createPortal",{parent:"root",kind:"biome",training:qualified}).id;
+ok(s.boxes.find(b=>b.id===biome).owner==="A"&&!meetsLobbyPrerequisites(s,"A"),"own biome with no dragon");
+const planet=act("createPortal",{parent:biome,kind:"planet",training:qualified}).id;
+const system=act("createPortal",{parent:planet,kind:"solar-system",training:qualified}).id;
+ok(s.boxes.find(b=>b.id===system).parent===planet,"nesting");
+ok(!act("createPortal",{parent:planet,kind:"planet",training:qualified},"B").ok,"host permission fixture");
+ok(act("createPortal",{parent:planet,kind:"planet",training:qualified,hostPermission:true},"B").ok,"second trained player");
+const star1=act("attachStar",{box:system}).id;
+const star2=act("attachStar",{box:system}).id;
+ok(star1!==star2&&act("attachStar",{box:biome}).ok,"multiple stars, any skybox");
+ok(!act("registerEgg",{eligible:false}).ok,"egg eligibility required");
+const e1=act("registerEgg",{eligible:true}).id,e2=act("registerEgg",{eligible:true},"B").id;
+ok(!act("claimStar",{star:star1,egg:e2}).ok,"cannot use other's egg");
+ok(!meetsSolarPrerequisites(s,"A",system)&&!meetsLobbyPrerequisites(s,"A"),"no dragon no system/lobby");
+ok(act("claimStar",{star:star1,egg:e1}).ok,"first star claim");
+ok(!act("claimStar",{star:star1,egg:e2},"B").ok,"exclusive claim");
+ok(!act("claimStar",{star:star2,egg:e1}).ok,"one star per egg");
+ok(!meetsLobbyPrerequisites(s,"A"),"claim alone insufficient");
+ok(!act("hatch",{star:star1}).ok,"incubation required");
+ok(!act("incubate",{star:star1,incubationComplete:false}).ok,"explicit evidence required");
+ok(!act("incubate",{star:star1,incubationComplete:true},"B").ok,"claim owner required");
+ok(act("incubate",{star:star1,incubationComplete:true}).ok,"incubation fixture");
+ok(act("hatch",{star:star1}).ok,"hatch");
+ok(!act("hatch",{star:star1}).ok,"one dragon per star");
+ok(meetsSolarPrerequisites(s,"A",system)&&meetsLobbyPrerequisites(s,"A"),"both prerequisites met");
+ok(!meetsSolarPrerequisites(s,"A",planet)&&!meetsLobbyPrerequisites(s,"B"),"no inherited or other-player access");
+ok(act("claimStar",{star:star2,egg:e2},"B").ok,"another unoccupied star");
+ok(act("incubate",{star:star2,incubationComplete:true},"B").ok,"second incubation");
+ok(act("hatch",{star:star2},"B").ok,"second star supports own dragon");
+ok(s.stars.filter(x=>x.dragon!==null).length===2&&meetsLobbyPrerequisites(s,"B"),"two stars two dragons");
+let p=system;for(let i=0;i<100;i++){const r=act("createPortal",{parent:p,kind:"planet",training:qualified});ok(r.ok,"dynamic nesting");p=r.id;}
+for(let i=0;i<200;i++)ok(act("attachStar",{box:p}).ok,"dynamic star attachment");
+ok(s.stars.length===203,"no small fixed star count");
+ok(s.boxes.every(b=>b.parent===null||s.boxes.findIndex(x=>x.id===b.parent)<s.boxes.indexOf(b)),"acyclic parent graph");
+console.log(JSON.stringify({portalChecks:n,failed:0,skyboxes:s.boxes.length,stars:s.stars.length,dragons:s.stars.filter(x=>x.dragon).length}));
