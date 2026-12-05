@@ -9,11 +9,11 @@ The route is strictly:
 2. Singularity Room.
 3. UIAR introduction: watch, earpiece, glasses/lenses, pod.
 4. Orion's Guide to the Galaxy, a searchable encyclopedia of recovered lore and definitions.
-5. One KRION meter tutorial room, available only after the first two introductions.
+5. One KRION tutorial room, containing the five approved intent practices, available only after the two introductions.
 
 Elder's Garden is the ancestral tree associated with opening ceremonies and real game tutorials, not a sandbox destination. No other future world is opened here. The prior v0.5 implementation remains in the repository as inactive experimental code and in [historical commit f432af4](https://github.com/enuminous/Orion-Game/commit/f432af482bfac188dc5c1d5b4e6ed8b7b85ad959); it is not a second authorized architecture.
 
-This is an implementation correction based on Beth's explicit sequence. The current encyclopedia is a searchable, source-linked recovered index, not the complete canonical encyclopedia. Meter constants are the old provisional convention, visibly labeled. No new mechanics are authorized by silence. See [scope and source ledger](docs/SANDBOX_SEQUENCE.md) for missing evidence and the source-first development rule.
+This is an implementation correction based on Beth's explicit sequence. The current encyclopedia is a searchable, source-linked recovered index, not the complete canonical encyclopedia. Practice tuning is provisional and visibly labeled. No new mechanics are authorized by silence. See [scope and source ledger](docs/SANDBOX_SEQUENCE.md) for missing evidence and the source-first development rule.
 
 Run locally: `python3 -m http.server 8000`, open http://localhost:8000. No sensors, AI APIs, accounts or paid services required. The new sandbox uses a distinct browser storage key; old Connected Worlds profiles are not deleted, migrated or exposed by default. The legacy reducer, tests, and development server remain inactive with respect to the player-facing sandbox.
 
@@ -55,3 +55,9 @@ The recovered original 42-file Aristotle archive now informs the Guide: 20 new s
 UIAR device tabs are now clickable for review. First introductions remain ordered; all previously introduced devices are revisit-able, including after all four are introduced. Reviewing cannot change progression. Existing saves and the approved route are preserved.
 
 Tests: `node aristotle-mechanics.test.mjs`, `node sandbox-ui.test.mjs`. Original archive Lean proof source was inspected but not kernel-replayed; the archived Python Gate reference self-test passed locally.
+
+## Build the center — KRION practice, 5 December 2026
+
+[Play the sandbox](https://enuminous.github.io/Orion-Game/). After UIAR and the Guide, practice First Breath, Disturbance, Sustained Balance, Purposeful Imbalance (choose kinetic or flow), and Mastery in one room. Gather potential, direct a current, carry out a visible intent and meditate to integrate. Retry without death or loss of integrated progress. No physical breath timing, sensors or score. The earlier meter demonstration is retained as regression history, not tutorial completion.
+
+The sandbox is introductory only. The separate platform progression remains Engine → Singularity → Elder's Garden → Playground → Ascent or Chronicles → ORION's Gate; it is not playable or unlocked by this patch. See [KRION practice and provisional tuning](docs/KRION_PRACTICE.md). Tests: `node sandbox.test.mjs` and `node sandbox-ui.test.mjs`.
