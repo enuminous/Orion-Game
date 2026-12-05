@@ -74,12 +74,19 @@ export function solve(r){
  for(let d=1;d<=v.limit-r.turn;d++){const result=dfs(r,d);if(result)return result}
  return null;
 }
-export function freshPractice(){return {completed:[],intents:[],attempt:null}}
+export const helpTop=4;
+export const helpLevel=fails=>Math.min(helpTop,Math.max(0,Number.isSafeInteger(fails)?fails:0));
+export const practiceHelp=p=>helpLevel(p?.assistance?.[p?.attempt?.id]);
+export function freshPractice(){return {completed:[],intents:[],attempt:null,assistance:{},failedTries:{}}}
 const validPrefix=completed=>{const prefix=[];for(const s of stages){if(!completed.includes(s.id))break;prefix.push(s.id)}return prefix};
 export function restorePractice(raw){
  const p=freshPractice();if(!raw||typeof raw!=="object")return p;
  p.completed=validPrefix(Array.isArray(raw.completed)?raw.completed:[]);
  p.intents=Array.isArray(raw.intents)?[...new Set(raw.intents.filter(x=>["kinetic","flow"].includes(x)&&p.completed.includes("purpose")))]:[];
+ for(const id of config.keys()){
+  const tries=raw.failedTries?.[id];if(Number.isSafeInteger(tries)&&tries>0)p.failedTries[id]=Math.min(1000000,tries);
+  const h=Math.max(helpLevel(raw.assistance?.[id]),helpLevel(p.failedTries[id]));if(h>0)p.assistance[id]=h;
+ }
  const a=raw.attempt,v=variant(a?.id);
  if(!v||v.stage>p.completed.length||!Array.isArray(a.history)||a.history.length>v.limit)return p;
  let r=begin(a.id);for(const op of a.history){r=step(r,op);if(!r)return p}
@@ -88,13 +95,18 @@ export function restorePractice(raw){
 }
 export function available(p,id){const v=variant(id);return !!v&&v.stage<=p.completed.length}
 export function practiceAction(old,action){
- const p={...old,completed:[...old.completed],intents:[...old.intents]},fail=message=>({state:old,ok:false,message});
+ const p={...old,completed:[...old.completed],intents:[...old.intents],assistance:{...old.assistance},failedTries:{...old.failedTries}},fail=message=>({state:old,ok:false,message});
  const type=action?.type,value=action?.value;
  if(type==="practiceStart"){
   if(!available(p,value))return fail("Complete the preceding practice first.");
   p.attempt=begin(value);return {state:p,ok:true,message:"Choose a breath practice to carry your intent."};
  }
  if(type==="practiceLeave"){p.attempt=null;return {state:p,ok:true,message:"Returned to the practice ladder. Completed learning is retained."}}
+ if(type==="practiceHelp"){
+  const id=p.attempt?.id;if(!variant(id)||!["more","show"].includes(value))return fail("Choose a practice first.");
+  p.assistance[id]=value==="show"?helpTop:helpLevel(practiceHelp(p)+1);
+  return {state:p,ok:true,message:"Spark assistance available. You choose every action."};
+ }
  if(type!=="practiceStep")return fail("Unknown practice action.");
  const r=p.attempt,reason=actionReason(r,value);if(reason)return fail(reason);
  const n=step(r,value),v=variant(n.id),s=stages[v.stage];p.attempt=n;
@@ -103,7 +115,11 @@ export function practiceAction(old,action){
   if(s.id==="purpose"&&!p.intents.includes(n.id))p.intents.push(n.id);
   return {state:p,ok:true,message:s.id==="master"?"Mastery integrated. The sandbox introduction is complete; no platform destination is unlocked.":"Intent accomplished and integrated. Your learning is retained."};
  }
- if(n.status==="retry")return {state:p,ok:true,message:"This practice window is complete, but the full intent is not integrated. Reconsider and retry. Earlier progress is retained."};
+ if(n.status==="retry"){
+  p.failedTries[n.id]=Math.min(1000000,(p.failedTries[n.id]??0)+1);
+  p.assistance[n.id]=helpLevel(practiceHelp(p)+1);
+  return {state:p,ok:true,message:"This practice window ended without integrating the full intent. Earlier learning is retained. Spark has raised the help level for this practice."};
+ }
  const pulse=v.pulses.find(([turn])=>turn===n.turn);
  const message=(value==="act"?v.phases[r.phase].name+" — accomplished.":value==="inhale"?"Gathered potential and favored kinetic energy.":value==="exhale"?"Directed breath toward flow.":"Steadied and regulated the currents.")+(pulse?" A forecast disturbance has arrived.":"");
  return {state:p,ok:true,message};
