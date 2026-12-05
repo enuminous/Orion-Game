@@ -366,11 +366,11 @@ function createSandbox(){
   "Ascent progression": "Supplied Ascent brief, §3.",
   "Human mastery and authorization": "Supplied Ascent brief, §§1, 3 and 5. The record-integrity/authorship distinction is an implementation limitation.",
   "Learner safeguarding": "Supplied Ascent brief, §4. No live safeguarding capability asserted.",
-  "How to Navigate the Cosmos": "Materials for Millie, Request 2(b); original HUD/HHttG handbook not retrieved.",
-  "Never-Stuck tutorial": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md reported in archive. Catalogue reports RoundTwentyFour.helpLevel_step, helpLevel_mono and walkthrough_reached.",
-  "One Thing filter": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md not retrieved.",
+  "How to Navigate the Cosmos": "The pinned archive contains the How to Navigate the Cosmos tutorial folder; the complete handbook has not been individually reviewed.",
+  "Never-Stuck tutorial": "Direct pinned sources: TUTORIAL_NEVER_STUCK_RULES.md and RoundTwentyFour/PlaygroundTutorialAndPrivacy.lean. Each completed unsuccessful attempt raises assistance one rung, capped at the walkthrough. Original Lean source inspected, not kernel-replayed.",
+  "One Thing filter": "Direct inspection of pinned TUTORIAL_NEVER_STUCK_RULES.md; the source is a proposal, with applicable help behavior implemented in the existing sandbox.",
   "Real and magic": "Materials for Millie, Request 2(c) and 2(e); the Guide rules and search pilot are described, not independently replayed.",
-  "Don't Panic": "Materials for Millie, Request 2(d); full helper design, Synergy badge and real-distress safeguard reported; only pause, local next-step hint and direct help links are implemented.",
+  "Don't Panic": "Direct inspection of T08_DONT_PANIC_HELPER.md. Only explicit pause, next-step guidance and direct help links are implemented. No monitoring, real-distress inference, guardian notification or reward.",
   "Time-In": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md not retrieved.",
   "Universal Stone": "Materials for Millie, Request 2(g); Beth’s dictation described in the compilation; original dictation not retrieved.",
   "Codex of Everything": "Materials for Millie, Request 2(f); original Hidden Key source not retrieved.",
@@ -416,7 +416,7 @@ function createSandbox(){
    if(t==="deep"){s.deep=s.safe&&!s.deep;return msg(s.deep?"Simulated deeper overlay enabled.":"Map only.");}
    if(t==="visual"&&["Glasses","Lenses"].includes(v)){s.visual=v;return msg("Visual output preference changed.");}
   }
-  if(s.page==="tutorial"&&["practiceStart","practiceStep","practiceLeave"].includes(t)){
+  if(s.page==="tutorial"&&["practiceStart","practiceStep","practiceLeave","practiceHelp"].includes(t)){
    const r=practiceAction(s.practice,action);s.practice=r.state;if(r.ok&&(t==="practiceStart"||t==="practiceLeave"||v==="act"||v==="meditate"))s.help=0;return msg(r.message);
   }
   // Retain the earlier free-meter demonstration for old clients and regression history only.
