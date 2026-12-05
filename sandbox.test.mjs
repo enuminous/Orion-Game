@@ -4,10 +4,16 @@ let n=0;const ok=(x,m)=>{assert.ok(x,m);n++},act=(s,type,value)=>S.reduce(s,{typ
 let s=S.fresh();
 ok(s.page==="landing"&&S.platforms.length===5,"landing summaries");
 ok(S.platforms[0][1].includes("Zero AI Automation")&&S.platforms[2][1].includes("real-world deployment")&&S.platforms[4][1].includes("ancestral tree"),"published platform definitions");
-ok(S.guide.length===37&&S.guide.every(row=>row.length===5&&S.links[row[2]]&&S.sourceNames[row[2]]),"every entry classified and source-linked");
+ok(S.guide.length===43&&S.guide.every(row=>row.length===5&&S.links[row[2]]&&S.sourceNames[row[2]]),"every entry classified and source-linked");
 ok(S.guide.some(row=>row[0]==="Universal Stone")&&S.guide.some(row=>row[0]==="Codex of Everything")&&S.guide.some(row=>row[0]==="Architecture equation 10"),"recovered Guide family");
 ok(S.guide.some(row=>row[0]==="Architecture equation 10"&&row[4]==="Interpretive architecture"),"interpretive equation separate");
 ok(Object.keys(S.evidence).every(name=>S.guide.some(row=>row[0]===name))&&S.evidence["Architecture equation 10"].includes("could not be opened"),"recovered source qualification");
+ok(S.guide.filter(r=>r[3]==="Education").length===6,"six Ascent entries");
+ok(S.platforms[0][1].includes("independently accessible"),"school and game independent");
+ok(S.guide.some(r=>r[0]==="Educational access port"&&r[1].includes("No port is active")),"port remains future");
+ok(S.guide.some(r=>r[0]==="Human mastery and authorization"&&r[1].includes("not grant execution")),"authority distinct");
+ok(S.guide.some(r=>r[0]==="Learner safeguarding"&&r[1].includes("No minor accounts")),"no live child service");
+s=act(s,"ascent");ok(s.page==="landing","no Ascent destination added");
 s=act(s,"enterTutorial");ok(s.page==="landing","cannot bypass landing");
 s=act(s,"enter");ok(s.page==="singularity","enter room");
 s=act(s,"openGuide");ok(s.page==="singularity","UIAR precedes guide");
