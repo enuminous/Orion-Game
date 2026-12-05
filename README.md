@@ -45,3 +45,13 @@ The Guide now has 50 recovered entries. UIAR is described as optional, removable
 ### Landlocked travel clarification
 
 Before dragon dominion, a skybox's solar system is landlocked. Only an eligible player's completed dragon-line quest earns the route to its star. Claiming and hatching at that star subsequently opens ordinary off-planet traversal for players, separately from ownership/control and black hole lobby eligibility. A parent, child or other attached star does not automatically inherit dominion. The [portal design lab](labs/portals/index.html) demonstrates these gates using explicitly supplied quest and incubation evidence; the approved playable sandbox remains unchanged.
+
+## Aristotle recovery and UIAR navigation — 5 December 2026
+
+The recovered original 42-file Aristotle archive now informs the Guide: 20 new source-traced entries cover all 14 Codex sections and three formal governance specifications. The Guide contains 70 entries. The archived Codex is a proposal set; current Beth rulings take precedence.
+
+[Aristotle integration ledger](docs/ARISTOTLE_INTEGRATION.md) · [Isolated six-station mechanics laboratory](labs/aristotle/index.html). Test the Watermelon puzzle, Modular Altar, Sanctuary Defense, Second Apple, Gaia vote and mock execution gate. The original private archive is not republished. These local examples are not active game destinations, credentialing, live safety controls or newly approved canon.
+
+UIAR device tabs are now clickable for review. First introductions remain ordered; all previously introduced devices are revisit-able, including after all four are introduced. Reviewing cannot change progression. Existing saves and the approved route are preserved.
+
+Tests: `node aristotle-mechanics.test.mjs`, `node sandbox-ui.test.mjs`. Original archive Lean proof source was inspected but not kernel-replayed; the archived Python Gate reference self-test passed locally.
