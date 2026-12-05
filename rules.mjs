@@ -1,4 +1,4 @@
-import { canCreatePortalSkybox } from "./portal-rules.mjs";
+import { canCreatePortalSkybox, canReachStarViaQuest, starHasDominion, canTravelOffPlanet, meetsSolarPrerequisites, meetsLobbyPrerequisites } from "./portal-rules.mjs";
 function createRules(){
  const zoneNames=["Iron","Gold","Copper","Silver"];
  const ports=[["home","Singularity Room","HUB"],["garden","Elder's Garden","KRION"],["playground","Playground","KRION"],["ascent","The Ascent","Orion / Lightning"],["chronicles","The Orion Chronicles MMO","Kronos / Fire"],["gate","ORION's Gate","KRION"],["uiar","UIAR","Tutorial only"]];
@@ -64,6 +64,6 @@ function createRules(){
  const canEnterSkybox=(kind,level,required,quest,key)=>kind==="open"||(kind==="level"&&Number.isSafeInteger(level)&&Number.isSafeInteger(required)&&level>=0&&required>=0&&level>=required)||(kind==="gated"&&(quest===true||key===true));
  const understands=(safety,hasPod,goldLanguage)=>safety===true||hasPod===true||goldLanguage===true;
  const helpLevel=attempts=>Math.min(4,Math.max(0,Number.isSafeInteger(attempts)?attempts:0));
- return {zoneNames,ports,MAX,ENERGY_CAP,isIndex,group,fresh,restore,selected,lockedCount,matrix,total,groupTotal,safeZone,trainingZone,goldBalance,select,train,meditate,transfer,eligible,unlocked,portId,energy,unanimous,canRecord,canCapstone,canEnterSkybox,canCreatePortalSkybox,understands,helpLevel};
+ return {zoneNames,ports,MAX,ENERGY_CAP,isIndex,group,fresh,restore,selected,lockedCount,matrix,total,groupTotal,safeZone,trainingZone,goldBalance,select,train,meditate,transfer,eligible,unlocked,portId,energy,unanimous,canRecord,canCapstone,canEnterSkybox,canCreatePortalSkybox,canReachStarViaQuest,starHasDominion,canTravelOffPlanet,meetsSolarPrerequisites,meetsLobbyPrerequisites,understands,helpLevel};
 }
 export const R = createRules();
