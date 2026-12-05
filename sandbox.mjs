@@ -6,6 +6,9 @@ function createSandbox(){
  {id:"glasses",name:"Glasses or lenses",description:"Visual output through glasses or contact lenses. Choose a simulated safe location before enabling the deeper overlay.",demo:"Preview visual overlay"},
  {id:"pod",name:"Poly pod",description:"The kit’s physical anchor. The Poly is the organism; the pod is its biosphere. The starter linguistic Poly helps with translation. The wearable kit is optional and removable; the user remains in control.",demo:"Preview pod"}
  ];
+ // Device navigation is a review affordance, never a progression grant.
+ const canReviewDevice=(s,i)=>s.page==="singularity"&&!s.paused&&Number.isInteger(i)&&i>=0&&i<devices.length&&i<=s.uiar;
+ const displayedDevice=(s,requested)=>canReviewDevice(s,requested)?requested:Math.min(s.uiar,devices.length-1);
  const platforms=[
   [
     "The Ascent",
@@ -380,6 +383,6 @@ function createSandbox(){
   }
   return msg("That action is not available at this step.");
  }
- return {version,devices,platforms,guide,links,sourceNames,evidence,fresh,restore,reduce,score,balanced};
+ return {version,devices,canReviewDevice,displayedDevice,platforms,guide,links,sourceNames,evidence,fresh,restore,reduce,score,balanced};
 }
 export const S = createSandbox();
