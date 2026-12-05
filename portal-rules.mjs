@@ -5,14 +5,33 @@ export const kinds = Object.freeze(["biome","planet","solar-system"]);
 const validActor=a=>typeof a==="string"&&/^[A-Za-z0-9_-]{1,32}$/.test(a);
 const find=(items,id)=>items.find(x=>x.id===id);
 export function fresh(){
- return {boxes:[{id:"root",parent:null,owner:null,kind:"container"}],stars:[],eggs:[]};
+ return {boxes:[{id:"root",parent:null,owner:null,kind:"container"}],stars:[],eggs:[],questRoutes:[]};
 }
-export function meetsSolarPrerequisites(s,actor,boxId){
+// A quest route belongs to one actor and one specific star, never its ancestors or siblings.
+export function canReachStarViaQuest(s,actor,starId){
+ return validActor(actor)&&!!find(s.stars,starId)&&Array.isArray(s.questRoutes)&&
+ s.questRoutes.some(q=>q.actor===actor&&q.star===starId);
+}
+export function starHasDominion(s,starId){
+ const x=find(s.stars,starId);
+ const g=x&&find(s.eggs,x.egg);
+ return !!x&&validActor(x.claimedBy)&&canReachStarViaQuest(s,x.claimedBy,x.id)&&
+ !!g&&g.owner===x.claimedBy&&g.star===x.id&&g.incubated===true&&g.hatched===true&&
+ x.dragon==="dragon-"+g.id;
+}
+// Ordinary travel is a system property, distinct from the claim holder's control.
+// For multiple attached stars each target has its own gate. No inherited dominion.
+export function canTravelOffPlanet(s,boxId,starId){
+ const box=find(s.boxes,boxId),x=find(s.stars,starId);
+ return !!box&&!!x&&x.box===box.id&&starHasDominion(s,x.id);
+}
+export function meetsSolarPrerequisites(s,actor,boxId,starId){
  const box=find(s.boxes,boxId);
- return !!box&&box.kind==="solar-system"&&s.stars.some(x=>x.box===boxId&&x.claimedBy===actor&&x.dragon!==null);
+ return !!box&&box.kind==="solar-system"&&s.stars.some(x=>x.box===boxId&&
+ (starId===undefined||x.id===starId)&&x.claimedBy===actor&&starHasDominion(s,x.id));
 }
 export function meetsLobbyPrerequisites(s,actor){
- return s.stars.some(x=>x.claimedBy===actor&&x.dragon!==null);
+ return validActor(actor)&&s.stars.some(x=>x.claimedBy===actor&&starHasDominion(s,x.id));
 }
 // These are model prerequisites, not real authority. No live lobby or world.
 export function step(old,e){
@@ -48,11 +67,24 @@ export function step(old,e){
    s.eggs.push({id,owner:a,star:null,incubated:false,hatched:false});
    return pass("eligible_egg_fixture_registered",id);
   }
+  case "completeDragonQuest":{
+   const x=star(e.star);
+   if(!x||x.box!==e.box)return fail("star_not_in_selected_skybox");
+   if(e.questEligible!==true)return fail("dragon_line_eligibility_required");
+   if(e.questCompleted!==true)return fail("dragon_line_completion_required");
+   if(!canReachStarViaQuest(s,a,x.id))s.questRoutes.push({actor:a,star:x.id});
+   return pass("quest_route_to_specific_star_earned",x.id);
+  }
+  case "travelOffPlanet":{
+   if(!canTravelOffPlanet(s,e.box,e.star))return fail("landlocked_dragon_dominion_required");
+   return pass("ordinary_system_travel_permitted",e.star);
+  }
   case "claimStar":{
    const x=star(e.star),g=egg(e.egg);
    if(!x||!g||g.owner!==a)return fail("owned_eligible_egg_and_star_required");
    if(x.claimedBy!==null||x.egg!==null||x.dragon!==null)return fail("star_occupied");
    if(g.star!==null||g.hatched)return fail("egg_already_assigned");
+   if(!canReachStarViaQuest(s,a,x.id))return fail("dragon_line_quest_required_for_star");
    x.claimedBy=a;x.egg=g.id;g.star=x.id;
    return pass("star_claimed_for_incubation",x.id);
   }
@@ -61,12 +93,14 @@ export function step(old,e){
    if(!x||x.claimedBy!==a||!g||g.owner!==a||g.hatched)return fail("claimed_egg_required");
    // No duration, energy threshold or stellar physics invented.
    if(e.incubationComplete!==true)return fail("incubation_evidence_required");
+   if(!canReachStarViaQuest(s,a,x.id))return fail("dragon_line_quest_required_for_star");
    g.incubated=true;return pass("incubation_fixture_recorded",x.id);
   }
   case "hatch":{
    const x=star(e.star),g=x&&egg(x.egg);
    if(!x||x.claimedBy!==a||!g||g.owner!==a)return fail("claimed_egg_required");
    if(x.dragon!==null||g.hatched)return fail("star_already_has_dragon");
+   if(!canReachStarViaQuest(s,a,x.id))return fail("dragon_line_quest_required_for_star");
    if(!g.incubated)return fail("incubation_required");
    x.dragon="dragon-"+g.id;g.hatched=true;
    return pass("one_dragon_hatched_at_claimed_star",x.dragon);
