@@ -39,4 +39,9 @@ Beth's new ruling supersedes the older Genesis Portal dragon-unlock creation gat
 
 [Read the ruling and implementation boundaries](docs/PORTAL_RULINGS.md). The [portal design lab](labs/portals/index.html) exercises the new rule model using explicitly synthetic training, egg and incubation findings. It is a standalone adult developer demonstration, not an active destination or live MMO. Run `node portal-rules.test.mjs`.
 
-The Guide now has 49 recovered entries. UIAR is described as optional, removable assistive technology carrying assistive intelligence. The Lucifer / Holy Spirit and conscious-Gaia revisions are attributed ORION theological lore. No new gameplay route, real wearable, or physical law is implied. The updated underlying Story Bible, UIAR Theory and Blueprint were not independently retrieved; this revision records Beth's supplied direct ruling.
+The Guide now has 50 recovered entries. UIAR is described as optional, removable assistive technology carrying assistive intelligence. The Lucifer / Holy Spirit and conscious-Gaia revisions are attributed ORION theological lore. No new gameplay route, real wearable, or physical law is implied. The updated underlying Story Bible, UIAR Theory and Blueprint were not independently retrieved; this revision records Beth's supplied direct ruling.
+
+
+### Landlocked travel clarification
+
+Before dragon dominion, a skybox's solar system is landlocked. Only an eligible player's completed dragon-line quest earns the route to its star. Claiming and hatching at that star subsequently opens ordinary off-planet traversal for players, separately from ownership/control and black hole lobby eligibility. A parent, child or other attached star does not automatically inherit dominion. The [portal design lab](labs/portals/index.html) demonstrates these gates using explicitly supplied quest and incubation evidence; the approved playable sandbox remains unchanged.
