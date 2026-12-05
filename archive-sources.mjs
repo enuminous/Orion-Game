@@ -34,3 +34,8 @@ export function guideArchiveSource(name,key){
  const map={"Never-Stuck tutorial":"Round 24 · Help ladder","One Thing filter":"Never-Stuck Tutorial","Don't Panic":"Don't Panic helper","Time-In":"Never-Stuck Tutorial","Real and magic":"Never-Stuck Tutorial","Translation safety":"Round 11 · Translation","Glasses or lenses":"Round 13 · Platform path and UIAR","How to Navigate the Cosmos":"Never-Stuck Tutorial"};
  return map[name]?select(map[name]):null;
 }
+
+// RoundElevenDeepCrawl.understands: deterministic teaching model, not a live translator.
+export function understands(kind,podActive,skillGoldLocked){
+ return kind==="safety"||kind==="ordinary"&&(podActive===true||skillGoldLocked===true);
+}
