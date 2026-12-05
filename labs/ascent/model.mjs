@@ -5,7 +5,7 @@ export const routes = Object.freeze({
  hands: {name:"Real-world hands-on alternative", instruction:"Use ordinary objects or slips of paper to model three independent groups of choices. Count the arrangements, then enter your answer here. Your offline work is not independently verified."}
 });
 export const questions = Object.freeze([
- Object.freeze({options:Object.freeze([2,3,4]), answer:24}),
+ Object.freeze({options:Object.freeze([2,3,5]), answer:30}),
  Object.freeze({options:Object.freeze([4,4,2]), answer:32}),
  Object.freeze({options:Object.freeze([2,2,2,2]), answer:16})
 ]);
