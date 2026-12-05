@@ -1,11 +1,11 @@
 import { S } from "./sandbox.mjs";
 const $=id=>document.getElementById(id);
 const KEY="orion-authorized-sandbox-v1";
-let s=S.fresh(),saved=true;
+let s=S.fresh(),saved=true,reviewDevice=null;
 try{const raw=localStorage.getItem(KEY);if(raw)s=S.restore(JSON.parse(raw));}catch{saved=false;}
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(s));saved=true}catch{saved=false}}
-function send(type,value){s=S.reduce(s,{type,value});persist();render();}
+function send(type,value){s=S.reduce(s,{type,value});if(["enter","returnRoom","landing","deviceDone"].includes(type))reviewDevice=null;persist();render();}
 function button(label,type,value,secondary=false,disabled=false){const b=el("button",label,secondary?"secondary":"");b.type="button";b.disabled=disabled;b.onclick=()=>send(type,value);return b;}
 function actions(p,...buttons){const a=el("div",undefined,"actions");a.append(...buttons);p.append(a);return a;}
 function note(p,msg){p.append(el("p",msg,"notice"));}
@@ -31,15 +31,22 @@ grid.append(card);}sec.append(grid);const authority=el("article",undefined,"tile
  }
  if(s.page==="singularity"){
   const p=el("section",undefined,"panel");title(p,"Sovereign Singularity","Intended private home and navigation hub. UIAR is optional, removable assistive technology carrying assistive intelligence. Screen access remains available; the human holds the wheel. This sandbox stores progress locally and does not provide encrypted accounts or hardware.");
-  const steps=el("div",undefined,"device-steps");S.devices.forEach((d,i)=>steps.append(el("span",String(i+1)+". "+d.name,i===s.uiar?"active":i<s.uiar?"done":"")));p.append(steps);
-  if(s.uiar===4){title(p,"UIAR introduction complete","The next step is the encyclopedia, not a new destination.");actions(p,button("Open Orion's Guide to the Galaxy","openGuide"));root.append(p);return;}
-  const d=S.devices[s.uiar];title(p,d.name,d.description);
+  const current=S.displayedDevice(s,reviewDevice);
+  const steps=el("div",undefined,"device-steps");steps.setAttribute("role","group");steps.setAttribute("aria-label","Choose a UIAR device");
+  S.devices.forEach((d,i)=>{const b=el("button",String(i+1)+". "+d.name,"secondary device-tab"+(i===current?" active":"")+(i<s.uiar?" done":""));b.id="device-tab-"+i;b.type="button";b.disabled=!S.canReviewDevice(s,i);b.setAttribute("aria-pressed",String(i===current));b.title=i>s.uiar?"Complete the earlier introductions first":i<s.uiar?"Review this device":"Current introduction";b.onclick=()=>{if(!S.canReviewDevice(s,i))return;reviewDevice=i;render();$("device-tab-"+i)?.focus()};steps.append(b)});p.append(steps);
+  p.append(el("p",s.uiar===4?"All four devices are introduced. Select any tab to review, or open the Guide.":"Select an introduced device to review it. Continue through the first introductions in order.","muted"));
+  if(s.uiar===4)actions(p,button("Open Orion's Guide to the Galaxy","openGuide"));
+  const d=S.devices[current];title(p,d.name,d.description);
   const demo=el("div",undefined,"demo");
   if(d.id==="watch"){demo.append(el("strong","Simulated watch map"),el("p","You are in the Singularity Room. Route to the UIAR introduction and Guide station.","muted"));const map=el("div",undefined,"map-demo");map.append(el("span","◉ You are here"),el("span","⌘ UIAR"),el("span","▤ Guide"),el("span","↩ Landing"));demo.append(map);}
   if(d.id==="earpiece"){demo.append(el("strong","Poly translation demonstration"),el("p","Untranslated: ◇◇◇"),el("p","Translated example: Welcome. Safety text is always clear."));}
   if(d.id==="glasses"){demo.append(el("strong","Visual output and frequency-filter demonstration"));actions(demo,button("Glasses","visual","Glasses",s.visual!=="Glasses"),button("Lenses","visual","Lenses",s.visual!=="Lenses"));actions(demo,button("Simulated location: "+(s.safe?"safe":"not safe"),"safe",null,true),button("Toggle deeper overlay","deep",null,true));demo.append(el("div",s.deep?"Deeper rendering · simulated safe location":"Map overlay only",s.deep?"overlay-demo":"notice"));demo.append(el("small","No real biometric reading or sensor access."));}
   if(d.id==="pod"){demo.append(el("strong","The Poly and its pod"),el("div","◉","orb"),el("p","The organism lives in its biosphere. In the updated story, the modern pods inspire portal-door skyboxes. This preview provides no live companion, growth or portal creation.","muted"));}
-  p.append(demo);actions(p,button("Continue","deviceDone",d.id));if(s.help>0){const hints=["","Nudge: look at the demonstration for "+d.name+".","Worked example: "+d.description,"First step: the current device’s demonstration is already open for you.","Full walkthrough: read the displayed device explanation, examine its simulation, then choose Continue."];note(p,hints[s.help]);}actions(p,button("More help","help",null,true),button("I'm stuck, show me","show",null,true));root.append(p);return;
+  p.append(demo);
+  if(current===s.uiar){actions(p,button("Continue","deviceDone",d.id));}
+  else if(s.uiar<4){const back=el("button","Return to current introduction");back.onclick=()=>{reviewDevice=null;render();$("device-tab-"+s.uiar)?.focus()};actions(p,back);}
+  else actions(p,button("Continue to Guide","openGuide"));
+  if(s.help>0){const hints=["","Nudge: look at the demonstration for "+d.name+".","Worked example: "+d.description,"First step: the current device’s demonstration is already open for you.","Full walkthrough: read the displayed device explanation, examine its simulation, then choose Continue when on the current introduction."];note(p,hints[s.help]);}actions(p,button("More help","help",null,true),button("I'm stuck, show me","show",null,true));root.append(p);return;
  }
  if(s.page==="guide"){
   const p=el("section",undefined,"panel");title(p,"Orion's Guide to the Galaxy","How to Navigate the Cosmos · a searchable reference work, not a piece of equipment. The records confirm that a complete canonical encyclopedia has not yet been compiled. This recovered index is organized from existing design material; gaps remain open.");
