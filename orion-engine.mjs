@@ -37,7 +37,8 @@ const safe=s=>s.core.world==="home"||s.core.world==="garden"&&s.core.garden.zone
 const at=(s,region,zone)=>s.core.world===region&&(!zone||s.core.expansion.zone[region]===zone);
 const noActive=s=>!s.intent||s.intent.status!=="playing";
 const normalized=(s,op)=>{if(op==="inhale"){s.core.kronos=limit(s.core.kronos+12);s.core.orion=limit(s.core.orion-4)}else if(op==="exhale"){s.core.kronos=limit(s.core.kronos-8);s.core.orion=limit(s.core.orion+12)}else{s.core.kronos=50+Math.trunc((s.core.kronos-50)/2);s.core.orion=50+Math.trunc((s.core.orion-50)/2)}};
-const exactGold=s=>s.core.kronos===50&&s.core.orion===50;
+// RoundTwenty.Meters.isGold: equality; sandbox practice retains its own provisional neutral band.
+const exactGold=s=>s.core.kronos===s.core.orion;
 const training=s=>({creatureHandler:Object.values(s.companions).some(x=>x.care===4),architectCrafter:s.craft.assembled});
 export const portalTraining=training;
 export const canEnter=(s,id)=>id==="home"||path.some(([p,,requirements])=>p===id&&p!=="engine"&&requirements.some(x=>s.visited.includes(x)));
@@ -63,7 +64,7 @@ export function fresh(){
  return {version:1,core,region:"engine",visited:["engine"],rider:false,surplus:[],surplusSelected:null,
   wear:{...defaults},companions:Object.fromEntries(polyKinds.map(([id])=>[id,{care:0,choice:null,giftUsed:false,portal:null}])),
   craft:{mode:"Display",frame:false,lens:false,assembled:false},portals:P.fresh(),box:"root",star:null,position:"planet",route:null,dragons:{},incubation:null,intent:null,
-  orbGoal:null,morphRound:0,morphAttempt:null,defense:{round:0,roll:null,won:0,triad:[]},bypass:[],apple:{weight:2,used:false},
+  orbGoal:null,dragonSurveys:[],systemPlans:{},dragonField:{},morphRound:0,morphAttempt:null,defense:{round:0,roll:null,won:0,triad:[]},bypass:[],apple:{weight:2,used:false},
   ascent:Learn.fresh(),learnedCommon:false,gauntlet:{stage:0,seen:false,attempts:0},
   evidence:{items:[],votes:Array(5).fill(false),approved:false,revision:1},glossary:[],valves:[0,0,0],valveDone:[],
   practice:K.freshPractice(),log:[],notice:"Enter the Engine to begin a separate local platform journey."};
@@ -109,7 +110,7 @@ export function reduce(old,event){
  }
  if(s.region==="engine")return fail("Enter the Singularity first.");
  if(t==="breath"){if(!K.operations.slice(0,3).includes(v))return fail("Choose a breath practice.");normalized(s,v);return ok("Currents regulated.")}
- if(t==="meditate"){if(!meditation(s))return fail("Go to the Singularity or a Campfire to integrate.");return ok("Safe meditation integrated pending progress. Gold locks require exact neutral balance in this prototype.")}
+ if(t==="meditate"){if(!meditation(s))return fail("Go to the Singularity or a Campfire to integrate.");return ok("Safe meditation integrated pending progress. Gold locks require equal currents.")}
  if(t==="orbSelect"){if(!R.select(c.rules,v))return fail("Choose an unlocked character node.");return ok("Training node "+(v+1)+" selected.")}
  if(t==="orbTrain"){
   const i=c.rules.selected,o=R.selected(c.rules);
@@ -218,14 +219,19 @@ export function reduce(old,event){
   if(r.status==="won"){s.morphRound++;R.train(c.rules,true);return ok("Cumulative encounter cleared: "+morphBoss(s.morphRound).join(" + ")+".");}
   return ok(r.status==="retry"?"Regroup. The previous morph rounds remain cleared.":"Encounter currents changed.");
  }
- if(t==="care"||t==="companionChoice"||t==="gift"||t==="polyPortal"){
+ if(t==="care"||t==="companionChoice"||t==="gift"){
   if(!at(s,"chronicles","pods"))return fail("Visit the POLY sanctuary.");
   if(!Object.hasOwn(s.companions,v?.id))return fail("Choose a companion on the POLY path.");const p=s.companions[v.id];
-  if(t==="care"){if(trainingTasks[p.care]!==v.action)return fail("Complete the next care activity.");p.care++;if(p.care===4)p.choice="Independent";return ok(p.care===4?"Sapience: the scripted companion is free to choose its future.":"Care activity complete.")}
+  if(t==="care"){
+   if(trainingTasks[p.care]!==v.action)return fail("Complete the next care activity.");
+   if(p.care===3&&s.portals.boxes.length>=101)return fail("The local skybox registry is full.");
+   p.care++;
+   if(p.care===4){p.choice="Independent";const r=applyPortal(s,{type:"lockAscendedPod",parent:"root",pod:v.id,ascensionComplete:true});if(!r.ok)return fail(r.reason);p.portal=r.id;return ok("Sapience: the fictional companion is free, and its original pod is now a lower-tier portal.");}
+   return ok("Care activity complete.");
+  }
   if(t==="companionChoice"){if(p.care!==4||!["Stay","Independent"].includes(v.choice))return fail("Choose an offered relationship after ascension.");p.choice=v.choice;return ok("Fictional relationship outcome recorded; no compelled labor.")}
   if(t==="gift"){if(p.care!==3||p.giftUsed)return fail("Only the once-only cooperative demonstration before ascension is available.");p.giftUsed=true;addRaw(s,1);return ok("A voluntary resource demonstration completed.")}
-  if(s.portals.boxes.length>=101||!training(s).architectCrafter||p.care!==4||p.portal)return fail("Ascension and architect training are needed to open the lower-tier pod portal.");
-  const r=applyPortal(s,{type:"createPortal",parent:"root",kind:"biome",training:training(s)});if(!r.ok)return fail(r.reason);p.portal=r.id;return ok("Original pod environment becomes a lower-tier portal; the ascended companion does not return.");
+  return fail("Unknown companion action.");
  }
  if(t==="salvage"||t==="altar"||t==="craft"||t==="recycle"||t==="renew"){
   if(!at(s,"chronicles","spaceport"))return fail("Visit the Port Sable workshop.");
@@ -281,6 +287,22 @@ export function reduce(old,event){
   if(t==="dragonLearn"){const next=elements[d.mastered.length];if(!next||v!==next||!exactGold(s)||d.pendingElement)return fail("Regulate at balance and learn the next element in order.");d.pendingElement=v;return ok("Element pending. Integrate in a safe zone.")}
   if(t==="dragonActive"){if(!Array.isArray(v)||new Set(v).size!==v.length||v.length<1||v.some((e,i)=>e!==d.mastered[i]))return fail("Select only mastered elements.");d.active=[...v];d.onFire=d.onFire&&v.includes("Fire");return ok("Mastered elements selected.")}
   if(t==="dragonFlame"){if(!d.mastered.includes("Fire"))return fail("Learn Fire first.");d.onFire=!d.onFire;return ok("Flame state changed, species and capabilities unchanged.")}
+  if(t==="dragonUse"){
+   if(!abilities(d).includes(v)||!["planet","orbit"].includes(s.position))return fail("Use a reachable ability in this dragon's system.");
+   const key=x.id+":"+v;if(s.dragonSurveys.includes(key))return fail("That ability mission is already complete.");
+   s.dragonSurveys.push(key);addRaw(s,1);return ok(v+" mission complete. One local material recovered.");
+  }
+  if(t==="dragonControl"){
+   if(s.position!=="orbit"||!P.meetsSolarPrerequisites(s.portals,localActor,s.box,x.id)||!["Sanctuary","Survey","Workshop"].includes(v))return fail("Only the dominion holder in this solar-system skybox may set its local plan.");
+   s.systemPlans[x.id]=v;return ok("Solar-system plan set to "+v+". No external ownership is conferred.");
+  }
+  if(t==="dragonField"){
+   if(s.position!=="orbit")return fail("Enter this dragon's open orbit.");
+   const missions=[["Fire"],["Fire","Water"],["Fire","Water","Air","Earth","Lightning"]];
+   const i=s.dragonField[x.id]??0;if(i>=missions.length)return fail("All elemental field trials complete.");
+   if(d.active.length!==missions[i].length||missions[i].some(e=>!d.active.includes(e))||dragonMultiplier(d)<.8)return fail("Select the required active elemental prefix; learn and meditate before advancing.");
+   s.dragonField[x.id]=i+1;addRaw(s,2);return ok("Elemental field trial "+(i+1)+" complete. Actual play-earned resources added.");
+  }
   if(t==="dragonTrain"){const i=v?.index,o=finite(i,0,79)?d.slots[i]:null;if(!o||o.gold||o.level+o.pending>=100||!d.active.includes(v.element)||v.element!==d.active[(i+o.level+o.pending)%d.active.length])return fail("Match the displayed active element for this node.");o.pending++;o.energy++;return ok("Dragon node training pending. Meditate in a safe zone.");}
   return fail("Unknown dragon action.");
  }
