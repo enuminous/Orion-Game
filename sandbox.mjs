@@ -9,11 +9,11 @@ function createSandbox(){
  const platforms=[
   [
     "The Ascent",
-    "A standalone education platform designed for accredited learning, diplomas and STEM certifications. Human execution is to be demonstrated cryptographically; the Zero AI Automation rule permits tutoring but requires students to do their own assessed work. Advancement is merit-based."
+    "A planned independent education hub from preschool through master's-level study, trades and technical training. Ascent lessons, optional game-world educational quests and real-world hands-on alternatives converge on one verification process. The school and the game remain independently accessible. Montessori-inspired mastery, student-owned portfolios and accredited credentials are design goals. Zero AI Automation means AI may tutor but must not complete assessed work; human execution still needs independent verification. Learning never grants deployment authority."
   ],
   [
     "The Orion Chronicles",
-    "The planned MMO and experiential game-world layer. Its purpose is to let participants experience the ORION philosophy through play."
+    "The planned MMO and experiential game-world layer. It is independently playable in the future; educational participation is optional. Approved educational access quests may contribute evidence to the separate Ascent school when built."
   ],
   [
     "ORION's Gate",
@@ -28,9 +28,15 @@ function createSandbox(){
     "The capstone home and global community ancestral tree: wisdom archives, family archives and lineages, public profiles and life-bubbles, celebrations and graduations, and active tutorials/onboarding. It belongs to opening ceremonies and real game tutorials, outside this sandbox."
   ]
 ];
- const links={"global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
- const sourceNames={"global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
+ const links={"ascent":"https://github.com/enuminous/Orion-Game/blob/main/docs/ASCENT_DESIGN.md","global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
+ const sourceNames={"ascent":"The Ascent design integration (Beth’s supplied brief, 4 Dec 2026)","global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
  const guide=[
+  ["The Ascent — three learning roads","Direct Ascent lessons, approved educational access quests in the future game world, and real-world hands-on alternatives all lead to the same school-based verification. Neither school nor game is required for the other.","ascent","Education","Future design"],
+  ["Educational access port","The proposed optional bridge transfers evidence of skills learned through approved game quests into the independent Ascent school. Playing a game, visiting a port or completing an orientation is not a credential. No port is active in this sandbox.","ascent","Education","Future design"],
+  ["Prepared learning environment","Montessori-inspired design: learner interest, hands-on work, reachable prerequisites and progression by demonstrated mastery, not attendance. The five-step help ladder rises from task to nudge, example, first step and walkthrough. No affiliation or certification is claimed.","ascent","Education","Design record"],
+  ["Ascent progression","Bubble Room (pre-K), Foundation (elementary), Application (middle grades), Quantum Classroom (high school), 18+ Graduation Bridge, then adult trades, technical study and master's-level work. These are proposed learning phases, not playable destinations or accredited offerings.","ascent","Education","Future design"],
+  ["Human mastery and authorization","Zero AI Automation is a design goal for credential tasks: AI may tutor, but assessed work must be demonstrated by the learner. Cryptographic records alone cannot prove human authorship. A credential would describe demonstrated competence, not grant execution or deployment rights.","ascent","Education","Design goal"],
+  ["Learner safeguarding","The future child-facing design calls for verified guardians, supervised spaces, no private adult-child messages, parent-visible records, and learner exit and help. Detailed teen, transcript, escalation and privacy rules remain open. No minor accounts, biometrics, monitoring or classroom services are provided here.","ascent","Education","Future design — review required"],
   [
     "ORION Global Project",
     "The ORION Engine is the umbrella coordination framework for distinct community, education, MMO and project environments. This sandbox introduces the Singularity, UIAR, Guide and one meter room.",
@@ -54,7 +60,7 @@ function createSandbox(){
   ],
   [
     "The Ascent",
-    "A standalone education platform designed for accredited learning, diplomas and STEM certifications. Human execution is to be demonstrated cryptographically; the Zero AI Automation rule permits tutoring but requires students to do their own assessed work. Advancement is merit-based.",
+    "A planned independent education hub from preschool through master's-level study, trades and technical training. Ascent lessons, optional game-world educational quests and real-world hands-on alternatives converge on one verification process. The school and the game remain independently accessible. Montessori-inspired mastery, student-owned portfolios and accredited credentials are design goals. Zero AI Automation means AI may tutor but must not complete assessed work; human execution still needs independent verification. Learning never grants deployment authority.",
     "global",
     "Platform",
     "Future design"
@@ -292,6 +298,13 @@ function createSandbox(){
   ]
 ];
  const evidence={
+  "The Ascent": "The Ascent — ORION’s Education Hub, supplied 4 December, §§1–6. Design only; no accredited school exists in this build.",
+  "The Ascent — three learning roads": "Supplied Ascent brief, §§1–2.",
+  "Educational access port": "Supplied Ascent brief, §§1–2 and 6. No running port in the authorized sandbox.",
+  "Prepared learning environment": "Supplied Ascent brief, §2.",
+  "Ascent progression": "Supplied Ascent brief, §3.",
+  "Human mastery and authorization": "Supplied Ascent brief, §§1, 3 and 5. The record-integrity/authorship distinction is an implementation limitation.",
+  "Learner safeguarding": "Supplied Ascent brief, §4. No live safeguarding capability asserted.",
   "How to Navigate the Cosmos": "Materials for Millie, Request 2(b); original HUD/HHttG handbook not retrieved.",
   "Never-Stuck tutorial": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md reported in archive. Catalogue reports RoundTwentyFour.helpLevel_step, helpLevel_mono and walkthrough_reached.",
   "One Thing filter": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md not retrieved.",
