@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e19"><title>ORION · First Breath Adventure</title><link rel="stylesheet" href="../sandbox.css"><link rel="stylesheet" href="adventure.css"></head>
+<body><header><div><span class="overline">TGS:ATE × MONOLITHIC · PLAYABLE PRE-ALPHA</span><a href="../" class="brand">ORION</a></div><nav><a href="../">Guide &amp; UIAR</a><button id="save" class="secondary">Export save</button><button id="pause" class="secondary">Don't Panic</button></nav></header>
+<main>
+<section class="mission-banner"><div><span class="overline" id="region-label">THE SINGULARITY</span><h1 id="objective">First Breath</h1><p id="objective-detail"></p></div><div id="medals" class="progress-sigil"></div></section>
+<div id="hud" class="hud" aria-label="Inventory and progress"></div>
+<nav id="worldmap" class="worldmap" aria-label="Adventure destinations"></nav>
+<p id="status" class="status-line" aria-live="polite" role="status"></p>
+<section id="activity" class="activity" aria-label="Current activity"></section>
+<section class="footnote"><details><summary>Release boundaries and game rules</summary><p>This is a connected single-player adventure, with prototype game-balancing values and fictional progression. It grants no real credentials, biometric or hardware access, online multiplayer, or real-world authority. The original onboarding, 70-entry Guide and developer laboratories remain available separately. Local saves are not authenticated.</p><p><a href="https://github.com/enuminous/Orion-Game/blob/main/docs/PLAYABLE_ADVENTURE.md">Design decisions and test record</a></p></details><details><summary>Restore or reset adventure save</summary><label>Import exported adventure JSON <input type="file" id="import" accept="application/json,.json"></label><button id="reset" class="secondary">Start a new adventure</button><p>Does not change the original sandbox or any historical saves.</p></details></section>
+</main><footer><span>Architecture &amp; story: A. Beth Jones / TGS:ATE</span><span>Playable implementation: Monolithic LLC</span><a href="../">Return to original introduction</a></footer>
+<dialog id="pause-dialog"><h2>Don't Panic</h2><p>Everything is paused. No real-time clock runs and no earned progress will be lost.</p><ol><li>Breathe.</li><li>Choose one next step when ready.</li><li>Ask a friend if you need help.</li></ol><div class="actions"><button id="resume">Resume</button><a href="../">Leave adventure</a></div></dialog>
+<noscript>Enable JavaScript to play.</noscript><script type="module" src="ui.mjs"></script></body></html>
