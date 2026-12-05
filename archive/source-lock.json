@@ -311,7 +311,7 @@
       "path": "ORIONS-GATE/RequestProject/RoundEight/OpeningEight.lean",
       "blob": "9d2668beca52f8d5c5ef80799d9d8f1a94b1fab8",
       "bytes": 24958,
-      "review": "indexed_not_reviewed"
+      "review": "selected_content_inspected"
     },
     {
       "path": "ORIONS-GATE/RequestProject/RoundEight/POSMv04Check.lean",
@@ -569,7 +569,7 @@
       "path": "ORIONS-GATE/RequestProject/RoundThree/Curation.lean",
       "blob": "b30be058bd76680133acbbcbd39ef6386988acb7",
       "bytes": 19834,
-      "review": "indexed_not_reviewed"
+      "review": "selected_content_inspected"
     },
     {
       "path": "ORIONS-GATE/RequestProject/RoundThree/Decisions.lean",
@@ -581,7 +581,7 @@
       "path": "ORIONS-GATE/RequestProject/RoundThree/Dragon.lean",
       "blob": "f86e6bb5e3eb9483380eb21851d0e0f12fbca384",
       "bytes": 7944,
-      "review": "indexed_not_reviewed"
+      "review": "selected_content_inspected"
     },
     {
       "path": "ORIONS-GATE/RequestProject/RoundThree/Followups.lean",
@@ -623,7 +623,7 @@
       "path": "ORIONS-GATE/RequestProject/RoundTwenty/GoldLockAndOffSwitch.lean",
       "blob": "0e279597a242027d5d5f1eb49df30a7dea31e0d9",
       "bytes": 11987,
-      "review": "indexed_not_reviewed"
+      "review": "selected_content_inspected"
     },
     {
       "path": "ORIONS-GATE/RequestProject/RoundTwentyFour/DragonKeyRedeemCode.lean",
@@ -641,7 +641,7 @@
       "path": "ORIONS-GATE/RequestProject/RoundTwentyOne/MorphChainAndTranslator.lean",
       "blob": "2592be73986b26a0f8aa70c5c97fbd202de337e1",
       "bytes": 9652,
-      "review": "indexed_not_reviewed"
+      "review": "selected_content_inspected"
     },
     {
       "path": "ORIONS-GATE/RequestProject/RoundTwentyThree/DrainRefillAdultCareAndAdapter.lean",
@@ -731,7 +731,7 @@
       "path": "ORIONS-GATE/RequestProject/Zoo/Arena.lean",
       "blob": "807324c55e587320be564c5606d77452eb7fd4a8",
       "bytes": 10125,
-      "review": "indexed_not_reviewed"
+      "review": "selected_content_inspected"
     },
     {
       "path": "ORIONS-GATE/TUTORIAL_NEVER_STUCK_RULES.md",
