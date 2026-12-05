@@ -32,8 +32,8 @@ function createSandbox(){
     "The capstone home and global community ancestral tree: wisdom archives, family archives and lineages, public profiles and life-bubbles, celebrations and graduations, and active tutorials/onboarding. It belongs to opening ceremonies and real game tutorials, outside this sandbox."
   ]
 ];
- const links={"archive":"https://github.com/enuminous/Orion-Game/blob/main/docs/ARISTOTLE_INTEGRATION.md","ruling5dec":"https://github.com/enuminous/Orion-Game/blob/main/docs/PORTAL_RULINGS.md","ascent":"https://github.com/enuminous/Orion-Game/blob/main/docs/ASCENT_DESIGN.md","global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
- const sourceNames={"archive":"Aristotle archive recovery · source and scope ledger","ruling5dec":"Beth’s portal, UIAR and lore ruling, 5 Dec 2026","ascent":"The Ascent design integration (Beth’s supplied brief, 4 Dec 2026)","global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
+ const links={"krion":"https://github.com/enuminous/Orion-Game/blob/main/docs/KRION_PRACTICE.md","archive":"https://github.com/enuminous/Orion-Game/blob/main/docs/ARISTOTLE_INTEGRATION.md","ruling5dec":"https://github.com/enuminous/Orion-Game/blob/main/docs/PORTAL_RULINGS.md","ascent":"https://github.com/enuminous/Orion-Game/blob/main/docs/ASCENT_DESIGN.md","global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
+ const sourceNames={"krion":"5 December KRION tutorial ruling and practice tuning","archive":"Aristotle archive recovery · source and scope ledger","ruling5dec":"Beth’s portal, UIAR and lore ruling, 5 Dec 2026","ascent":"The Ascent design integration (Beth’s supplied brief, 4 Dec 2026)","global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
  const guide=[
   ["Council seats — Wash and Audit","Prism structures a plan, Blade checks consistency, Matriarch listens, Compass separates claim types, and Auditor may call a Hard Stop. A Wash pass refines sequentially; an Audit pass requires separately obtained judgments. The human Catalyst retains the final decision.","archive","Governance","Archive proposal"],
   ["Campfire — sanctuary","The recovered proposal offers a neutral refuge from conflict, with no PvP and optional rest. A temporary campfire is a proposed Keeper ability. No canonical meter drift or timer is activated here.","archive","Lore","Archive proposal"],
@@ -245,7 +245,7 @@ function createSandbox(){
   ],
   [
     "KRION",
-    "Regulated balance between the two currents, held by choice rather than maximizing one. There is no settled numerical increment table, balance criterion or tutorial completion condition in the recovered record.",
+    "Regulated balance of kinetic and flow energy through intent, breath practice, purposeful action and meditation. The five-stage sandbox practice is approved; its numerical increments and choice windows are provisional.",
     "starter",
     "Energy",
     "ORION game lore"
@@ -322,8 +322,8 @@ function createSandbox(){
   ],
   [
     "Current sandbox meter model",
-    "The existing 0–100 numerical values and neutral point are Monolithic's provisional software demonstration. They are not canonical KRION equations and create no game progression or credential.",
-    "starter",
+    "The playable five-stage tutorial uses provisional 0–100 currents, gathered potential, purposeful actions and meditation. A completed intent must be integrated before the next practice opens. It awards only local tutorial completion, never platform progression or a credential.",
+    "krion",
     "Energy",
     "Provisional implementation"
   ]
