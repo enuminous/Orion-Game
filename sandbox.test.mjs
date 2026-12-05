@@ -16,7 +16,7 @@ ok(S.guide.some(r=>r[0]==="Learner safeguarding"&&r[1].includes("No minor accoun
 s=act(s,"ascent");ok(s.page==="landing","no Ascent destination added");
 ok(S.guide.some(r=>r[0]==="Genesis Portal — training gate"&&r[1].includes("superseded")&&r[2]==="ruling5dec"),"new creation ruling");
 ok(S.guide.some(r=>r[0]==="UIAR"&&r[1].includes("removable assistive technology")),"assistive UIAR");
-ok(S.guide.some(r=>r[0]==="Gaia — conscious Source vessel"&&r[4]==="ORION theological cosmology"),"theology explicitly attributed");
+ok(S.guide.some(r=>r[0]==="Gaia — consciousness"&&r[4]==="ORION theological cosmology"),"theology explicitly attributed");
 s=act(s,"createPortal");ok(s.page==="landing","portal is not a new active sandbox destination");
 s=act(s,"enterTutorial");ok(s.page==="landing","cannot bypass landing");
 s=act(s,"enter");ok(s.page==="singularity","enter room");
