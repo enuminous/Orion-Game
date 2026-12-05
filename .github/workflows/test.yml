@@ -33,3 +33,5 @@ jobs:
       - run: node sandbox.test.mjs
       - run: node --check portal-rules.mjs && node --check labs/portals/ui.mjs
       - run: node portal-rules.test.mjs
+      - run: node --check aristotle-mechanics.mjs && node --check labs/aristotle/ui.mjs
+      - run: node aristotle-mechanics.test.mjs
