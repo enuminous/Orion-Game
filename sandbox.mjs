@@ -31,10 +31,11 @@ function createSandbox(){
  const links={"ruling5dec":"https://github.com/enuminous/Orion-Game/blob/main/docs/PORTAL_RULINGS.md","ascent":"https://github.com/enuminous/Orion-Game/blob/main/docs/ASCENT_DESIGN.md","global":"https://www.tgsate.com/orion-global-project","starter":"https://drive.google.com/file/d/11WnS0eoztrYxrnJr0LKnFEYeQrQqBzpt/view","aristotle":"https://aristotle.harmonic.fun/projects/17da0589-2bfc-44c4-8169-dbdb61676da2?view=code","blueprint":"https://tri-sphere-text.abethjones.workers.dev/"};
  const sourceNames={"ruling5dec":"Beth’s portal, UIAR and lore ruling, 5 Dec 2026","ascent":"The Ascent design integration (Beth’s supplied brief, 4 Dec 2026)","global":"ORION Global Project page","starter":"Starter Sandbox Design, 2 Dec 2026","aristotle":"Aristotle public theorem catalogue","blueprint":"Universal Tri-Sphere Blueprint"};
  const guide=[
+  ["Dragon dominion — landlocked travel","Before dragon dominion, ordinary off-planet travel is blocked. The dragon-line quest is the sole pre-dominion road to the central star and is not available to everyone. Completing the quest, claiming the star and unlocking the dragon opens that star's system for traversal. The quest is the road; the claim is the key. No parent, child or other attached star automatically inherits the unlock.","ruling5dec","Governance","Clarified design ruling"],
   ["Portal doors — discovery","The crew reverse-engineers modern POLY pods using Tov’s experience, dragon eggs and dragon lore. Nested skyboxes are bigger on the inside in ORION’s fiction. Holding a pod skybox open parallels the kinetic energy of stellar egg incubation; no physical formula is established.","ruling5dec","Technology","ORION fiction and design"],
   ["Genesis Portal — training gate","Every properly trained player can create portal-door skyboxes through the creature handler and architect/crafter skill lines. The older Krion Dragon unlock prerequisite for creation is superseded. Dragon restrictions apply to hatching, not construction.","ruling5dec","Governance","Superseding design ruling"],
-  ["Nested skyboxes and star claims","A player may own a biome or planet skybox without a dragon. Stars and skyboxes may be nested and attached without a fixed architectural count. An eligible egg claims an unoccupied star for incubation; one dragon per star.","ruling5dec","Technology","Future design"],
-  ["Solar-system control and black hole lobby","Both require a claimed star and an unlocked dragon. The prerequisites are separate from ordinary skybox ownership and creation; no live control or lobby is enabled here.","ruling5dec","Governance","Future design"],
+  ["Nested skyboxes and star claims","A player may own a biome or planet skybox without a dragon. Stars and skyboxes may be nested and attached without a fixed architectural count. The skybox is landlocked until dragon dominion. A qualified player completes the dragon-line quest to a specific star, claims that unoccupied star for an eligible egg, incubates and unlocks the dragon; one dragon per star.","ruling5dec","Technology","Future design"],
+  ["Solar-system control and black hole lobby","Both require the claim holder's completed dragon-line quest, claimed star and unlocked dragon. Dominion opens ordinary system traversal to players; it does not confer another player's control or lobby rights. No live travel, control or lobby is enabled here.","ruling5dec","Governance","Future design"],
   ["Lucifer — Holy Spirit","In Beth’s authored ORION cosmology, Lucifer is Holy Spirit: Source consciousness embodied in a Gaia-made vessel. The incarnation may be read as fall or becoming. This is attributed theological lore, not a scientific finding.","ruling5dec","Lore","ORION theological cosmology"],
   ["Gaia — consciousness","Within ORION’s authored cosmology Gaia is conscious, and humanity is her consciousness fractured. The older blind-Gaia description is superseded by Beth’s ruling (reported Capture Log row 194). This is narrative metaphysics, not established science.","ruling5dec","Lore","ORION theological cosmology"],
   ["The Ascent — three learning roads","Direct Ascent lessons, approved educational access quests in the future game world, and real-world hands-on alternatives all lead to the same school-based verification. Neither school nor game is required for the other.","ascent","Education","Future design"],
@@ -276,7 +277,7 @@ function createSandbox(){
   ],
   [
     "Dragon progression",
-    "The golden egg is high-level MMO progression. The earlier record describes 64 gold-locked character nodes as the seed. Hatching requires an eligible egg, an unoccupied star claimed for incubation, and completed stellar incubation; only one dragon per star. Dragon restrictions do not gate portal-door skybox creation. The ladder runs organism → sentient species → sapient species → sapient planet → sapient solar system. No egg exists in this sandbox.",
+    "The golden egg is high-level MMO progression. The earlier record describes 64 gold-locked character nodes as the seed. Hatching requires an eligible egg, the completed dragon-line quest to its star, an unoccupied star claimed for incubation, and completed stellar incubation; only one dragon per star. Dragon restrictions do not gate portal-door skybox creation. The ladder runs organism → sentient species → sapient species → sapient planet → sapient solar system. No egg exists in this sandbox.",
     "ruling5dec",
     "Lore",
     "ORION fiction"
@@ -304,6 +305,7 @@ function createSandbox(){
   ]
 ];
  const evidence={
+  "Dragon dominion — landlocked travel": "Beth’s direct follow-up ruling, 5 December 2026; quest-earned route to the sun reported in Aristotle, original proof not independently replayed.",
   "Portal doors — discovery": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
   "Genesis Portal — training gate": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
   "Nested skyboxes and star claims": "Beth’s direct ruling supplied 5 December 2026; original updated archive not independently retrieved.",
