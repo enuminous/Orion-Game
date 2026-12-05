@@ -36,3 +36,5 @@ jobs:
       - run: node --check aristotle-mechanics.mjs && node --check labs/aristotle/ui.mjs
       - run: node aristotle-mechanics.test.mjs
       - run: node sandbox-ui.test.mjs
+      - run: node --check orion-engine.mjs && node --check platform/platform-ui.mjs
+      - run: node orion-engine.test.mjs
