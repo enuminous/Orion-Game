@@ -27,7 +27,7 @@ const tile=(p,t,sub)=>{const n=el("div",undefined,"tile");n.append(el("b",t),el(
 const detail=(p,t,fn)=>{const d=el("details");d.append(el("summary",t));p.append(d);fn(d);};
 function labelInput(p,label,val,opts){const l=el("label",label),i=el(opts?"select":"input");if(opts)for(const a of opts){const o=el("option",String(a));o.value=String(a);i.append(o);}i.value=val??"";l.append(i);p.append(l);return i;}
 const ctx={el,button,actions,heading,note,tile,grid,detail,dispatch,labelInput};
-function panel(p,title,desc){const a=el("section",undefined,"panel");heading(a,title,desc);p.append(a);return a;}
+function panel(p,title,desc){const a=el("section",undefined,"panel");if(title)heading(a,title,desc);p.append(a);return a;}
 function inputNumber(p,label,val,lo,hi){const i=labelInput(p,label,String(val));i.type="number";i.min=lo;i.max=hi;i.step="1";return i;}
 function tabs(p,list,selected,fn){const bar=el("div",undefined,"platform-tabs");for(const [id,name] of list){const b=direct(name,()=>fn(id));b.setAttribute("aria-pressed",String(id===selected));bar.append(b);}p.append(bar);}
 function currentScene(p){
@@ -53,7 +53,7 @@ function stone(p){
  const core=s.core,q=core.rules;
  actions(p,...["inhale","exhale","hold"].map(v=>button(v[0].toUpperCase()+v.slice(1),"breath",v)),button("Meditate in safe zone","meditate",null,"gold"));
  const board=el("div",undefined,"node-grid");q.orbs.forEach((o,i)=>{const b=button(String(i+1)+" · "+(o.gold?"✓":o.level+(o.pending?"+"+o.pending:"")),"orbSelect",i,(o.gold?"mastered ":"")+(q.selected===i?"selected":""));b.disabled=o.gold;b.setAttribute("aria-label","Node "+(i+1)+", "+R.group(i)+", level "+o.level+", pending "+o.pending+(o.gold?", gold locked":""));board.append(b)});p.append(board);
- if(q.selected!==null){const i=q.selected,o=q.orbs[i];note(p,"Node "+(i+1)+" · "+R.group(i)+" · "+o.level+"/100 · pending "+o.pending+" · energy "+o.energy+".");if(o.level+o.pending<100){p.append(el("h3","Match "+nodeTarget(i,o.level+o.pending)));actions(p,...elements.map(x=>button(x,"orbTrain",x)));}else note(p,"Meditate at exact neutral balance to lock this completed node.");}
+ if(q.selected!==null){const i=q.selected,o=q.orbs[i];note(p,"Node "+(i+1)+" · "+R.group(i)+" · "+o.level+"/100 · pending "+o.pending+" · energy "+o.energy+".");if(o.level+o.pending<100){p.append(el("h3","Match "+nodeTarget(i,o.level+o.pending)));actions(p,...elements.map(x=>button(x,"orbTrain",x)));}else note(p,"Meditate with equal currents to lock this completed node.");}
  else note(p,"Choose an unlocked node. One correct training action earns one pending level.");
  detail(p,"Redistribute locked KRION energy",d=>{const from=inputNumber(d,"Source node (1–64)",1,1,64),to=inputNumber(d,"Receiving node (same skill set)",2,1,64),amt=inputNumber(d,"Energy",1,1,R.ENERGY_CAP);actions(d,direct("Transfer",()=>dispatch("orbTransfer",{from:Number(from.value)-1,to:Number(to.value)-1,amount:Number(amt.value)})));d.append(el("p","Energy is conserved; level and gold lock remain. Transfers earn no bonus.","muted"));});
  if(s.rider){note(p,"Level 65 rider: all 64 character nodes locked and integrated. Visit the Sky Wheel in Chronicles for the seed.");actions(p,off(button("Create empty surplus orb","surplusCreate"),s.surplus.length>=1024));s.surplus.forEach((o,i)=>{const b=tile(p,"Surplus orb "+(i+1),o.level+" + "+o.pending+" · "+o.energy+" energy"+(o.gold?" · locked":""));if(o.gold)actions(b,button("Exchange half of surplus energy","surplusExchange",i));else if(o.level+o.pending<100){b.append(el("p","Match "+nodeTarget(i,o.level+o.pending)));actions(b,...elements.map(v=>button(v,"surplusTrain",{index:i,element:v})));}});}
@@ -67,7 +67,7 @@ function uiar(p){
  actions(p,button("Earpiece: "+(pref.ear?"on":"off"),"wear",{key:"ear",value:!pref.ear}),button("Simulated safe location: "+(pref.safe?"yes":"no"),"wear",{key:"safe",value:!pref.safe}),off(button("Deep rendering: "+(pref.depth?"on":"off"),"wear",{key:"depth",value:!pref.depth}),!pref.safe||pref.visual==="None"),button("Raw Feed: "+(pref.raw?"on":"off"),"wear",{key:"raw",value:!pref.raw}));
  actions(p,button("Disconnect visual layer","wear",{key:"visual",value:"None"}));currentScene(p);
  note(p,"Ordinary foreign message: "+(pref.ear?"Welcome, Catalyst.":"◇◇◇")+" · Safety message: You may pause and return home at any time.");
- const word=labelInput(p,"Your glossary word",""),meaning=labelInput(p,"Explanation","");actions(p,direct("Remember explanation",()=>dispatch("glossary",{word:word.value,meaning:meaning.value})));for(const x of s.glossary)p.append(el("p",x.word+" — "+x.meaning));
+ p.append(el("p","Local glossary only; do not enter secrets or sensitive information.","muted"));const word=labelInput(p,"Your glossary word",""),meaning=labelInput(p,"Explanation","");actions(p,direct("Remember explanation",()=>dispatch("glossary",{word:word.value,meaning:meaning.value})));for(const x of s.glossary)p.append(el("p",x.word+" — "+x.meaning));
 }
 function home(p){
  tabs(p,[["welcome","Home"],["stone","Universal Stone"],["practice","KRION practice"],["uiar","UIAR"],["filter","Filter"],["guide","Guide"]],homeTab,k=>{homeTab=k;render()});
@@ -140,7 +140,7 @@ function companions(p){
  for(const [id,name,gift] of polyKinds){const x=s.companions[id],b=panel(p,name,gift);note(b,["In the biosphere","Observed","Nurtured","Learning companion","Ascended · free"][x.care]);
  if(x.care<4){const act=["observe","nurture","teach","listen"][x.care];actions(b,button(act[0].toUpperCase()+act.slice(1),"care",{id,action:act},"gold"),off(button("Voluntary gift","gift",{id}),x.care!==3||x.giftUsed));}
  else {note(b,"Fictional relationship: "+x.choice+". Neither branch compels labor. The companion cannot return to the original pod.");
- actions(b,button("Companion story","companionChoice",{id,choice:"Stay"}),button("Independent story","companionChoice",{id,choice:"Independent"}),off(button("Open original pod as lower-tier portal","polyPortal",{id},"gold"),!s.craft.assembled||!!x.portal));if(x.portal)note(b,"Portal "+x.portal+" is registered at the Sky Wheel.");}
+ actions(b,button("Companion story","companionChoice",{id,choice:"Stay"}),button("Independent story","companionChoice",{id,choice:"Independent"}));if(x.portal)note(b,"Portal "+x.portal+" is registered at the Sky Wheel.");}
  }
 }
 function dragonPanel(p,d){
@@ -155,6 +155,12 @@ function dragonPanel(p,d){
   const i=d.slots.findIndex(x=>!x.gold&&x.level+x.pending<100);
   if(i>=0){const o=d.slots[i];note(b,"Training harmonic node "+(i+65)+": "+o.level+" + "+o.pending+" /100. Match "+d.active[(i+o.level+o.pending)%d.active.length]);actions(b,...d.active.map(v=>button(v,"dragonTrain",{index:i,element:v})));}
   else note(b,morphNodes(d)===144?"All 144 harmonic nodes integrated.":"Meditate to integrate completed node training.");
+ }
+ if(["planet","orbit"].includes(s.position)){b.append(el("h3","Species and body ability missions"));actions(b,...abilities(d).map(v=>off(button(v,"dragonUse",v),s.dragonSurveys.includes(s.star+":"+v))));}
+ if(s.position==="orbit"){
+  const n=s.dragonField[s.star]??0;if(n<3){note(b,"Elemental field trial "+(n+1)+" requires "+[1,2,5][n]+" active element(s).");actions(b,button("Resolve elemental field trial","dragonField",null,"gold"));}
+  else note(b,"All three elemental field trials complete.");
+  if(P.meetsSolarPrerequisites(s.portals,"Catalyst",s.box,s.star)){b.append(el("h3","Your solar-system plan"));actions(b,...["Sanctuary","Survey","Workshop"].map(v=>button(v,"dragonControl",v,"",s.systemPlans[s.star]===v)));}
  }
  const board=el("div",undefined,"node-grid");for(let i=0;i<144;i++){const done=i<64||d.slots[i-64].gold;const cell=el("span",done?"◆":"◇",done?"positive":"");cell.setAttribute("aria-label","Morph node "+(i+1)+(done?", locked":", not locked"));board.append(cell);}b.append(board);
 }
