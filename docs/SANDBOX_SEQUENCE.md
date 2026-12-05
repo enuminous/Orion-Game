@@ -43,3 +43,7 @@ The Guide explicitly distinguishes source-family links from exact archive eviden
 The supplied *Ascent — ORION's Education Hub* brief updates the reference layer only. The landing page and Guide now summarize the three learning routes, optional future educational access port, mastery progression, Zero AI Automation design goal, and safeguards still to be implemented. The Guide contains 43 recovered entries. See [ASCENT_DESIGN.md](ASCENT_DESIGN.md) for source and scope.
 
 A separate experimental developer lab is stored under labs/ascent. It is not linked as a playable destination and is not an authorization to open the school, deploy child-facing services, or change the existing route. The sample arithmetic curriculum and self-check are not canon, a credential, or independent human-execution evidence. All previous source-first rules and unresolved KRION questions stand.
+
+## December 5 superseding ruling
+
+[Portal, UIAR and lore record](PORTAL_RULINGS.md): the old Genesis Portal dragon-unlock creation gate is superseded by the creature handler and architect/crafter training gate. Star claiming and dragon hatching are separate. The 49-entry Guide and UIAR tutorial language reflect the new ruling; the existing route and meter behavior remain unchanged. The standalone portal lab is not a playable sandbox destination.
