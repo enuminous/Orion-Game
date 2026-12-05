@@ -24,7 +24,7 @@ check(find("path","Playground").disabled,"initial route locked");
 click("view","Enter Singularity");click("view","Universal Stone");
 check(text("view","One hub"),"Stone view");click("view","1 · 0");click("view","Fire");
 check(text("view","pending 1"),"orb training through UI");
-click("view","UIAR");click("view","Universal Stone");click("view","Glasses");click("view","Simulated safe location: no");click("view","Deep rendering: off");
+click("view","UIAR");click("view","Use Universal Stone");click("view","Glasses");click("view","Simulated safe location: no");click("view","Deep rendering: off");
 check(text("view","One underlying geometry"),"UIAR rendering view");
 click("view","Filter");click("view","Observe configuration");check(text("view","1/64 configurations"),"filter");
 click("view","Guide");check(text("view","Searchable, source-tagged"),"Guide");
