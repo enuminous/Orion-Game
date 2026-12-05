@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { R } from "./rules.mjs";
 import {canCreatePortalSkybox,fresh,step,meetsSolarPrerequisites,meetsLobbyPrerequisites} from "./portal-rules.mjs";
 let n=0;
+assert.equal(R.canCreatePortalSkybox,canCreatePortalSkybox,"the exported gameplay rule uses the new training gate");
 const ok=(p,m)=>{assert.ok(p,m);n++};
 const qualified={creatureHandler:true,architectCrafter:true};
 for(const h of [true,false,null,1])for(const c of [true,false,null,1])for(const dragon of [true,false]){
