@@ -50,3 +50,7 @@ A separate experimental developer lab is stored under labs/ascent. It is not lin
 
 
 The later December 5 travel clarification adds a 50th Guide entry and a standalone landlocked/dominion eligibility exercise. It does not open another destination in the playable sandbox. See [PORTAL_RULINGS.md](PORTAL_RULINGS.md).
+
+## Aristotle archive recovery and UIAR review controls — 5 December 2026
+
+The October 42-file archive was recovered and checked; this resolves the absence of that historical bundle, not all missing later source files. See [ARISTOTLE_INTEGRATION.md](ARISTOTLE_INTEGRATION.md). The Guide's 20 new entries expand the source-traced index to 70. A separate mechanics lab illustrates archived proposals without opening a destination. Beth's direct later rulings remain governing. Her UIAR feedback is implemented as selectable device review buttons; first-time teaching order and progress/save rules are unchanged.
