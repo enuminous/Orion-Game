@@ -32,3 +32,11 @@ The landing and recovered Guide now distinguish the independent Ascent school, o
 An isolated [ASCENT-001 developer lab](labs/ascent/index.html) illustrates one sample skill through three selectable routes, a common self-check and a local exportable record. It is not part of the playable sandbox, an accredited school, a human-authorship verification service, or a youth pilot. Run the local HTTP server above and navigate to `http://localhost:8000/labs/ascent/`. No real educational port is connected. No accounts, personal data collection, biometrics, or authority grants.
 
 Test the standalone model: `node labs/ascent/model.test.mjs`. The prototype's curriculum and assessment are illustrative implementation decisions awaiting design and educator review.
+
+## Portal, UIAR and lore ruling — 5 December 2026
+
+Beth's new ruling supersedes the older Genesis Portal dragon-unlock creation gate. Properly trained creature handlers and architects/crafters can create nested portal-door skyboxes without a dragon. Star claim, incubation and hatching are separate; one dragon per star. The claimed-star and unlocked-dragon prerequisites apply to solar-system control and the black hole lobby, not ordinary biome or planet ownership.
+
+[Read the ruling and implementation boundaries](docs/PORTAL_RULINGS.md). The [portal design lab](labs/portals/index.html) exercises the new rule model using explicitly synthetic training, egg and incubation findings. It is a standalone adult developer demonstration, not an active destination or live MMO. Run `node portal-rules.test.mjs`.
+
+The Guide now has 49 recovered entries. UIAR is described as optional, removable assistive technology carrying assistive intelligence. The Lucifer / Holy Spirit and conscious-Gaia revisions are attributed ORION theological lore. No new gameplay route, real wearable, or physical law is implied. The updated underlying Story Bible, UIAR Theory and Blueprint were not independently retrieved; this revision records Beth's supplied direct ruling.
