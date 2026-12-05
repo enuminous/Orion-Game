@@ -47,7 +47,7 @@ export function fresh(){
   inventory:{raw:2,fiber:1,seeds:2},garden:{crop:0,harvests:0,health:[70,70,70],plan:null,built:false},
   arena:{position:0,beacons:[],defended:false,encounters:0},study:[],codex:false,gate:0,
   poly:0,altar:"Display",frame:false,lens:false,architect:false,portals:P.fresh(),box:"root",star:null,
-  quest:null,position:"planet",forms:{},eggCycles:0,notice:"Welcome, Catalyst. Build a bridge from the two currents."};
+  quest:null,position:"planet",orbitSite:"inner",surveyed:[],forms:{},eggCycles:0,notice:"Welcome, Catalyst. Build a bridge from the two currents."};
 }
 export const goldCount=s=>s.gold.length*8;
 export const morphCount=s=>s.morphGold.length*12;
@@ -251,7 +251,17 @@ export function act(old,e){
   if(t==="travel"){
    if(!x||!["planet","star"].includes(s.position))return fail("Return from orbit first.");
    const a=updatePortal(s,{type:"travelOffPlanet",box:s.box,star:x.id});if(!a.ok)return fail("Landlocked: complete the dragon-line quest, claim the star, and unlock the dragon.");
-   s.position="orbit";return pass("Entered the open system's orbital sky. Ordinary off-planet travel is available.");
+   s.position="orbit";s.orbitSite="inner";return pass("Entered the open system's orbital sky. Ordinary off-planet travel is available.");
+  }
+  if(t==="orbitSite"){
+   if(!x||s.position!=="orbit"||!P.canTravelOffPlanet(s.portals,s.box,x.id)||!["inner","outer","rim"].includes(v))return fail("Enter the open orbital sky first.");
+   s.orbitSite=v;
+   const key=x.id+":"+v;if(!s.surveyed.includes(key)){s.surveyed.push(key);add(1,1);return pass("Orbital survey complete. One raw material and fiber recovered.");}
+   return pass("Returned to the surveyed orbital site.");
+  }
+  if(t==="lobby"){
+   if(!x||s.position!=="orbit"||!P.starHasDominion(s.portals,x.id)||x.claimedBy!==actor||!P.meetsLobbyPrerequisites(s.portals,actor))return fail("The claim holder must establish dragon dominion and enter orbit.");
+   s.position="lobby";return pass("Entered the local black-hole lobby preview. No live players or networking.");
   }
   if(t==="land"){s.position="planet";s.quest=null;return pass("Returned safely to the planet or portal hub.")}
  }
