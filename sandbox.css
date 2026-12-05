@@ -4,3 +4,59 @@
 /* UIAR device buttons: familiar step styling, real keyboard-operable controls. */
 .device-steps .device-tab{font-size:.85rem;font-weight:600;padding:7px 10px;min-height:44px;border:1px solid var(--line);color:var(--muted);background:#101b29}
 .device-steps .device-tab.done{color:var(--teal)}.device-steps .device-tab.active{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 -3px var(--gold)}.device-steps .device-tab:disabled{opacity:.45}.device-steps .device-tab:not(:disabled):hover{border-color:var(--teal)}
+
+
+/* KRION sandbox practice: a responsive, quiet instrument rather than a score board. */
+.kr-panel{--kr-red:#efa27c;--kr-blue:#a0c8ff;--kr-green:#9ae4d0;--kr-gold:#f1c879;padding:clamp(16px,3vw,32px)}
+.kr-lead{max-width:68ch;color:var(--muted)}
+.kr-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:20px 0 24px}
+.kr-step{border:1px solid var(--line);border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;gap:5px;min-width:0;font-size:.8rem;line-height:1.3;color:var(--muted);background:#101a28}
+.kr-step-number{width:24px;height:24px;display:grid;place-items:center;border:1px solid #4b5f76;border-radius:50%;font-size:.75rem;font-weight:700}
+.kr-step.active{border-color:var(--kr-gold);color:var(--text);box-shadow:inset 0 -2px var(--kr-gold)}
+.kr-step.active .kr-step-number{color:var(--kr-gold);border-color:var(--kr-gold)}
+.kr-step.done{border-color:#467e77}.kr-step.done .kr-step-number{color:var(--kr-green);border-color:#467e77}
+.kr-step small{font-size:.65rem;letter-spacing:.03em}
+.kr-mission-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.kr-mission-title{font-size:clamp(1.15rem,3vw,1.6rem);font-weight:700;line-height:1.25}
+.kr-budget{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 10px}
+.kr-scene{min-height:200px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #435671;border-radius:14px;margin:14px 0;padding:24px 14px 16px;background:radial-gradient(ellipse at 50% 50%,#263d4e 0%,#0a1221 69%);isolation:isolate}
+.kr-scene.kinetic{background:radial-gradient(ellipse at 25% 65%,#57362d 0%,#131a2b 52%,#090f1b 90%)}
+.kr-scene.flow{background:radial-gradient(ellipse at 75% 65%,#28476c 0%,#131d2e 52%,#090f1b 90%)}
+.kr-scene.balanced{border-color:#5c9f94;background:radial-gradient(ellipse at 50% 50%,#234d51 0%,#14252e 52%,#090f1b 90%)}
+.kr-orbit{width:clamp(160px,32vw,280px);aspect-ratio:1;position:absolute;z-index:-1;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-18deg);border:1px solid #91a5ce35;border-radius:50%;box-shadow:0 0 44px #9ae4d018}
+.kr-orbit::before,.kr-orbit::after,.kr-orbit-inner{content:"";position:absolute;border-radius:50%;inset:12%;border:1px solid #c8dafa22}
+.kr-orbit::after{inset:27%;border:1px dashed #e5c17b43}
+.kr-orbit-inner{inset:42% -9%;border-color:#d6b67564;box-shadow:0 0 16px #eec67b18}
+.kr-objects{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:relative;max-width:100%}
+.kr-object{width:clamp(82px,21vw,156px);min-height:114px;padding:10px 8px;border:1px solid #39485d;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:#0b1422d9}
+.kr-object small{font-size:.73rem;line-height:1.25;color:var(--text)}
+.kr-symbol{font-size:2.3rem;line-height:1;color:#75869e;text-shadow:none;transition:color .25s,text-shadow .25s}
+.kr-object.selected{border-color:var(--kr-gold)}.kr-object.selected .kr-symbol{color:var(--kr-gold)}
+.kr-object.lit{border-color:var(--kr-green);background:#102e31e8}.kr-object.lit .kr-symbol{color:var(--kr-green);text-shadow:0 0 18px #9ae4d0}
+.kr-object-status{font-size:.68rem;color:var(--muted)}.kr-object.lit .kr-object-status{color:var(--kr-green)}
+.kr-scene-caption{color:#dfebf6;font-size:.8rem;margin-top:16px;letter-spacing:.04em}
+.kr-meters{display:grid;grid-template-columns:1fr 1fr minmax(120px,.75fr);gap:9px;margin:12px 0}
+.kr-current,.kr-sparks{border:1px solid var(--line);background:#101a28;border-radius:10px;padding:11px 12px;min-width:0}
+.kr-current-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kr-value{font-variant-numeric:tabular-nums;font-size:1.1rem;font-weight:700}
+.kr-current.kronos .kr-value{color:var(--kr-red)}.kr-current.orion .kr-value{color:var(--kr-blue)}
+.kr-track{position:relative;height:12px;border-radius:20px;margin:9px 0;background:#27384c;overflow:hidden}
+.kr-fill{height:100%;border-radius:20px;transition:width .2s ease;background:var(--kr-red)}
+.kr-current.orion .kr-fill{background:var(--kr-blue)}
+.kr-zone{position:absolute;left:46%;width:8%;height:100%;border-left:1px solid #f1f8ff99;border-right:1px solid #f1f8ff99;background:#c7ffdd32}
+.kr-spark-dots{display:flex;gap:8px;font-size:1.35rem;color:#52657b;margin:2px 0;line-height:1.4}.kr-spark-dots .charged{color:var(--kr-gold);text-shadow:0 0 12px #e8bd6e66}
+.kr-current small,.kr-sparks small{font-size:.73rem}
+.kr-forecast{border:1px solid #846d46;background:#30291b;color:#f3dbad;border-radius:8px;padding:9px 12px;font-size:.83rem}
+.kr-intent{border:1px solid #526981;border-radius:12px;background:#101b2b;padding:16px;margin:14px 0 20px}
+.kr-intent h3{font-size:1.18rem;margin:.25rem 0 .5rem}.kr-intent p{margin:.45rem 0}.kr-ready{color:var(--kr-green)}
+.kr-breath-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.kr-breath-controls button{min-height:74px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;text-align:left;padding:12px;line-height:1.3}
+.kr-breath-controls button small{font-weight:400;font-size:.73rem}.kr-breath-controls button:hover{border-color:var(--kr-gold)}
+.kr-actions{margin:12px 0;gap:7px}.kr-actions button{font-size:.88rem}
+.kr-hint,.kr-success,.kr-reconsider{border:1px solid #486b75;border-radius:10px;padding:14px;margin:14px 0;background:#112b31}
+.kr-hint p,.kr-success p,.kr-reconsider p{margin:.35rem 0}.kr-hint ol{margin:10px 0;padding-left:24px}
+.kr-success{border-color:#518c81;background:#15352f}.kr-reconsider{background:#30291e;border-color:#8c7547}
+.kr-practice-card{border-top:1px solid var(--line);padding:14px 0 4px}.kr-practice-card h3{margin-bottom:3px}
+.kr-safety{font-size:.77rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+@media(max-width:650px){.kr-ladder{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.kr-step{font-size:.64rem;overflow-wrap:anywhere;padding:7px 4px;gap:4px}.kr-step-number{width:20px;height:20px;font-size:.65rem}.kr-step small{font-size:.57rem}.kr-meters{grid-template-columns:1fr 1fr}.kr-sparks{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.kr-sparks small{display:none}.kr-breath-controls button{padding:8px;min-height:82px;font-size:.85rem}.kr-breath-controls button small{font-size:.65rem}.kr-object{min-height:104px}.kr-scene{min-height:175px;padding:16px 8px}}
+@media(prefers-reduced-motion:reduce){.kr-fill,.kr-symbol{transition:none}}
