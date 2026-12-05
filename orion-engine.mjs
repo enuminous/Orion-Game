@@ -169,11 +169,22 @@ export function reduce(old,event){
   if(t==="expGo"&&(v==="sun"||v==="market"))return fail("Use the current portal rules or the local workshop; historical routes are inactive.");
   if(t==="expGo"&&s.region==="chronicles"&&s.position!=="planet")return fail("Land before visiting another station.");
   if(t==="expRest"||t==="gardenRest"){if(!meditation(s))return fail("Rest at a safe zone.");return ok("Pending character and dragon training integrated.")}
+  // A few legitimate idempotent controls must remain usable on revisits.
+  if(t==="expGo"&&w.zone[s.region]===v)return ok("Already at this station.");
+  if(t==="expStudyChoose"&&at(s,"ascent","classroom")&&v===w.study.index&&!w.study.seen)return ok("Lesson selected.");
+  if(t==="expForgeUse"&&at(s,"ascent","forge")&&w.forge.length===3&&w.forge.every(i=>c.rules.orbs[i]?.gold)){
+   normalized(s,"hold");return ok("Forged regulation ability used. No energy minted.");
+  }
   // Historical modules execute only the compatible local actions. No old hatching or marketplace routes.
   const prev=JSON.stringify(c,(k,v)=>["last","log"].includes(k)?undefined:v);
   let next;try{next=E.reduce(c,{type:t,value:v})}catch{return fail("Invalid station action.")}
   if(JSON.stringify(next,(k,v)=>["last","log"].includes(k)?undefined:v)===prev)return fail(next.last||"Action unavailable.");
   s.core=next;return ok(next.last);
+ }
+ if(t==="educationalQuest"){
+  if(!at(s,"playground","workshop")||s.ascent.stage!=="practice"||v!==Learn.count([3,4,2]))return fail("At the workshop, count 3 colors × 4 shapes × 2 materials before assembling a kit.");
+  let q=Learn.reduce(s.ascent,{type:"route",value:"quest"});q=Learn.reduce(q,{type:"options",value:[3,4,2]});q=Learn.reduce(q,{type:"practice",value:v});s.ascent=q;s.educationalKit=true;
+  return ok("Educational kit assembled. The same learning record is available in the Ascent; no school enrollment or credential.");
  }
  if(t==="watermelon"){
   if(!at(s,"ascent","classroom")||!finite(v,0,1000000)||v!==A.dryMass(100,9900,9800).kilograms)return fail("Conserve the 1 kg dry mass in the new 2% dry fraction.");
