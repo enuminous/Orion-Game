@@ -61,7 +61,7 @@ function createSandbox(){
   [
     "The Ascent",
     "A planned independent education hub from preschool through master's-level study, trades and technical training. Ascent lessons, optional game-world educational quests and real-world hands-on alternatives converge on one verification process. The school and the game remain independently accessible. Montessori-inspired mastery, student-owned portfolios and accredited credentials are design goals. Zero AI Automation means AI may tutor but must not complete assessed work; human execution still needs independent verification. Learning never grants deployment authority.",
-    "global",
+    "ascent",
     "Platform",
     "Future design"
   ],
