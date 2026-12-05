@@ -63,7 +63,7 @@ export function fresh(){
  return {version:1,core,region:"engine",visited:["engine"],rider:false,surplus:[],surplusSelected:null,
   wear:{...defaults},companions:Object.fromEntries(polyKinds.map(([id])=>[id,{care:0,choice:null,giftUsed:false,portal:null}])),
   craft:{mode:"Display",frame:false,lens:false,assembled:false},portals:P.fresh(),box:"root",star:null,position:"planet",route:null,dragons:{},incubation:null,intent:null,
-  orbGoal:null,morphRound:0,defense:{round:0,roll:null,won:0,triad:[]},bypass:[],apple:{weight:2,used:false},
+  orbGoal:null,morphRound:0,morphAttempt:null,defense:{round:0,roll:null,won:0,triad:[]},bypass:[],apple:{weight:2,used:false},
   ascent:Learn.fresh(),learnedCommon:false,gauntlet:{stage:0,seen:false,attempts:0},
   evidence:{items:[],votes:Array(5).fill(false),approved:false,revision:1},glossary:[],valves:[0,0,0],valveDone:[],
   practice:K.freshPractice(),log:[],notice:"Enter the Engine to begin a separate local platform journey."};
@@ -101,11 +101,11 @@ export function reduce(old,event){
   else if(v==="garden"){c.world="garden";c.garden.visited=true;c.garden.zone="house";}
   else {c.world=v;if(!w.visited.includes(v))w.visited.push(v);}
   if(!s.visited.includes(v))s.visited.push(v);
-  s.region=v;s.position="planet";s.route=null;s.intent=null;s.incubation=null;return ok("Entered "+platformNames[v]+".");
+  s.region=v;s.position="planet";s.route=null;s.intent=null;s.incubation=null;s.morphAttempt=null;return ok("Entered "+platformNames[v]+".");
  }
  if(t==="escape"){
   if(s.region==="engine")return fail("Enter the Singularity first.");
-  c.world="home";c.station="meditation";s.region="home";s.position="planet";s.route=null;s.incubation=null;s.intent=null;return ok("Returned safely to the Singularity. Integrated and pending progress retained.");
+  c.world="home";c.station="meditation";s.region="home";s.position="planet";s.route=null;s.incubation=null;s.intent=null;s.morphAttempt=null;return ok("Returned safely to the Singularity. Integrated and pending progress retained.");
  }
  if(s.region==="engine")return fail("Enter the Singularity first.");
  if(t==="breath"){if(!K.operations.slice(0,3).includes(v))return fail("Choose a breath practice.");normalized(s,v);return ok("Currents regulated.")}
@@ -113,7 +113,7 @@ export function reduce(old,event){
  if(t==="orbSelect"){if(!R.select(c.rules,v))return fail("Choose an unlocked character node.");return ok("Training node "+(v+1)+" selected.")}
  if(t==="orbTrain"){
   const i=c.rules.selected,o=R.selected(c.rules);
-  if(!o||v!==nodeTarget(i,o.level+o.pending)||!R.train(c.rules,true))return fail("Select an available node and match the displayed element.");
+  if(s.position!=="planet"||!o||v!==nodeTarget(i,o.level+o.pending)||!R.train(c.rules,true))return fail("Select an available node and match the displayed element.");
   normalized(s,"exhale");return ok("One training level pending. Meditate in a safe zone to integrate.");
  }
  if(t==="orbTransfer"){
@@ -125,11 +125,11 @@ export function reduce(old,event){
   s.surplus.push(newNode());s.surplusSelected=s.surplus.length-1;return ok("An empty surplus orb is available for training.");
  }
  if(t==="surplusTrain"){
-  const i=v?.index,o=s.surplus[i];if(!o||o.gold||o.level+o.pending>=100||v.element!==nodeTarget(i,o.level+o.pending))return fail("Match the surplus orb's training element.");
+  const i=v?.index,o=finite(i,0,s.surplus.length-1)?s.surplus[i]:null;if(!o||o.gold||o.level+o.pending>=100||v.element!==nodeTarget(i,o.level+o.pending))return fail("Match the surplus orb's training element.");
   o.pending++;o.energy++;return ok("Surplus training pending.");
  }
  if(t==="surplusExchange"){
-  const o=s.surplus[v];if(!o?.gold||!s.rider)return fail("Only a surplus locked orb can be exchanged.");
+  const o=finite(v,0,s.surplus.length-1)?s.surplus[v]:null;if(!o?.gold||!s.rider)return fail("Only a surplus locked orb can be exchanged.");
   if(c.rules.orbs[0].energy+Math.ceil(o.energy/2)>R.ENERGY_CAP)return fail("Receiving orb storage full.");
   c.rules.orbs[0].energy+=Math.ceil(o.energy/2);s.surplus.splice(v,1);s.surplusSelected=null;return ok("Surplus energy exchanged at half, rounded up; the 64-node grid remains locked.");
  }
@@ -174,6 +174,10 @@ export function reduce(old,event){
   if(JSON.stringify(next,(k,v)=>["last","log"].includes(k)?undefined:v)===prev)return fail(next.last||"Action unavailable.");
   s.core=next;return ok(next.last);
  }
+ if(t==="watermelon"){
+  if(!at(s,"ascent","classroom")||!finite(v,0,1000000)||v!==A.dryMass(100,9900,9800).kilograms)return fail("Conserve the 1 kg dry mass in the new 2% dry fraction.");
+  if(!s.watermelon){s.watermelon=true;R.train(c.rules,true);}return ok("Watermelon Phase solved. The dry mass is unchanged.");
+ }
  if(t==="ascent"){
   if(!at(s,"ascent","classroom"))return fail("Use the Ascent classroom.");
   if(!v||!["route","help","options","practice","begin","practiceAgain","submit"].includes(v.type))return fail("Invalid learning action.");
@@ -202,19 +206,25 @@ export function reduce(old,event){
   if(!at(s,"playground","plaza")||s.apple.used)return fail("The Second Apple is used once per local life.");
   s.apple=A.appleOnce(s.apple);return ok("One-time fictional weight transformation recorded.");
  }
- if(t==="morphBoss"){
-  if(!at(s,"playground","arena")||s.morphRound>=3)return fail("Visit the Polygon Arena and face the next morph round.");
-  const answer=["BAT","HEDGEHOG","CROCODILE"][s.morphRound];
-  if(v!==answer)return fail("Identify the new animal added to the cumulative boss.");
-  s.morphRound++;return ok("Morph round cleared: "+morphBoss(s.morphRound).join(" + ")+".");
+ if(t==="morphBoss"||t==="morphBreath"){
+  if(!at(s,"playground","arena")||s.morphRound>=3)return fail("Visit the Polygon Arena and face the next cumulative morph round.");
+  if(t==="morphBoss"){
+   const next=["storm","relay","crossing"][s.morphRound];
+   s.morphAttempt=K.begin(next);
+   return ok("Challenge: "+morphBoss(s.morphRound+1).join(" + ")+". Complete its intent and meditate.");
+  }
+  const a=s.morphAttempt,r=a&&K.step(a,v);if(!r)return fail("Start the next morph encounter or choose an available practice action.");
+  s.morphAttempt=r;
+  if(r.status==="won"){s.morphRound++;R.train(c.rules,true);return ok("Cumulative encounter cleared: "+morphBoss(s.morphRound).join(" + ")+".");}
+  return ok(r.status==="retry"?"Regroup. The previous morph rounds remain cleared.":"Encounter currents changed.");
  }
  if(t==="care"||t==="companionChoice"||t==="gift"||t==="polyPortal"){
   if(!at(s,"chronicles","pods"))return fail("Visit the POLY sanctuary.");
-  const p=s.companions[v?.id];if(!p)return fail("Choose a companion on the POLY path.");
+  if(!Object.hasOwn(s.companions,v?.id))return fail("Choose a companion on the POLY path.");const p=s.companions[v.id];
   if(t==="care"){if(trainingTasks[p.care]!==v.action)return fail("Complete the next care activity.");p.care++;if(p.care===4)p.choice="Independent";return ok(p.care===4?"Sapience: the scripted companion is free to choose its future.":"Care activity complete.")}
   if(t==="companionChoice"){if(p.care!==4||!["Stay","Independent"].includes(v.choice))return fail("Choose an offered relationship after ascension.");p.choice=v.choice;return ok("Fictional relationship outcome recorded; no compelled labor.")}
   if(t==="gift"){if(p.care!==3||p.giftUsed)return fail("Only the once-only cooperative demonstration before ascension is available.");p.giftUsed=true;addRaw(s,1);return ok("A voluntary resource demonstration completed.")}
-  if(!training(s).architectCrafter||p.care!==4||p.portal)return fail("Ascension and architect training are needed to open the lower-tier pod portal.");
+  if(s.portals.boxes.length>=101||!training(s).architectCrafter||p.care!==4||p.portal)return fail("Ascension and architect training are needed to open the lower-tier pod portal.");
   const r=applyPortal(s,{type:"createPortal",parent:"root",kind:"biome",training:training(s)});if(!r.ok)return fail(r.reason);p.portal=r.id;return ok("Original pod environment becomes a lower-tier portal; the ascended companion does not return.");
  }
  if(t==="salvage"||t==="altar"||t==="craft"||t==="recycle"||t==="renew"){
@@ -268,10 +278,10 @@ export function reduce(old,event){
   if(t==="dragonBody"){if(!bodies.includes(v)||!training(s).creatureHandler)return fail("Body curation requires creature handling.");d.body=v;return ok("Body ability changed; species retained.")}
   if(t==="dragonSkin"){if(!skins.includes(v))return fail("Unknown skin.");d.skin=v;return ok("Cosmetic skin changed.")}
   if(t==="dragonArchetype"){if(!archetypes.includes(v)||d.archetypes.includes(v)||morphNodes(d)<65)return fail("Integrate a new dragon node to unlock an archetype.");d.archetypes.push(v);return ok("Archetype upgraded.")}
-  if(t==="dragonLearn"){const next=elements[d.mastered.length];if(v!==next||!exactGold(s)||d.pendingElement)return fail("Regulate at balance and learn the next element in order.");d.pendingElement=v;return ok("Element pending. Integrate in a safe zone.")}
-  if(t==="dragonActive"){if(!Array.isArray(v)||new Set(v).size!==v.length||v.length<1||v.some(e=>!d.mastered.includes(e)))return fail("Select only mastered elements.");d.active=[...v];d.onFire=d.onFire&&v.includes("Fire");return ok("Mastered elements selected.")}
+  if(t==="dragonLearn"){const next=elements[d.mastered.length];if(!next||v!==next||!exactGold(s)||d.pendingElement)return fail("Regulate at balance and learn the next element in order.");d.pendingElement=v;return ok("Element pending. Integrate in a safe zone.")}
+  if(t==="dragonActive"){if(!Array.isArray(v)||new Set(v).size!==v.length||v.length<1||v.some((e,i)=>e!==d.mastered[i]))return fail("Select only mastered elements.");d.active=[...v];d.onFire=d.onFire&&v.includes("Fire");return ok("Mastered elements selected.")}
   if(t==="dragonFlame"){if(!d.mastered.includes("Fire"))return fail("Learn Fire first.");d.onFire=!d.onFire;return ok("Flame state changed, species and capabilities unchanged.")}
-  if(t==="dragonTrain"){const i=v?.index,o=d.slots[i];if(!o||o.gold||o.level+o.pending>=100||!d.active.includes(v.element)||v.element!==d.active[(i+o.level+o.pending)%d.active.length])return fail("Match the displayed active element for this node.");o.pending++;o.energy++;return ok("Dragon node training pending. Meditate in a safe zone.");}
+  if(t==="dragonTrain"){const i=v?.index,o=finite(i,0,79)?d.slots[i]:null;if(!o||o.gold||o.level+o.pending>=100||!d.active.includes(v.element)||v.element!==d.active[(i+o.level+o.pending)%d.active.length])return fail("Match the displayed active element for this node.");o.pending++;o.energy++;return ok("Dragon node training pending. Meditate in a safe zone.");}
   return fail("Unknown dragon action.");
  }
  if(t==="gateObserve"||t==="gateAnswer"){
