@@ -52,3 +52,55 @@ for(let k=0;k<=100;k++)for(let o=0;o<=100;o++){
 }
 for(let i=0;i<10;i++)s=act(s,"help");ok(s.help===4,"help capped");s=act(s,"expEnter","garden");ok(s.page==="guide","no expansion route");
 console.log(JSON.stringify({sandboxChecks:n,failed:0},null,2));
+
+
+import {stages,variant,begin,step,solve,available,isBalanced,actionReason,restorePractice,freshPractice,practiceAction} from "./krion-practice.mjs";
+let kc=0;
+const check=(x,m)=>{assert.ok(x,m);kc++};
+const run=(p,t,v)=>practiceAction(p,{type:t,value:v});
+let p=freshPractice();
+check(!available(p,"crossing")&&!run(p,"practiceStart","crossing").ok,"mastery initially locked");
+const wins=[];
+for(const stage of stages){
+ for(const v of stage.variants){
+  check(available(p,v.id),"ordered availability "+v.id);
+  p=run(p,"practiceStart",v.id).state;
+  check(!run(p,"practiceStep","meditate").ok,"no integration before intent");
+  check(!run(p,"practiceStep","act").ok,"no action without potential");
+  let path=solve(p.attempt);
+  check(Array.isArray(path)&&path.length<=v.limit,"finite solution "+v.id);
+  for(const op of path){
+   const prev=p.attempt, result=run(p,"practiceStep",op);
+   check(result.ok,"legal path "+v.id+" "+op);
+   p=result.state;
+   check(p.attempt.k>=0&&p.attempt.k<=100&&p.attempt.o>=0&&p.attempt.o<=100&&p.attempt.spark>=0&&p.attempt.spark<=3,"bounded currents and potential");
+   check(p.attempt.phase>=prev.phase&&p.attempt.phase<=v.phases.length,"intent progression");
+   check(JSON.stringify(restorePractice(JSON.parse(JSON.stringify(p))))===JSON.stringify(p),"save/replay roundtrip");
+  }
+  check(p.attempt.status==="won"&&p.attempt.phase===v.phases.length&&isBalanced(p.attempt)&&p.attempt.last==="meditate","purpose and meditation required");
+  check(p.completed.includes(stage.id),"stage integrated");
+  check(!run(p,"practiceStep","inhale").ok,"completed attempt terminal");
+  wins.push({practice:v.id,choices:path.length,budget:v.limit});
+ }
+}
+check(p.completed.length===5&&p.intents.length===2,"five stages both intents");
+let failed=run(p,"practiceStart","light").state;
+for(let i=0;i<variant("light").limit;i++)failed=run(failed,"practiceStep","hold").state;
+check(failed.attempt.status==="retry","hold alone cannot win");
+check(failed.completed.length===5&&failed.intents.length===2,"retry retains integrated learning");
+check(run(failed,"practiceStart","light").state.attempt.turn===0,"retry at own pace");
+check(restorePractice({completed:["master"],attempt:{id:"crossing",history:[]}}).completed.length===0,"invalid stage prefix rejected");
+let onboard=S.fresh();
+check(S.reduce(onboard,{type:"practiceStart",value:"light"}).practice.attempt===null,"no onboarding bypass");
+onboard=S.reduce(onboard,{type:"enter"});
+for(const d of S.devices)onboard=S.reduce(onboard,{type:"deviceDone",value:d.id});
+for(const type of ["openGuide","finishGuide","enterTutorial"])onboard=S.reduce(onboard,{type});
+check(onboard.practice.attempt.id==="light","first practice starts after Guide");
+onboard=S.reduce(onboard,{type:"pause"});const beforePractice=JSON.stringify(onboard.practice);
+onboard=S.reduce(onboard,{type:"practiceStep",value:"inhale"});check(JSON.stringify(onboard.practice)===beforePractice,"pause blocks practice choices");
+onboard=S.reduce(onboard,{type:"resume"});
+for(const op of solve(onboard.practice.attempt))onboard=S.reduce(onboard,{type:"practiceStep",value:op});
+check(onboard.practice.completed[0]==="first","sandbox reducer integrates actual intent");
+for(const type of ["expEnter","createPortal","travelOffPlanet","ascent"])check(S.reduce(onboard,{type,value:"garden"}).page==="tutorial","platform remains separate");
+check(S.restore(JSON.parse(JSON.stringify(onboard))).practice.completed[0]==="first","integrated progress survives restore");
+console.log(JSON.stringify({krionChecks:kc,failed:0,wins},null,2));
