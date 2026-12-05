@@ -2,10 +2,10 @@ import {freshPractice,restorePractice,practiceAction,begin as beginPractice} fro
 function createSandbox(){
  const version=1;
  const devices=[
- {id:"watch",name:"Watch",description:"The UIAR map: route, heading and distance. The full hardware also includes vitals. No vitals are collected here.",demo:"Preview room map"},
+ {id:"watch",name:"Watch",description:"The wristband and pocket Universal Stone are two forms of the same connection hub. The hub routes the 64-node map and wearable connections, including route, heading and distance. No vitals or hardware data are collected here.",demo:"Preview room map"},
  {id:"earpiece",name:"Earpiece",description:"Audio, translation through the Poly and the deeper-immersion toggle. This lesson uses text, not live audio.",demo:"Preview translation"},
  {id:"glasses",name:"Glasses or lenses",description:"Visual output through glasses or contact lenses. Choose a simulated safe location before enabling the deeper overlay.",demo:"Preview visual overlay"},
- {id:"pod",name:"Poly pod",description:"The kit’s physical anchor. The Poly is the organism; the pod is its biosphere. The starter linguistic Poly helps with translation. The wearable kit is optional and removable; the user remains in control.",demo:"Preview pod"}
+ {id:"pod",name:"Poly pod",description:"POLY is the Path of the Living Ylem, a program rather than a species. Each pod is the biosphere of its creature, with its own gifts. A linguistic companion can translate; other creatures have different gifts. The kit remains optional and removable.",demo:"Preview pod"}
  ];
  // Device navigation is a review affordance, never a progression grant.
  const canReviewDevice=(s,i)=>s.page==="singularity"&&!s.paused&&Number.isInteger(i)&&i>=0&&i<devices.length&&i<=s.uiar;
@@ -133,7 +133,7 @@ function createSandbox(){
   ],
   [
     "Watch",
-    "The map and routing interface (route, heading, distance); real vitals belong to future hardware, not this sandbox.",
+    "The watch is the wrist-worn form of the Universal Stone connection hub: route, heading, distance and the 64-node map. The earpiece and visual wearables connect through it. No physical hardware is accessed in the sandbox.",
     "starter",
     "Technology",
     "Design record"
@@ -154,7 +154,7 @@ function createSandbox(){
   ],
   [
     "Poly and pod",
-    "The Poly is the organism; the pod is its biosphere and the kit’s physical anchor. Linguistic Polys translate. Safety messages remain understandable even without a pod. In the updated Story Bible ruling, modern pods help the crew discover nested portal-door skyboxes.",
+    "POLY means Path of the Living Ylem, not a race. A pod is the creature’s biosphere; each organism retains its own species and gifts. Linguistic companions translate, but others may scout, carry or mend. Ancient dragon-egg biospheres inspired the pods. Modern pod reverse engineering leads to nested portal doors in the story. Safety messages remain clear.",
     "ruling5dec",
     "Lore",
     "ORION fiction"
@@ -217,7 +217,7 @@ function createSandbox(){
   ],
   [
     "Universal Stone",
-    "The Guide's future in-world pocket interface for statistics, inventory, progression, map, social, macros, ledger, curriculum and vault. Craftable tiers are optional; Krion Orbs earned in play enhance Stones and other chassis. The encyclopedia is not dependent on this item.",
+    "The wristband and pocket Universal Stone are two forms of the same connection hub. Both connect the 64 suit/map nodes and other wearables; the earpiece handles translation and glasses or lenses handle rendering. The hub also presents local inventory and progression in the platform preview. The encyclopedia does not require a rendering kit.",
     "starter",
     "Technology",
     "Future design"
@@ -372,19 +372,19 @@ function createSandbox(){
   "Real and magic": "Materials for Millie, Request 2(c) and 2(e); the Guide rules and search pilot are described, not independently replayed.",
   "Don't Panic": "Direct inspection of T08_DONT_PANIC_HELPER.md. Only explicit pause, next-step guidance and direct help links are implemented. No monitoring, real-distress inference, guardian notification or reward.",
   "Time-In": "Materials for Millie, Request 2(c); TUTORIAL_NEVER_STUCK_RULES.md not retrieved.",
-  "Universal Stone": "Materials for Millie, Request 2(g); Beth’s dictation described in the compilation; original dictation not retrieved.",
+  "Universal Stone": "Current Story Bible, December 4: wristband and Universal Stone are one device in two forms; all 64 mapped nodes and wearable connections route through the hub.",
   "Codex of Everything": "Materials for Millie, Request 2(f); original Hidden Key source not retrieved.",
   "Architecture equation 10": "Materials for Millie, Request 3; Blueprint equation 10 identified there. Live Blueprint could not be opened during this review.",
   "Current sandbox meter model": "Beth’s 5 December tutorial ruling approves the five-stage shape, intent, breathwork and meditation. Numeric practice tuning remains provisional; the sandbox does not release the platform."
 };
- const fresh=()=>({version,page:"landing",uiar:0,guideDone:false,tutorialDone:false,practice:freshPractice(),safe:false,deep:false,visual:"Glasses",kronos:50,orion:50,demonstrated:false,paused:false,help:0,notice:"Welcome to the ORION Global Project."});
+ const fresh=()=>({version,page:"landing",uiar:0,guideDone:false,tutorialDone:false,practice:freshPractice(),safe:false,deep:false,visual:"Glasses",hub:"Wristband",kronos:50,orion:50,demonstrated:false,paused:false,help:0,notice:"Welcome to the ORION Global Project."});
  const bounded=(v,lo,hi,d)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:d;
  function restore(x){
   const s=fresh();if(!x||x.version!==version)return s;
   s.uiar=bounded(x.uiar,0,4,0);s.guideDone=s.uiar===4&&x.guideDone===true;
   s.tutorialDone=s.guideDone&&x.tutorialDone===true;
   s.practice=s.guideDone?restorePractice(x.practice):freshPractice();
-  s.safe=x.safe===true;s.deep=s.safe&&x.deep===true;s.visual=x.visual==="Lenses"?"Lenses":"Glasses";
+  s.safe=x.safe===true;s.deep=s.safe&&x.deep===true;s.visual=x.visual==="Lenses"?"Lenses":"Glasses";s.hub=x.hub==="Universal Stone"?"Universal Stone":"Wristband";
   s.kronos=bounded(x.kronos,0,100,50);s.orion=bounded(x.orion,0,100,50);s.demonstrated=s.guideDone&&x.demonstrated===true;s.paused=x.paused===true;s.help=bounded(x.help,0,4,0);
   s.page=["landing","singularity","guide","tutorial"].includes(x.page)?x.page:"landing";
   if(s.page==="guide"&&s.uiar!==4)s.page="singularity";
@@ -411,6 +411,7 @@ function createSandbox(){
   if(t==="finishGuide"){if(s.page==="guide"&&s.uiar===4){s.guideDone=true;return msg("Guide orientation complete. You may enter the one tutorial room.");}return msg("Open the Guide after UIAR first.");}
   if(t==="enterTutorial"){if(s.page==="guide"&&s.uiar===4&&s.guideDone){s.page="tutorial";s.help=0;if(!s.practice.attempt&&s.practice.completed.length===0)s.practice={...s.practice,attempt:beginPractice("light")};return msg("One tutorial room: carry your intent through breath, purposeful action and meditation.");}return msg("Complete UIAR and Guide orientation before entering.");}
   if(s.page==="singularity"){
+   if(t==="hub"&&["Wristband","Universal Stone"].includes(v)){s.hub=v;return msg("Connection hub form changed. The map and progress are unchanged.");}
    if(t==="deviceDone"&&s.uiar<4&&v===devices[s.uiar].id){s.uiar++;s.help=0;return msg(s.uiar===4?"UIAR introduction complete. Open Orion's Guide to the Galaxy.":"Device introduction complete. Continue to the next device.");}
    if(t==="safe"){s.safe=!s.safe;if(!s.safe)s.deep=false;return msg(s.safe?"Simulated safe location. Deeper visual output can now be demonstrated.":"Map only. Deeper overlay disabled.");}
    if(t==="deep"){s.deep=s.safe&&!s.deep;return msg(s.deep?"Simulated deeper overlay enabled.":"Map only.");}
