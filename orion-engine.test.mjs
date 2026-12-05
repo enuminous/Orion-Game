@@ -51,7 +51,7 @@ zone("skybox");deny("portal","planet");deny("seed");deny("expHatch","DRAGON");de
 zone("pods");for(const action of ["observe","nurture","teach","listen"])doIt("care",{id:"linguistic",action});
 ok(portalTraining(s).creatureHandler,"earned handling");ok(!!s.companions.linguistic.portal,"ascended pod locked into portal");
 deny("gift",{id:"linguistic"});doIt("companionChoice",{id:"linguistic",choice:"Stay"});deny("care",{id:"linguistic",action:"listen"});
-zone("spaceport");doIt("salvage");doIt("salvage");deny("craft","frame");doIt("altar","Work");doIt("craft","frame");doIt("craft","lens");deny("craft","assemble");doIt("altar","Centre");doIt("craft","assemble");ok(portalTraining(s).architectCrafter,"craft training earned");
+zone("spaceport");for(let i=0;i<5;i++)doIt("salvage");deny("craft","frame");doIt("altar","Work");doIt("craft","frame");doIt("craft","lens");deny("craft","assemble");doIt("altar","Centre");doIt("craft","assemble");ok(portalTraining(s).architectCrafter,"craft training earned");
 zone("city");doIt("expCharter");doIt("expCityBuild","cantina");for(const k of ["soil","water","biodiversity"])doIt("expCityRestore",k);for(let i=0;i<4;i++)doIt("expCivicVote",i);doIt("expCityReview");ok(s.core.expansion.city.built.includes("cantina"),"city recovery and explicit review");
 zone("skybox");doIt("portal","solar-system");const system=s.portals.boxes.at(-1).id;doIt("box",system);doIt("attach");const first=s.star;doIt("portal","planet");const nested=s.portals.boxes.at(-1).id;doIt("box",nested);doIt("attach");const second=s.star;deny("travel");doIt("box",system);doIt("star",first);deny("travel");deny("routeStart");deny("claim");
 doIt("escape");equal(s.region,"home","safe return");
