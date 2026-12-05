@@ -1,0 +1,954 @@
+{
+  "schema": "ORION-archive-lock-v1",
+  "repository": "enuminous/The-ORION-Project",
+  "commit": "c1aff5a4b0d7c676a90a66da75cadc4c0ddebf2e",
+  "treeApi": "https://api.github.com/repos/enuminous/The-ORION-Project/git/trees/c1aff5a4b0d7c676a90a66da75cadc4c0ddebf2e?recursive=1",
+  "treeComplete": true,
+  "trackedFiles": 4180,
+  "uniqueBlobs": 3661,
+  "trackedBytes": 659497031,
+  "leanFiles": 135,
+  "groups": {
+    "AI Slop Fest": {
+      "files": 1,
+      "bytes": 1549
+    },
+    "LICENSE": {
+      "files": 1,
+      "bytes": 1077
+    },
+    "NATIVE_FILES_INDEX.md": {
+      "files": 1,
+      "bytes": 49361
+    },
+    "ORION Platform Project Files": {
+      "files": 2600,
+      "bytes": 500652990
+    },
+    "ORIONS-GATE": {
+      "files": 1504,
+      "bytes": 147064225
+    },
+    "Processing": {
+      "files": 10,
+      "bytes": 1096580
+    },
+    "README.md": {
+      "files": 1,
+      "bytes": 2781
+    },
+    "TGSATE": {
+      "files": 62,
+      "bytes": 10628468
+    }
+  },
+  "technicalCatalog": [
+    {
+      "path": "LICENSE",
+      "blob": "62d96534c46b55b8010aafcd051a9e514a978df5",
+      "bytes": 1077,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "NATIVE_FILES_INDEX.md",
+      "blob": "18753af4ac39ae0a519af2b544a3e4ef97e8eb11",
+      "bytes": 49361,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/CODE_MANIFEST.md",
+      "blob": "b525babdfa046ebb8fa798cfc9be99e1b38cdf6c",
+      "bytes": 186305,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/CONTRADICTIONS_REGISTER.md",
+      "blob": "11e64e5c861a11a77724c47631b154af011d11ac",
+      "bytes": 83041,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/DIAMOND_RULES.md",
+      "blob": "6c19de129c3b03ec48151cad71199d5fc7999fd1",
+      "bytes": 36044,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/GAMEPLAY_MECHANICS_SUMMARY.md",
+      "blob": "6194deb5d2844b75f924e33779d46cffe89aa885",
+      "bytes": 24533,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/GAME_LORE_CODEX.md",
+      "blob": "9699a52afe53943ad36653bd25a213869883b6cd",
+      "bytes": 20703,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/HOW_TO_NAVIGATE_THE_COSMOS/tutorials/T08_DONT_PANIC_HELPER.md",
+      "blob": "2314e4d5441e98155a2629229405d219a407742b",
+      "bytes": 4574,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/ORION_HANDOFF_FOR_UIARS.md",
+      "blob": "006d406af3e66497ed1891e94c25ca89e8d7c4a3",
+      "bytes": 25064,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/ORION_MASTER_INDEX.md",
+      "blob": "fbf9fd41ac59d67ac81f6b3ef0fe6a96cdcf3026",
+      "bytes": 24352,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Engine/GrokEngineMap.lean",
+      "blob": "cb7f8157f566807d64733ee00faccbcc835ceb82",
+      "bytes": 9345,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Engine/OpenInquiries.lean",
+      "blob": "f1fec4c669ff1c88b8344508b1168fd9580259b0",
+      "bytes": 14437,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Friction/Channel.lean",
+      "blob": "82b708a03ccdb36cff573779157b9df44142f368",
+      "bytes": 2135,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Friction/Mechanics.lean",
+      "blob": "6731ecc1fbbd5ac39e75b206fe713564476ac561",
+      "bytes": 8820,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Friction/NumericalClaims.lean",
+      "blob": "1a8442fefa0043bdd5d5d88330f93f54b9328c72",
+      "bytes": 5169,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Main.lean",
+      "blob": "308f9cfb58cc562160bcd62ba1e20174f161311d",
+      "bytes": 563,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/OR20/CannonballAndDeckSlots.lean",
+      "blob": "571d49e1cbcb68eb09f511c159d4db5c4b37dc4a",
+      "bytes": 2437,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/OR20/SosLadder.lean",
+      "blob": "46c754796ab4f0720b9c324480fcdaa7e0db6cd4",
+      "bytes": 2644,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/OR20/TimeTrail.lean",
+      "blob": "9d688aa49b9bd2f1bd6f5826da1b9cb7cb2b6b17",
+      "bytes": 5348,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Orion/Consensus.lean",
+      "blob": "c34486403678b13e83235f8987e41c2befa6707f",
+      "bytes": 4501,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Orion/Gate.lean",
+      "blob": "6ef142b610ba2cd044c417f447f85121eb9157eb",
+      "bytes": 9947,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Orion/Record.lean",
+      "blob": "e2f0dcebbee85ff2bcf46bdd7842bca746cc494f",
+      "bytes": 3499,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Orion/Roles.lean",
+      "blob": "a2db0dcb0b49aa615c262c1cb285e94a95d2b627",
+      "bytes": 2964,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Orion/Shares.lean",
+      "blob": "cff3095de709aca74def3acb467bd2140d3add75",
+      "bytes": 6387,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Orion/Tests.lean",
+      "blob": "9682945dcf5f3660b7c7f634b276ea39ba880bb5",
+      "bytes": 3160,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R15/AttachmentSafety.lean",
+      "blob": "f965862f03511d38163d764ce1fee440a3e91430",
+      "bytes": 2411,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R15/CouncilFormsAndLabels.lean",
+      "blob": "fdb9ab5feac588a8fc9e4c09b5fca9b6fc0b4507",
+      "bytes": 8396,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R15/Level5Checks.lean",
+      "blob": "0502a930196a33061ad884c36ddeb30fce9bc792",
+      "bytes": 2057,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R15/Level7Checks.lean",
+      "blob": "0dc10fdfd33d5c3051a4c349a4c2aaa742de8e85",
+      "bytes": 3647,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R15/Level8Checks.lean",
+      "blob": "a7b43c92f2b44c6e0179468f84a298fd8d29d55d",
+      "bytes": 517,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R15/MonsterTable.lean",
+      "blob": "0af698faf2c5a98b08165b12880b72c33d08fc77",
+      "bytes": 20348,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R15/SeamAndLog.lean",
+      "blob": "0dc233715d5812eb6a2efe841d5566b3915f6434",
+      "bytes": 2833,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R16/Level4Checks.lean",
+      "blob": "9c51886ccb713541ea9520f703458d88dd876544",
+      "bytes": 2171,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R16/Level5Checks.lean",
+      "blob": "d6399668261baff1bea3bd77feea1f1777c6f9e4",
+      "bytes": 3309,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R16/Level7Checks.lean",
+      "blob": "be7b2533e15914f96041b4235548e5ed767f6eb0",
+      "bytes": 2832,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R16/TorusHourglassSphere.lean",
+      "blob": "ead91bf96fe470f0de2c5d91fb4f9fece4921458",
+      "bytes": 2937,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R16/WatermelonPuzzle.lean",
+      "blob": "6d83d1da4643cc9dedc5dabe2af977b54782c84c",
+      "bytes": 2137,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R17/Level1Checks.lean",
+      "blob": "830d3ac3c93529b5df7ecd31be2d023b742504dc",
+      "bytes": 7134,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R17/Level5Checks.lean",
+      "blob": "a0308c469eafd2d3b7f225af223cdba3764ccca3",
+      "bytes": 6091,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R17/Level6Checks.lean",
+      "blob": "fc1ac15abf9ec220fd7b131f5e88c5dd5c99b543",
+      "bytes": 6446,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R18/Level1Checks.lean",
+      "blob": "89a51ab8f4530c70a0e5637753e7df3ac7cec523",
+      "bytes": 7461,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R19/Level1Checks.lean",
+      "blob": "f5ee9ad997d6970d1e2edb737a880443f1a8b6b2",
+      "bytes": 12319,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R19/Level2Checks.lean",
+      "blob": "372f17f6bc6ff7da1b2898a95a780a7af66d2e12",
+      "bytes": 5822,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/R19/Level3Checks.lean",
+      "blob": "48113951bb806ced7d9c9c9fe56845ca16d34d28",
+      "bytes": 7455,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEight/OpeningEight.lean",
+      "blob": "9d2668beca52f8d5c5ef80799d9d8f1a94b1fab8",
+      "bytes": 24958,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEight/POSMv04Check.lean",
+      "blob": "bcc0e889ef5139d1f07f4e88d53e4f00f3277b6d",
+      "bytes": 12605,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEight/SecondPassEight.lean",
+      "blob": "f4e19fd6ea59a846d84a69ff33d69104d806d909",
+      "bytes": 21351,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEighteen/MissTChecks.lean",
+      "blob": "63245b2f5c341e44a3b18b8b6206158fa29def52",
+      "bytes": 1034,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEleven/AnnotationPassEleven.lean",
+      "blob": "1db48f48d6262586ff83fdd3428ecc3745b45411",
+      "bytes": 6054,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEleven/DeepCrawlEleven.lean",
+      "blob": "70547d581a7b547d71ea49a8c71658fe15da4859",
+      "bytes": 3923,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEleven/MonsterArithmeticEleven.lean",
+      "blob": "e05024d2bf2a01ec4c80ea6996aa8c3342daee9d",
+      "bytes": 1221,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEleven/OpeningEleven.lean",
+      "blob": "22644a8459348339acfc591d843fbf14a5be470c",
+      "bytes": 2550,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEleven/ReadoutRuleEleven.lean",
+      "blob": "e37fa5b65c7e9cbfe319af2ea12dc07d0ace5abf",
+      "bytes": 2616,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEleven/SharedPostsEleven.lean",
+      "blob": "c2eb396d91d3a7b56a4be163ef8003517bd663a6",
+      "bytes": 908,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundEleven/SocialSweepEleven.lean",
+      "blob": "b6dad1a9199d1edda9c25dfbc05557cd93dd252c",
+      "bytes": 4377,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFifteen/ImageMathChecks.lean",
+      "blob": "b5a86adbbc3581c18f136ef076cfd43fae0b79cd",
+      "bytes": 6874,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFive/RulingsFive.lean",
+      "blob": "6a987d22ef0c7c1b0226811f8f41fb4c6bc36d71",
+      "bytes": 18398,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/Attribution.lean",
+      "blob": "70ebe65f0132ebb1e8d7babafe546c363b508a9f",
+      "bytes": 5316,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/Checks.lean",
+      "blob": "b24f6d4b4be1ae16b073736725798feeec44af2c",
+      "bytes": 10979,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/H4.lean",
+      "blob": "37925676186098a81f970e31d16a28d284e40bad",
+      "bytes": 9695,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/PlayerRounding.lean",
+      "blob": "17c33332ad7a5ff4c33ed4cf04759e8c983f1b00",
+      "bytes": 6682,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/Rulings.lean",
+      "blob": "9260c454f912be240e94d2f8043d7bd699ca714b",
+      "bytes": 15937,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/RulingsFour.lean",
+      "blob": "a0569556f1604baf814209cdc27bef6e378faa3b",
+      "bytes": 16321,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/RulingsThree.lean",
+      "blob": "bd1c8e5d5bc98e40d07ce07d4488170c68794762",
+      "bytes": 12607,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFour/RulingsTwo.lean",
+      "blob": "cd51b98f8db2ccf58f19d5bbff774e3b78b36366",
+      "bytes": 14020,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFourteen/SnapshotCounts.lean",
+      "blob": "c233389b4939cdf0c76e89742b598673972f1e2f",
+      "bytes": 20924,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundFourteen/SpamFilterAndRules.lean",
+      "blob": "e2decd2fb3c7588ea845a04672b7c858918df370",
+      "bytes": 8721,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundNine/FifthPassNine.lean",
+      "blob": "7d7e1018c8ce6879c311ef9b9e89ca2cb83f5ba4",
+      "bytes": 15295,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundNine/FourthPassNine.lean",
+      "blob": "982241c33dc476c0324078bbc2004bd54c39a7ff",
+      "bytes": 12688,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundNine/OpeningNine.lean",
+      "blob": "572f6b32fdd16f98b8247d762f10e6d3f12f7750",
+      "bytes": 29096,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundNine/SecondPassNine.lean",
+      "blob": "0b115b24c155e01290cbc92ebecacc53938cb508",
+      "bytes": 24100,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundNine/ThirdPassNine.lean",
+      "blob": "5edf99792084c3368488467bfece1320fc63316c",
+      "bytes": 10906,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundNineteen/HelperAndMissTChecks.lean",
+      "blob": "f64fa59ca3113a7ce28ca7c71c3d3b1200187ce2",
+      "bytes": 5397,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSeven/FollowUpSeven.lean",
+      "blob": "a24e2d8a52a37628007f8899a1fd30afc77a84e7",
+      "bytes": 12931,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSeven/FourthPassSeven.lean",
+      "blob": "9a03eda9c6fb7200194c02817df37ed9480d47be",
+      "bytes": 9101,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSeven/RulingsSeven.lean",
+      "blob": "07627174e2b1cd481d95bb26537d8885ca95cb32",
+      "bytes": 14096,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSeven/ThirdPassSeven.lean",
+      "blob": "5d86758b889f8b7f11f96d7a88b08e888151ae8c",
+      "bytes": 12441,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSeventeen/AlbumAndOrbitChecks.lean",
+      "blob": "0a395a8bd2a5d823e26ae2d33f1d2cede2781dad",
+      "bytes": 2914,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSix/RulingsSix.lean",
+      "blob": "cfeab17ae5e5e0928ddf56659b83a6612b24f432",
+      "bytes": 15626,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSixteen/EFMWAxiomsReview.lean",
+      "blob": "e39cd72c78f0af5fa8a6c66a94b12ec1ba04f9a2",
+      "bytes": 3257,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSixteen/EFMWAxiomsUpstream.lean",
+      "blob": "694b2ff1c2f6b8618628f758e9d665347538a6ae",
+      "bytes": 6186,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSixteen/PlaylistBuses.lean",
+      "blob": "84381d765201974b0fdfcb9e499814d71b651033",
+      "bytes": 3113,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundSystem/DriverClosesTheRound.lean",
+      "blob": "bc630f3a05538266cf0965749259fb6eb2f8ad7b",
+      "bytes": 7445,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTen/OpeningTen.lean",
+      "blob": "918b335537ebc3030d8aa5eed73da2d5c91305d5",
+      "bytes": 2947,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThirteen/LaunchPathAndBlurbs.lean",
+      "blob": "a0e66a513b61c7cf269f5d1b068e8b3de5b2f592",
+      "bytes": 11244,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThree/Clarifications.lean",
+      "blob": "b1a58736771623ab7b4075ef32b1442565451f1c",
+      "bytes": 14976,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThree/Compilation.lean",
+      "blob": "7d1028d4427a7a3fecb57626e221c5f06d127105",
+      "bytes": 9167,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThree/Curation.lean",
+      "blob": "b30be058bd76680133acbbcbd39ef6386988acb7",
+      "bytes": 19834,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThree/Decisions.lean",
+      "blob": "d583386c1526e024cf92ca5ffdaf0a97ada9ebe8",
+      "bytes": 16091,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThree/Dragon.lean",
+      "blob": "f86e6bb5e3eb9483380eb21851d0e0f12fbca384",
+      "bytes": 7944,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThree/Followups.lean",
+      "blob": "0a9bba41e0308e0bd5fc9aa6a125e90da39e8eb0",
+      "bytes": 15903,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThree/Rulings.lean",
+      "blob": "f3b1758fac378d6a712eea29d96212069446dc0d",
+      "bytes": 25224,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundThreeLinks.lean",
+      "blob": "00760348699c6392d9c1e0f36bedfef1efdf3862",
+      "bytes": 1260,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwelve/AlbumMathAndRulings.lean",
+      "blob": "490af3e0397f26c2b2f3e65d20d2fc806975f391",
+      "bytes": 6338,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwelve/FieldCoreAndFieldSpace.lean",
+      "blob": "3d4cf39ba8c2372fba429ccf2bbea0775501b92d",
+      "bytes": 11708,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwelve/ThirdPass.lean",
+      "blob": "d34fe45165839c98ffac7409685d167a74199bc6",
+      "bytes": 8475,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwenty/GoldLockAndOffSwitch.lean",
+      "blob": "0e279597a242027d5d5f1eb49df30a7dea31e0d9",
+      "bytes": 11987,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwentyFour/DragonKeyRedeemCode.lean",
+      "blob": "c669dea30e79f2a7da6ac1307247f5009160f278",
+      "bytes": 5595,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwentyFour/PlaygroundTutorialAndPrivacy.lean",
+      "blob": "7f417da4f7532af849302d2e7ba278a34e2303aa",
+      "bytes": 10314,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwentyOne/MorphChainAndTranslator.lean",
+      "blob": "2592be73986b26a0f8aa70c5c97fbd202de337e1",
+      "bytes": 9652,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwentyThree/DrainRefillAdultCareAndAdapter.lean",
+      "blob": "57416a76ef29e0b3d7b6fdca2bdf9686c7d6f64c",
+      "bytes": 14272,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/RoundTwentyTwo/LockAgeTiersAndGate.lean",
+      "blob": "2f49223c072a755e129ac75de3f90c97c0cb8fc8",
+      "bytes": 12204,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Site/Grid.lean",
+      "blob": "c732d08ddec32eaeab6f01fffa9649897fd642f4",
+      "bytes": 2871,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Site/Tour.lean",
+      "blob": "b655d2c12af4ed3a7fd2f64753a0202296bb716d",
+      "bytes": 2540,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Skybox/Count.lean",
+      "blob": "e9991f858d4ea53405c28e659880ebdc07b3ea90",
+      "bytes": 6694,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/TeamReview/GrantPath.lean",
+      "blob": "9b2c7f2b45d5899e4ed7ade279f3401ede0f50b5",
+      "bytes": 10335,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/TeamReview/IT3Checks.lean",
+      "blob": "5a3f09778f188f6dcfbdb99386f6eedf2ec10178",
+      "bytes": 7046,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Umbrella/CoprimeCodec.lean",
+      "blob": "14e9beb0152ae0bbe1447514c403ffef5aab65d4",
+      "bytes": 4520,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Umbrella/CoprimeWaves.lean",
+      "blob": "4d7ff646adff2ca05fbdd2b9acf292b0b6a687d3",
+      "bytes": 5365,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Umbrella/DragonMathLetterCube.lean",
+      "blob": "c9edda8e120974bc81003eaa4f734b41c434dd9b",
+      "bytes": 4978,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Umbrella/GhostRiderCrossProcess.lean",
+      "blob": "4c60c3eae627021dfc823c3f5b6a78bc73ad71b7",
+      "bytes": 6630,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Umbrella/LinkRoster.lean",
+      "blob": "e3a3700193e96e7809ec4056bc377f55789bb1c6",
+      "bytes": 6275,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Umbrella/LoopMeeting.lean",
+      "blob": "7db99f57e37dbda384daa641a9c9fa556b4e6c3c",
+      "bytes": 3850,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Umbrella/Seismoscope.lean",
+      "blob": "cc847838f521ab98f98ce83937a6893d257146df",
+      "bytes": 2858,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/RequestProject/Zoo/Arena.lean",
+      "blob": "807324c55e587320be564c5606d77452eb7fd4a8",
+      "bytes": 10125,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/TUTORIAL_NEVER_STUCK_RULES.md",
+      "blob": "3ad53f3534618d87906084a7416e39591ed32a10",
+      "bytes": 4916,
+      "review": "selected_content_inspected"
+    },
+    {
+      "path": "ORIONS-GATE/lake-manifest.json",
+      "blob": "57bef473f4e93ba8f5d0387c29642e4327c08cda",
+      "bytes": 3109,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/lakefile.toml",
+      "blob": "d1331e3725185586634d12846a2ef43f829fc639",
+      "bytes": 234,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/lean-toolchain",
+      "blob": "4c685fa085fa1c66103533e992fc82c014a12142",
+      "bytes": 25,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r16/efmw_axioms_snapshot/EFMWAxioms/Axioms.lean",
+      "blob": "694b2ff1c2f6b8618628f758e9d665347538a6ae",
+      "bytes": 6186,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r16/efmw_axioms_snapshot/EFMWAxioms/Main.lean",
+      "blob": "e45810f32a426918bebc8f634883b106e496ce93",
+      "bytes": 855,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/CST/Geometry.lean",
+      "blob": "cea96879bf56393d9a172107e3e8e7586057c8d0",
+      "bytes": 11667,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/CST/NumbersAndRules.lean",
+      "blob": "8be745a0aad0568456915c54b177838cd27b9d65",
+      "bytes": 13476,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/CST/RhombicSymmetry.lean",
+      "blob": "67c41459a196695f01700341642666c4ec62fd69",
+      "bytes": 4720,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/CST/TriTorus.lean",
+      "blob": "a9e29fb249c7ad3ff8c3f03b6130ef382d0ccad4",
+      "bytes": 5816,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Conformance/EngineVectors.lean",
+      "blob": "2a84ac305c1858ea8eb87d37eac2ef23ece4df5c",
+      "bytes": 2991,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Conformance/GoldenVectors.lean",
+      "blob": "b5677b2bfba3a0e03202ab947eb1e3fce1b524cf",
+      "bytes": 5857,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/EvidenceWeight.lean",
+      "blob": "9c1aa02991104c36200ebf20cfadba8629bcc58f",
+      "bytes": 8788,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/CrossDiscipline.lean",
+      "blob": "62f0b856be7490d0bdb5897174548e7900934050",
+      "bytes": 6054,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/CubyNumerics.lean",
+      "blob": "1485a634002defdff9d71b9a620e1bd3c86b9d44",
+      "bytes": 5859,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/Meters.lean",
+      "blob": "d41838f672de5df393534b8a6dc6b82ec9ffab57",
+      "bytes": 7024,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/Progression.lean",
+      "blob": "235ffc09827f12718e8168e8c8db4d3cd254dfff",
+      "bytes": 4987,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/Reliability.lean",
+      "blob": "dd007f1831e9d95f82be305e5a847a02d03c07e0",
+      "bytes": 7618,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/RepresentationGrid.lean",
+      "blob": "7868e20d08fcdba91ba948813ba1e3d1d9212428",
+      "bytes": 1997,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/TrinityDigitalRoots.lean",
+      "blob": "d127f8903ef7d44e0b3944226ed1257c1b93a659",
+      "bytes": 6461,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Hub/ZooGate.lean",
+      "blob": "cde2c117a10a477cfbb7a7c37201781e395234c3",
+      "bytes": 9591,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Main.lean",
+      "blob": "308f9cfb58cc562160bcd62ba1e20174f161311d",
+      "bytes": 563,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/NumericClaims.lean",
+      "blob": "721804661a17b02a3a659776a9a4fdaa4cc5c4d1",
+      "bytes": 4378,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Orion/AgencyGovernance.lean",
+      "blob": "793baf7b54273664462199d41064d1461744999b",
+      "bytes": 22897,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Orion/Engine.lean",
+      "blob": "b36f2dc071f47ba1cdcff4457fb2b69c6be564b5",
+      "bytes": 18283,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Orion/IncidentLessons.lean",
+      "blob": "3f69d9b2d25d92239dceab8d1177fcd9994bb652",
+      "bytes": 7790,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Orion/NewKin.lean",
+      "blob": "acf9adb40883e0b9e0e3e0acb9beeff000102254",
+      "bytes": 16174,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Submissions/BottCliffordCheck.lean",
+      "blob": "31385c18f9268c34c4fb7696821f244ca17e3b54",
+      "bytes": 2294,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Submissions/CivOneReplay.lean",
+      "blob": "992a4715ca695c036146e23db5b7e253a4013b03",
+      "bytes": 22075,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Submissions/DaslCheck.lean",
+      "blob": "f59f389fa5784bcd82d5e057296439dfb05e022d",
+      "bytes": 6330,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Submissions/EngineCatalog.lean",
+      "blob": "be189a0bd0072a9317a5b53c99598c1f5e327754",
+      "bytes": 6222,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Submissions/FrontierCheck.lean",
+      "blob": "0d3ec5d969146cf6febb2693d398a56138f2fe72",
+      "bytes": 4845,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Totality/Core.lean",
+      "blob": "f8fb03b0841b698c6effc5972001c9cc169c6a7a",
+      "bytes": 20441,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "ORIONS-GATE/orion/r20/from_mike_fork/project-0f9b0981/RequestProject/Totality/Room.lean",
+      "blob": "893b967634079a853b5fe595e77e2c62f1f77379",
+      "bytes": 14008,
+      "review": "indexed_not_reviewed"
+    },
+    {
+      "path": "README.md",
+      "blob": "cb7325fe70f4a73c67e1b5f1491f27ea547d4415",
+      "bytes": 2781,
+      "review": "indexed_not_reviewed"
+    }
+  ],
+  "limitations": [
+    "Pin references entire tracked tree; no wholesale copy or execution.",
+    "Individual file review is partial. Catalog entries do not establish approved canon.",
+    "Google-native originals referenced in NATIVE_FILES_INDEX.md are external to this snapshot.",
+    "Personal and non-game materials are not promoted into player-facing content.",
+    "Latest direct Beth rulings override historical archive conflicts."
+  ]
+}
