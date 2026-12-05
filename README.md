@@ -1,3 +1,11 @@
+# ORION Global Project
+
+[Play the introductory sandbox](https://enuminous.github.io/Orion-Game/) · [Play the separate connected platform preview](https://enuminous.github.io/Orion-Game/platform/) · [Unified engine integration record](docs/UNIFIED_ENGINE.md)
+
+**December 5, 2026 — unified engine:** the sandbox and the independent local platform now share the ORION engine entry module. The platform includes shared progression and inventory, the Garden, Playground, Ascent, Chronicles, trained portals and star-specific dragon dominion, and the Gate. The original sandbox sequence and save storage remain separate. This is a local pre-alpha, not a production MMO or completed implementation of every archived document.
+
+---
+
 # ORION Global Project — current sandbox
 
 **Scope correction, 3 December 2026.** A. Beth Jones / TGS:ATE directs the platform architecture; Monolithic LLC supplies technical implementation. Beth's direct correction governs the current player-facing sandbox. It is not the Connected Worlds prototype.
