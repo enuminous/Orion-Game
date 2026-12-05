@@ -12,8 +12,8 @@ for(const id of Object.keys(routes)){
  s=act(s,"begin");ok(s.stage==="assessment","common assessment");
  ok(act(s,"help").helpLevel===s.helpLevel,"no assessment hints");
  ok(act(s,"submit",[24]).stage==="assessment","incomplete rejected");
- ok(act(s,"submit",[24,32,NaN]).stage==="assessment","invalid rejected");
- s=act(s,"submit",[24,32,16]);ok(s.stage==="review"&&s.assessment.score===3,"all routes share assessment");
+ ok(act(s,"submit",[30,32,NaN]).stage==="assessment","invalid rejected");
+ s=act(s,"submit",[30,32,16]);ok(s.stage==="review"&&s.assessment.score===3,"all routes share assessment");
  const r=record(s);ok(r.credential==="NOT_ISSUED"&&r.authority==="NONE"&&r.humanExecution==="UNVERIFIED"&&r.gameProgression==="UNCHANGED","boundary");
  s=act(s,"practiceAgain");ok(s.stage==="practice"&&s.assessment===null,"retry");
  ok(act(s,"reset").practicePassed===false,"reset");
@@ -21,7 +21,7 @@ for(const id of Object.keys(routes)){
 let s=fresh();for(let i=0;i<10;i++)s=act(s,"help");
 ok(s.helpLevel===4,"help ladder capped");s=act(s,"practice",24);
 s=act(s,"route","quest");ok(s.practicePassed&&s.routesVisited.length===2,"route does not erase practice");
-s=act(s,"begin");s=act(s,"submit",[24,0,16]);ok(s.assessment.score===2,"incorrect outcome recorded");
+s=act(s,"begin");s=act(s,"submit",[30,0,16]);ok(s.assessment.score===2,"incorrect outcome recorded");
 ok(act(s,"route","hands").assessment.score===2,"switch retains assessment");
 for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(let c=1;c<=6;c++)ok(count([a,b,c])===a*b*c,"count enumeration");
 ok(questions.every(q=>count(q.options)===q.answer),"assessment answers");
