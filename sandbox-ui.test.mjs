@@ -33,3 +33,35 @@ for(const [i,heading] of [[0,"Watch"],[1,"Earpiece"],[2,"Glasses or lenses"],[3,
 }
 click(find("Continue to Guide"));assert.equal(JSON.parse(saved).page,"guide");
 console.log("UIAR tab DOM callback checks passed");
+
+
+import {solve} from "./krion-practice.mjs";
+const state=()=>JSON.parse(saved);
+click(find("Finish Guide orientation"));click(find("Enter tutorial room"));
+assert.ok(showing("KRION tutorial room"));assert.equal(state().practice.attempt.id,"light");
+assert.ok(document.getElementById("kr-purpose").disabled);
+click(document.getElementById("kr-inhale"));assert.equal(state().practice.attempt.spark,1);
+click(document.getElementById("kr-exhale"));assert.equal(state().practice.attempt.o,58);
+assert.equal(document.getElementById("kr-purpose").disabled,false);
+click(document.getElementById("kr-purpose"));assert.equal(state().practice.attempt.phase,1);
+click(document.getElementById("kr-purpose"));assert.equal(state().practice.attempt.status,"won");
+assert.deepEqual(state().practice.completed,["first"]);
+click(document.getElementById("kr-next"));assert.equal(state().practice.attempt.id,"storm");
+click(document.getElementById("kr-show"));
+assert.ok(all(roots.view).some(n=>n.className==="kr-hint"));
+for(const id of ["storm","relay"]){
+ assert.equal(state().practice.attempt.id,id);
+ for(const op of solve(state().practice.attempt))click(document.getElementById(op==="act"||op==="meditate"?"kr-purpose":"kr-"+op));
+ if(id==="storm")click(document.getElementById("kr-next"));
+}
+click(document.getElementById("kr-choose-flow"));assert.equal(state().practice.attempt.id,"flow");
+for(const op of solve(state().practice.attempt))click(document.getElementById(op==="act"||op==="meditate"?"kr-purpose":"kr-"+op));
+click(document.getElementById("kr-next"));assert.equal(state().practice.attempt.id,"crossing");
+for(const op of solve(state().practice.attempt))click(document.getElementById(op==="act"||op==="meditate"?"kr-purpose":"kr-"+op));
+assert.equal(state().practice.completed.length,5);assert.equal(state().page,"tutorial");
+click(document.getElementById("kr-ladder"));click(document.getElementById("kr-select-light"));
+for(let i=0;i<7;i++)click(document.getElementById("kr-hold"));
+assert.equal(state().practice.attempt.status,"retry");assert.equal(state().practice.completed.length,5);
+click(document.getElementById("kr-retry"));assert.equal(state().practice.attempt.turn,0);
+click(document.getElementById("kr-return"));assert.equal(state().page,"singularity");assert.equal(state().practice.completed.length,5);
+console.log("KRION full practice flow, purpose selection, retry and retention DOM checks passed");
