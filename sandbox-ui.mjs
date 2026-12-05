@@ -1,6 +1,6 @@
 import { S } from "./sandbox.mjs";
 import { renderPractice } from "./krion-ui.mjs";
-import { archiveTree,archiveLock,shelf,guideArchiveSource } from "./archive-sources.mjs";
+import { archiveTree,archiveLock,shelf,guideArchiveSource,understands } from "./archive-sources.mjs";
 const $=id=>document.getElementById(id);
 const KEY="orion-authorized-sandbox-v1";
 let s=S.fresh(),saved=true,reviewDevice=null;
@@ -41,7 +41,22 @@ grid.append(card);}sec.append(grid);const authority=el("article",undefined,"tile
   const d=S.devices[current];title(p,d.name,d.description);
   const demo=el("div",undefined,"demo");
   if(d.id==="watch"){demo.append(el("strong","Simulated watch map"),el("p","You are in the Singularity Room. Route to the UIAR introduction and Guide station.","muted"));const map=el("div",undefined,"map-demo");map.append(el("span","◉ You are here"),el("span","⌘ UIAR"),el("span","▤ Guide"),el("span","↩ Landing"));demo.append(map);}
-  if(d.id==="earpiece"){demo.append(el("strong","Poly translation demonstration"),el("p","Untranslated: ◇◇◇"),el("p","Translated example: Welcome. Safety text is always clear."));}
+  if(d.id==="earpiece"){
+   demo.append(el("strong","Poly translation demonstration"),el("p","Try the translation rules. These are fictional language samples; no microphone or real translator is used.","muted"));
+   const ordinary=el("p"),safety=el("p"),controls=el("div",undefined,"actions");
+   ordinary.id="translation-ordinary";safety.id="translation-safety";ordinary.setAttribute("aria-live","polite");safety.setAttribute("aria-live","polite");
+   let pod=true,mastered=false;
+   const podButton=el("button",undefined,"secondary"),skillButton=el("button",undefined,"secondary");
+   podButton.id="translation-pod";skillButton.id="translation-skill";podButton.type=skillButton.type="button";
+   function show(){
+    podButton.textContent="Poly translation: "+(pod?"on":"off");podButton.setAttribute("aria-pressed",String(pod));
+    skillButton.textContent="Sample mastered language: "+(mastered?"yes":"no");skillButton.setAttribute("aria-pressed",String(mastered));
+    ordinary.textContent="Ordinary message: "+(understands("ordinary",pod,mastered)?"Welcome to the Singularity.":"◇◇◇");
+    safety.textContent="Safety message: "+(understands("safety",pod,mastered)?"You may pause or leave at any time.":"Unavailable");
+   }
+   podButton.onclick=()=>{pod=!pod;show()};skillButton.onclick=()=>{mastered=!mastered;show()};
+   controls.append(podButton,skillButton);demo.append(controls,ordinary,safety,el("small","Neither switch awards skill or changes your actual progress."));show();
+  }
   if(d.id==="glasses"){demo.append(el("strong","Visual output and frequency-filter demonstration"));actions(demo,button("Glasses","visual","Glasses",s.visual!=="Glasses"),button("Lenses","visual","Lenses",s.visual!=="Lenses"));actions(demo,button("Simulated location: "+(s.safe?"safe":"not safe"),"safe",null,true),button("Toggle deeper overlay","deep",null,true));demo.append(el("div",s.deep?"Deeper rendering · simulated safe location":"Map overlay only",s.deep?"overlay-demo":"notice"));demo.append(el("small","No real biometric reading or sensor access."));}
   if(d.id==="pod"){demo.append(el("strong","The Poly and its pod"),el("div","◉","orb"),el("p","The organism lives in its biosphere. In the updated story, the modern pods inspire portal-door skyboxes. This preview provides no live companion, growth or portal creation.","muted"));}
   p.append(demo);
