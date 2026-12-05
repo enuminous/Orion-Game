@@ -1,3 +1,4 @@
+import {freshPractice,restorePractice,practiceAction,begin as beginPractice} from "./krion-practice.mjs";
 function createSandbox(){
  const version=1;
  const devices=[
@@ -230,14 +231,14 @@ function createSandbox(){
   ],
   [
     "Kronos",
-    "Kinetic current: spread, appetite, motion, the push that scatters. Not a moral faction.",
+    "Kronos is high kinetic energy: motion and generative spread, useful when intent calls for force or gathering. Not a moral faction.",
     "starter",
     "Energy",
     "ORION game lore"
   ],
   [
     "Orion",
-    "Structuring current: lock, pattern, form, the pull that holds. Not a moral faction.",
+    "Orion is flow energy: direction, connection and continuity. Not a moral faction.",
     "starter",
     "Energy",
     "ORION game lore"
@@ -374,19 +375,21 @@ function createSandbox(){
   "Universal Stone": "Materials for Millie, Request 2(g); Beth’s dictation described in the compilation; original dictation not retrieved.",
   "Codex of Everything": "Materials for Millie, Request 2(f); original Hidden Key source not retrieved.",
   "Architecture equation 10": "Materials for Millie, Request 3; Blueprint equation 10 identified there. Live Blueprint could not be opened during this review.",
-  "Current sandbox meter model": "Materials for Millie, Request 3; confirmed provisional Monolithic implementation. No canonical increments, tolerance or completion condition."
+  "Current sandbox meter model": "Beth’s 5 December tutorial ruling approves the five-stage shape, intent, breathwork and meditation. Numeric practice tuning remains provisional; the sandbox does not release the platform."
 };
- const fresh=()=>({version,page:"landing",uiar:0,guideDone:false,tutorialDone:false,safe:false,deep:false,visual:"Glasses",kronos:50,orion:50,demonstrated:false,paused:false,help:0,notice:"Welcome to the ORION Global Project."});
+ const fresh=()=>({version,page:"landing",uiar:0,guideDone:false,tutorialDone:false,practice:freshPractice(),safe:false,deep:false,visual:"Glasses",kronos:50,orion:50,demonstrated:false,paused:false,help:0,notice:"Welcome to the ORION Global Project."});
  const bounded=(v,lo,hi,d)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:d;
  function restore(x){
   const s=fresh();if(!x||x.version!==version)return s;
   s.uiar=bounded(x.uiar,0,4,0);s.guideDone=s.uiar===4&&x.guideDone===true;
   s.tutorialDone=s.guideDone&&x.tutorialDone===true;
+  s.practice=s.guideDone?restorePractice(x.practice):freshPractice();
   s.safe=x.safe===true;s.deep=s.safe&&x.deep===true;s.visual=x.visual==="Lenses"?"Lenses":"Glasses";
   s.kronos=bounded(x.kronos,0,100,50);s.orion=bounded(x.orion,0,100,50);s.demonstrated=s.guideDone&&x.demonstrated===true;s.paused=x.paused===true;s.help=bounded(x.help,0,4,0);
   s.page=["landing","singularity","guide","tutorial"].includes(x.page)?x.page:"landing";
   if(s.page==="guide"&&s.uiar!==4)s.page="singularity";
   if(s.page==="tutorial"&&!s.guideDone)s.page="singularity";
+  if(s.page==="tutorial"&&!s.practice.attempt&&s.practice.completed.length===0)s.practice.attempt=beginPractice("light");
   s.notice="Local sandbox progress restored. Existing Connected Worlds data is separate.";
   return s;
  }
@@ -406,13 +409,17 @@ function createSandbox(){
   if(t==="returnRoom"){s.page="singularity";return msg("Returned to the Singularity Room.");}
   if(t==="openGuide"){if(s.page==="singularity"&&s.uiar===4){s.page="guide";s.help=0;return msg("Orion's Guide to the Galaxy is open.");}return msg("Complete the four UIAR introductions first.");}
   if(t==="finishGuide"){if(s.page==="guide"&&s.uiar===4){s.guideDone=true;return msg("Guide orientation complete. You may enter the one tutorial room.");}return msg("Open the Guide after UIAR first.");}
-  if(t==="enterTutorial"){if(s.page==="guide"&&s.uiar===4&&s.guideDone){s.page="tutorial";s.help=0;return msg("One tutorial room: observe how Kronos and Orion regulate into KRION.");}return msg("Complete UIAR and Guide orientation before entering.");}
+  if(t==="enterTutorial"){if(s.page==="guide"&&s.uiar===4&&s.guideDone){s.page="tutorial";s.help=0;if(!s.practice.attempt&&s.practice.completed.length===0)s.practice={...s.practice,attempt:beginPractice("light")};return msg("One tutorial room: carry your intent through breath, purposeful action and meditation.");}return msg("Complete UIAR and Guide orientation before entering.");}
   if(s.page==="singularity"){
    if(t==="deviceDone"&&s.uiar<4&&v===devices[s.uiar].id){s.uiar++;s.help=0;return msg(s.uiar===4?"UIAR introduction complete. Open Orion's Guide to the Galaxy.":"Device introduction complete. Continue to the next device.");}
    if(t==="safe"){s.safe=!s.safe;if(!s.safe)s.deep=false;return msg(s.safe?"Simulated safe location. Deeper visual output can now be demonstrated.":"Map only. Deeper overlay disabled.");}
    if(t==="deep"){s.deep=s.safe&&!s.deep;return msg(s.deep?"Simulated deeper overlay enabled.":"Map only.");}
    if(t==="visual"&&["Glasses","Lenses"].includes(v)){s.visual=v;return msg("Visual output preference changed.");}
   }
+  if(s.page==="tutorial"&&["practiceStart","practiceStep","practiceLeave"].includes(t)){
+   const r=practiceAction(s.practice,action);s.practice=r.state;if(r.ok&&(t==="practiceStart"||t==="practiceLeave"||v==="act"||v==="meditate"))s.help=0;return msg(r.message);
+  }
+  // Retain the earlier free-meter demonstration for old clients and regression history only.
   if(s.page==="tutorial"&&t==="breath"&&["inhale","exhale","hold"].includes(v)){
    if(v==="inhale"){s.kronos=clamp(s.kronos+5);s.orion=clamp(s.orion-2);}
    if(v==="exhale"){s.kronos=clamp(s.kronos-3);s.orion=clamp(s.orion+6);}
