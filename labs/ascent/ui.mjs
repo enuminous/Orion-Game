@@ -14,7 +14,7 @@ function render(){
  if(state.stage==="practice"){
   a.append(el("span","SKILL 01 · PRACTICE","overline"),el("h2","Build the possibilities"));
   state.options.forEach((v,j)=>{
-   const l=el("label",["First group","Second group","Third group"][j]);const select=el("select");
+   const labels=state.route==="quest"?["Colors","Shapes","Materials"]:state.route==="hands"?["First collection","Second collection","Third collection"]:["First group","Second group","Third group"];const l=el("label",labels[j]);const select=el("select");
    for(let n=1;n<=6;n++){const o=el("option",String(n));o.value=String(n);o.selected=n===v;select.append(o)}
    select.onchange=()=>{const copy=[...state.options];copy[j]=Number(select.value);send("options",copy)};
    l.append(select);a.append(l);
