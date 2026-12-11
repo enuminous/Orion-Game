@@ -1,0 +1,121 @@
+# ORION-003 — Layer Distinguishability Matrix
+
+**Status:** preliminary formalization; descriptor-level separation only  
+**Source basis:** *The Universal 13-Layer Tri-Sphere Blueprint* (Beth / TGS:ATE / ORION build group, running document, updated 18 November 2026) and its plain-text equations companion. The blueprint itself labels claims Established, Interpretive, or Speculative and is explicitly a running document.
+
+## Question
+
+Can any two of the thirteen numbered layers be merged without losing a documented structural distinction?
+
+This experiment separates three claims:
+
+1. **Descriptor separation:** the source assigns different geometry, medium, material/process role, or boundary/flow role.
+2. **Operational separation:** the layers have different mathematically specified transition or interface behavior.
+3. **Minimality:** no architecture with fewer than thirteen structural types can preserve all required behavior.
+
+This commit addresses (1), records evidence needed for (2), and does **not** claim (3).
+
+## Frozen source-grounded layer register
+
+| ρ | Source designation | Geometry / form | Medium | Documented function |
+|---:|---|---|---|---|
+| 0 | CRP / Center | point with compressed shell / empty mirror | liquid-crystal light | emits toward Filter; receives no mass |
+| 1 | Duality / vesica piscis | two linked dual poles | gas | raw organics / unshaped possibility |
+| 2 | 3:1:3 hourglass | two lobes and narrow waist | gas | compacted organics / grown form |
+| 3 | Tetrahedron | tetrahedral form | Space / fluctuation (liquid) | recycled byproducts |
+| 4 | Octahedron / conical diamond | octahedral / diamond form | Space / fluctuation (liquid) | recycled partial products; north + south + center first toroidal field |
+| 5 | Icosahedron | icosahedral form | Space / fluctuation (liquid) | blueprint / node-first face |
+| 6 | 64-node tetrahedron / Filter | central self-mirror equatorial layer | equator | avatar and intent; choice point; flow splits toward Product or Compost |
+| 7 | Dodecahedron | dodecahedral form | Phase (return-side designation) | Product; mirror/dual of Layer 5 |
+| 8 | Cube | cubic form | Phase / return-side | partial products |
+| 9 | Merkaba | integrated duality | Phase / return-side | byproduct return |
+| 10 | 5:1:5 hourglass | two lobes and narrow waist | Phase / return-side | compost; mirror of Layer 2 |
+| 11 | Toroidal flow | toroidal field / flow around boundary | Phase / return-side | turn/containment and return circulation |
+| 12 | Asymptotic shell | expanded outer shell | boundary | hard outer wall; flow cannot cross |
+
+**Source caution:** the source's material-cycle descriptions and geometry/medium descriptions are not always expressed at the same level of precision. The table preserves the blueprint's terminology; it does not silently normalize those descriptions into established physics.
+
+## Pairwise matrix
+
+Legend:
+
+- **D** — descriptor-level distinction is documented (at least one of geometry, medium, or stated function differs).
+- **U** — unresolved at the operational level; source descriptions alone do not establish a behavior-preserving non-merge proof.
+- Every off-diagonal pair is D at the descriptor level in the current signature model. This is *not* a claim that all 78 pairs have independent empirical or physical invariants.
+- Diagonal entries are —.
+
+| ρ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| **0** | — | D | D | D | D | D | D | D | D | D | D | D | D |
+| **1** | D | — | D | D | D | D | D | D | D | D | D | D | D |
+| **2** | D | D | — | D | D | D | D | D | D | D | D | D | D |
+| **3** | D | D | D | — | D | D | D | D | D | D | D | D | D |
+| **4** | D | D | D | D | — | D | D | D | D | D | D | D | D |
+| **5** | D | D | D | D | D | — | D | D | D | D | D | D | D |
+| **6** | D | D | D | D | D | D | — | D | D | D | D | D | D |
+| **7** | D | D | D | D | D | D | D | — | D | D | D | D | D |
+| **8** | D | D | D | D | D | D | D | D | — | D | D | D | D |
+| **9** | D | D | D | D | D | D | D | D | D | — | D | D | D |
+| **10** | D | D | D | D | D | D | D | D | D | D | — | D | D |
+| **11** | D | D | D | D | D | D | D | D | D | D | D | — | D |
+| **12** | D | D | D | D | D | D | D | D | D | D | D | D | — |
+
+## High-value pair tests
+
+### Layers 2 and 10 — two hourglasses
+
+The source specifies different proportions and different material roles:
+
+- Layer 2: 3:1:3; compacted organics / grown form.
+- Layer 10: 5:1:5; compost.
+
+The ratio labels are numerically different, and the stated functions differ. This separates their documented descriptors. To establish operational non-equivalence, define the hourglass profile function and the material-state transition maps. A ratio label alone does not establish distinct dynamics.
+
+### Layers 1 and 9 — duality and integrated duality
+
+The source distinguishes Layer 1's vesica-piscis / linked-pole raw-organic possibility from Layer 9's Merkaba / byproduct-return role. The phrase “integrated duality” is not yet a complete mathematical operator. Required: define the state space, duality map, integration operator, and a witness state on which the two actions differ.
+
+### Layers 5 and 7 — icosahedron and dodecahedron
+
+These are a genuine dual-polyhedron pair. Their combinatorial signatures differ:
+
+- Icosahedron: (V,E,F) = (12,30,20)
+- Dodecahedron: (20,30,12)
+
+Duality exchanges vertices and faces while preserving edges. Thus they are related but not identical as embedded/combinatorial structures with designated vertex/face roles.
+
+### Layers 4 and 8 — octahedron and cube
+
+Also a dual-polyhedron pair:
+
+- Octahedron: (6,12,8)
+- Cube: (8,12,6)
+
+Again, duality exchanges vertices and faces; it does not identify the structures when those roles are retained.
+
+### Layers 0 and 12 — compressed center and expanded shell
+
+The source describes these as equal-and-opposite reflections: compressed shell/empty mirror versus expanded asymptotic shell. Their boundary operators have not been defined. Required: specify center emission/reflection and shell no-crossing/turnaround conditions, then test whether a boundary-preserving isomorphism exists.
+
+### Layer 6 — Filter
+
+The blueprint calls Layer 6 the self-mirror equatorial Filter and the point where avatar intent selects Product or Compost. A separate MMP-001A model uses 64 valve configurations and three breath modes (192 augmented states). That finite-state result is a model-specific result; it should not be conflated with proof that the physical Filter has 192 states or that all other layers are irreducible.
+
+## Formal artifact
+
+The file formal/ORION003.lean encodes a three-field signature (geometry, medium, function), proves the list contains thirteen entries, and proves those encoded signatures are pairwise unequal by computation.
+
+Important limitation: the proof is conditional on the declared signature table. It is not a proof that the source ontology is true, that each descriptor corresponds to a physical entity, or that thirteen is the minimum number of behaviorally distinct layers.
+
+## Verdict
+
+- **PASS:** all thirteen source-defined descriptor signatures are pairwise distinct in the encoded model.
+- **UNRESOLVED:** whether the layers are pairwise non-mergeable under a behavior-preserving operational equivalence.
+- **NOT CLAIMED:** a theorem that the architecture has exactly thirteen necessary layers.
+
+## Next proof obligations
+
+1. Formalize each layer's state space and transition relation.
+2. Define a common observation language and behavior-preserving equivalence.
+3. For each proposed merge, either construct a bisimulation / structure-preserving map or provide a counterexample distinguishing the layers.
+4. Prove a lower bound of thirteen only if the resulting equivalence classes are exactly thirteen.
