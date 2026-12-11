@@ -1,0 +1,82 @@
+import Std
+
+/-!
+ORION-003: Layer distinguishability (source-grounded preliminary model).
+
+This file formalizes documented descriptor signatures. It does NOT prove
+that the ontology is physically true or that thirteen is the minimum number
+of structural types. Minimality requires independently specified operations,
+transition relations, and observational invariants.
+-/
+
+namespace Orion003
+
+inductive Geometry
+  | crpPointWithShell | vesicaPiscis | hourglass313 | tetrahedron
+  | octahedron | icosahedron | filterTetrahedron64 | dodecahedron
+  | cube | merkaba | hourglass515 | torus | asymptoticShell
+  deriving DecidableEq, Repr
+
+inductive Medium
+  | liquidCrystalLight | gas | liquidFluctuation | equator
+  | toroidalFlow | boundary
+  deriving DecidableEq, Repr
+
+inductive Function
+  | emptyMirror | rawOrganics | compactedOrganics | recycledByproducts
+  | recycledPartialProducts | blueprint | filterDecision | product
+  | partialProductsReturn | byproductsReturn | compost
+  | boundaryTurn | asymptoticContainment
+  deriving DecidableEq, Repr
+
+structure Signature where
+  geometry : Geometry
+  medium : Medium
+  function : Function
+  deriving DecidableEq, Repr
+
+def layerSignatures : List Signature :=
+  [ ⟨.crpPointWithShell, .liquidCrystalLight, .emptyMirror⟩
+  , ⟨.vesicaPiscis, .gas, .rawOrganics⟩
+  , ⟨.hourglass313, .gas, .compactedOrganics⟩
+  , ⟨.tetrahedron, .liquidFluctuation, .recycledByproducts⟩
+  , ⟨.octahedron, .liquidFluctuation, .recycledPartialProducts⟩
+  , ⟨.icosahedron, .liquidFluctuation, .blueprint⟩
+  , ⟨.filterTetrahedron64, .equator, .filterDecision⟩
+  , ⟨.dodecahedron, .liquidFluctuation, .product⟩
+  , ⟨.cube, .liquidFluctuation, .partialProductsReturn⟩
+  , ⟨.merkaba, .liquidFluctuation, .byproductsReturn⟩
+  , ⟨.hourglass515, .gas, .compost⟩
+  , ⟨.torus, .toroidalFlow, .boundaryTurn⟩
+  , ⟨.asymptoticShell, .boundary, .asymptoticContainment⟩
+  ]
+
+def layerCount : Nat := layerSignatures.length
+
+theorem thirteen_signatures : layerCount = 13 := by
+  decide
+
+theorem documented_signatures_pairwise_distinct :
+    layerSignatures.Nodup := by
+  decide
+
+theorem signature_separates (a b : Signature) (h : a ≠ b) :
+    a.geometry ≠ b.geometry ∨
+    a.medium ≠ b.medium ∨
+    a.function ≠ b.function := by
+  cases a with
+  | mk ag am af =>
+    cases b with
+    | mk bg bm bf =>
+      simp_all
+
+/-
+Open obligations:
+1. Replace descriptor-level signatures with operational/observational signatures.
+2. Define each layer's transition relation and interface conditions.
+3. Prove whether proposed merges preserve all required observations/transitions.
+4. Prove minimality only after fixing the allowed signature language and
+   equivalence relation. Nodup of descriptors is not a minimality proof.
+-/
+
+end Orion003
