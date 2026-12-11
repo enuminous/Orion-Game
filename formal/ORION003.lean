@@ -14,19 +14,19 @@ namespace Orion003
 inductive Geometry
   | crpPointWithShell | vesicaPiscis | hourglass313 | tetrahedron
   | octahedron | icosahedron | filterTetrahedron64 | dodecahedron
-  | cube | merkaba | hourglass515 | torus | asymptoticShell
+  | cube | merkaba | hourglass1551 | torus | asymptoticShell
   deriving DecidableEq, Repr
 
 inductive Medium
   | liquidCrystalLight | gas | liquidFluctuation | equator
-  | toroidalFlow | boundary
+  | solidMatrix | southernReturn | toroidalFlow | boundary
   deriving DecidableEq, Repr
 
 inductive Function
   | emptyMirror | rawOrganics | compactedOrganics | recycledByproducts
   | recycledPartialProducts | blueprint | filterDecision | product
   | partialProductsReturn | byproductsReturn | compost
-  | boundaryTurn | asymptoticContainment
+  | boundaryTurn | asymptoticContainment | rawOrganicsReturn
   deriving DecidableEq, Repr
 
 structure Signature where
@@ -43,11 +43,11 @@ def layerSignatures : List Signature :=
   , ⟨.octahedron, .liquidFluctuation, .recycledPartialProducts⟩
   , ⟨.icosahedron, .liquidFluctuation, .blueprint⟩
   , ⟨.filterTetrahedron64, .equator, .filterDecision⟩
-  , ⟨.dodecahedron, .liquidFluctuation, .product⟩
-  , ⟨.cube, .liquidFluctuation, .partialProductsReturn⟩
-  , ⟨.merkaba, .liquidFluctuation, .byproductsReturn⟩
-  , ⟨.hourglass515, .gas, .compost⟩
-  , ⟨.torus, .toroidalFlow, .boundaryTurn⟩
+  , ⟨.dodecahedron, .solidMatrix, .product⟩
+  , ⟨.cube, .solidMatrix, .partialProductsReturn⟩
+  , ⟨.merkaba, .solidMatrix, .byproductsReturn⟩
+  , ⟨.hourglass1551, .southernReturn, .compost⟩
+  , ⟨.torus, .southernReturn, .rawOrganicsReturn⟩
   , ⟨.asymptoticShell, .boundary, .asymptoticContainment⟩
   ]
 
