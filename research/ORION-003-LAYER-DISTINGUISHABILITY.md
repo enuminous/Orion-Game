@@ -67,7 +67,7 @@ Legend:
 The source specifies different proportions and different material roles:
 
 - Layer 2: 3:1:3; compacted organics / grown form.
-- Layer 10: 15:5:1; compost.
+- Layer 10: 1551; Phase / return-side; compost.
 
 The ratio labels are numerically different, and the stated functions differ. This separates their documented descriptors. To establish operational non-equivalence, define the hourglass profile function and the material-state transition maps. A ratio label alone does not establish distinct dynamics.
 
