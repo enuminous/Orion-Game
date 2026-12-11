@@ -26,11 +26,11 @@ This commit addresses (1), records evidence needed for (2), and does **not** cla
 | 4 | Octahedron / conical diamond | octahedral / diamond form | Space / fluctuation (liquid) | recycled partial products; north + south + center first toroidal field |
 | 5 | Icosahedron | icosahedral form | Space / fluctuation (liquid) | blueprint / node-first face |
 | 6 | 64-node tetrahedron / Filter | central self-mirror equatorial layer | equator | avatar and intent; choice point; flow splits toward Product or Compost |
-| 7 | Dodecahedron | dodecahedral form | Phase (return-side designation) | Product; mirror/dual of Layer 5 |
-| 8 | Cube | cubic form | Phase / return-side | partial products |
-| 9 | Merkaba | integrated duality | Phase / return-side | byproduct return |
-| 10 | 5:1:5 hourglass | two lobes and narrow waist | Phase / return-side | compost; mirror of Layer 2 |
-| 11 | Toroidal flow | toroidal field / flow around boundary | Phase / return-side | turn/containment and return circulation |
+| 7 | Dodecahedron | dodecahedral form | Time / Matrix (solid) | Product; mirror/dual of Layer 5 |
+| 8 | Cube | cubic form | Time / Matrix (solid) | partial products |
+| 9 | Merkaba | integrated duality | Time / Matrix (solid) | useful byproducts |
+| 10 | 15:5:1 hourglass | two lobes and narrow waist | Phase / return-side | compost; mirror of Layer 2 |
+| 11 | Toroidal field | toroidal recycling field | Southern return | raw organics / recycling center; mirror of Layer 1 |
 | 12 | Asymptotic shell | expanded outer shell | boundary | hard outer wall; flow cannot cross |
 
 **Source caution:** the source's material-cycle descriptions and geometry/medium descriptions are not always expressed at the same level of precision. The table preserves the blueprint's terminology; it does not silently normalize those descriptions into established physics.
@@ -67,7 +67,7 @@ Legend:
 The source specifies different proportions and different material roles:
 
 - Layer 2: 3:1:3; compacted organics / grown form.
-- Layer 10: 5:1:5; compost.
+- Layer 10: 15:5:1; compost.
 
 The ratio labels are numerically different, and the stated functions differ. This separates their documented descriptors. To establish operational non-equivalence, define the hourglass profile function and the material-state transition maps. A ratio label alone does not establish distinct dynamics.
 
