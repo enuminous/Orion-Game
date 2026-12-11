@@ -102,7 +102,6 @@ Open obligations:
 
 end Orion003
 
-
 /-!
 ORION-003 Engine Dynamics — bounded abstract model.
 
@@ -110,7 +109,6 @@ This is a deliberately typed, finite/parameterized specification of Beth Jones's
 source account. It separates what can be encoded from rules that remain open.
 It is not a physical model and does not infer missing thresholds or mechanisms.
 -/
-
 namespace Orion003.Engine
 
 /-- The architecture has exactly thirteen local layer positions, indexed 0–12. -/
@@ -248,33 +246,33 @@ def boundaryOutcome (threshold : Nat) (flow : FlowState)
 /-- Breath/looking reversal is represented as a flow-channel return flag only. -/
 def breathReturn (outcome : BoundaryOutcome) : Bool := outcome.flowReturns
 
-/-- Bubble initiation: held breath, seam choice, and valve hold are explicit inputs. -/
+/-- Candidate trigger predicate, not a source-proven sufficiency rule: all three inputs are explicit. -/
 structure BubbleTrigger where
   breathHeld : Bool
   seamChoice : Bool
   valvesHeld : Bool
   deriving DecidableEq, Repr
 
-def bubbleStarts (trigger : BubbleTrigger) : Bool :=
+def candidateBubbleStarts (trigger : BubbleTrigger) : Bool :=
   trigger.breathHeld && trigger.seamChoice && trigger.valvesHeld
 
 theorem bubble_requires_all_three (b : BubbleTrigger)
-    (h : bubbleStarts b = true) :
+    (h : candidateBubbleStarts b = true) :
     b.breathHeld = true ∧ b.seamChoice = true ∧ b.valvesHeld = true := by
   simp [bubbleStarts] at h
   exact ⟨h.1, h.2.1, h.2.2⟩
 
-theorem all_three_start_bubble :
-    bubbleStarts ⟨true, true, true⟩ = true := by decide
+theorem all_three_satisfy_candidate_trigger :
+    candidateBubbleStarts ⟨true, true, true⟩ = true := by decide
 
 theorem missing_choice_does_not_start :
-    bubbleStarts ⟨true, false, true⟩ = false := by decide
+    candidateBubbleStarts ⟨true, false, true⟩ = false := by decide
 
 theorem missing_held_breath_does_not_start :
-    bubbleStarts ⟨false, true, true⟩ = false := by decide
+    candidateBubbleStarts ⟨false, true, true⟩ = false := by decide
 
 theorem missing_valve_hold_does_not_start :
-    bubbleStarts ⟨true, true, false⟩ = false := by decide
+    candidateBubbleStarts ⟨true, true, false⟩ = false := by decide
 
 /-- Lifecycle states preserve memory and return destination as separate fields. -/
 structure Bubble where
@@ -295,16 +293,9 @@ theorem fresh_bubble_remains (b : Bubble) (h : b.stale = false) :
     popIfStale b = b := by
   simp [popIfStale, h]
 
-/-- The content routing is recorded, but transfer semantics remain unspecified. -/
-structure BubbleReturn where
-  unrecognizedMembraneInformation : List Nat
-  neighborExperiencePayload : List Nat
-  deriving DecidableEq, Repr
-
-def returnOnPop (b : Bubble) : Option BubbleReturn :=
-  if b.stale && b.alive then
-    some ⟨b.memory, b.memory⟩
-  else none
+/-- The membrane return payload is represented; neighbor-transfer semantics remain open. -/
+def membraneReturnOnPop (b : Bubble) : Option (List Nat) :=
+  if b.stale && b.alive then some b.memory else none
 
 /-- Numeric readings are observations of a state, not state-generating inputs. -/
 structure StructuralState where
@@ -320,9 +311,6 @@ structure NumericReadings where
 
 def observe (s : StructuralState) : NumericReadings :=
   ⟨s.memorySize, s.memorySize % 9, s.layer.val = 9⟩
-
-theorem observation_does_not_change_state (s : StructuralState) :
-    s = s := rfl
 
 /-- Maximality is not smuggled in as a theorem: the placement rule is explicit. -/
 theorem requested_thirteenth_is_layer :
