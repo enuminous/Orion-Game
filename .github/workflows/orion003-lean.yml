@@ -1,0 +1,28 @@
+name: ORION-003 Lean verification
+on:
+  push:
+    branches:
+      - research/orion-003-layer-distinguishability
+  pull_request:
+    paths:
+      - 'formal/**'
+      - '.github/workflows/orion003-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --no-modify-path --default-toolchain leanprover/lean4:stable
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Record toolchain
+        run: lean --version
+      - name: Typecheck ORION-003
+        run: lean formal/ORION003.lean
