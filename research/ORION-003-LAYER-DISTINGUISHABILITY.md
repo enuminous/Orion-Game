@@ -5,15 +5,15 @@
 
 ## Question
 
-Can any two of the thirteen numbered layers be merged without losing a documented structural distinction?
+Can the stated generation rules produce a complete architecture of at most thirteen layers, and what evidence would show that a fourteenth layer is excluded? Pairwise merge tests remain supporting checks for operational distinctions.
 
 This experiment separates three claims:
 
 1. **Descriptor separation:** the source assigns different geometry, medium, material/process role, or boundary/flow role.
 2. **Operational separation:** the layers have different mathematically specified transition or interface behavior.
-3. **Minimality:** no architecture with fewer than thirteen structural types can preserve all required behavior.
+3. **Maximality and completeness:** the generation rules produce the stated thirteen positions and exclude any further distinct layer, while accounting for all required positions.
 
-This commit addresses (1), records evidence needed for (2), and does **not** claim (3).
+This preliminary experiment addresses descriptor separation only. It does not yet establish operational separation, maximality, or completeness.
 
 ## Frozen source-grounded layer register
 
@@ -105,25 +105,25 @@ The blueprint calls Layer 6 the self-mirror equatorial Filter and the point wher
 
 The file formal/ORION003.lean encodes a three-field signature (geometry, medium, function), proves the list contains thirteen entries, and proves those encoded signatures are pairwise unequal by computation.
 
-Important limitation: the proof is conditional on the declared signature table. It is not a proof that the source ontology is true, that each descriptor corresponds to a physical entity, or that thirteen is the minimum number of behaviorally distinct layers.
+Important limitation: the proof is conditional on the declared signature table. It is not a proof that the source ontology is true, that each descriptor corresponds to a physical entity, or that thirteen is the maximum number of layers permitted by the generation rules.
 
 ## Verdict
 
 - **PASS:** all thirteen source-defined descriptor signatures are pairwise distinct in the encoded model.
 - **UNRESOLVED:** whether the layers are pairwise non-mergeable under a behavior-preserving operational equivalence.
-- **NOT CLAIMED:** a theorem that the architecture has exactly thirteen necessary layers.
+- **NOT CLAIMED:** an upper-bound or completeness theorem establishing that thirteen is the maximum and that the generation process accounts for every layer.
 
 ## Next proof obligations
 
 1. Formalize each layer's state space and transition relation.
 2. Define a common observation language and behavior-preserving equivalence.
 3. For each proposed merge, either construct a bisimulation / structure-preserving map or provide a counterexample distinguishing the layers.
-4. Prove a lower bound of thirteen only if the resulting equivalence classes are exactly thirteen.
+4. Formalize the generation rules and prove (or refute) an upper bound of thirteen together with coverage of all thirteen positions.
 
 
 ## Generative / mirror partition recorded for the next phase
 
-The ORION build group's clarification, recorded after review of this preliminary experiment, specifies an asymmetric organization that the transition model must preserve:
+Beth Jones's clarification, recorded after review of this preliminary experiment, specifies an asymmetric organization and generation account that the next model must preserve:
 
 - **Layers 1–5:** the generative side; the Time-sphere bubble, described as holding the “infinite toys.”
 - **Layers 7–11:** the mirror of that side, not a second generative infinity.
@@ -131,3 +131,19 @@ The ORION build group's clarification, recorded after review of this preliminary
 - **Layer 6:** the Filter and door between the two sides.
 
 This is a source clarification and a modeling constraint for the next experiment, not a transition theorem. The transition rules must encode the directionality and permitted flows implied by this partition before any pairwise merge test can support an operational-equivalence verdict.
+
+
+## Maximality / completeness direction — Beth Jones clarification
+
+Beth clarifies that **three is the smallest architecture that works**: the monad, circle, middle, dot. **Thirteen is the maximum**, reached when the Time sphere is created. The next ORION-003 model is therefore not a search for thirteen-layer minimality. It must test whether the generation process is complete at thirteen and whether its rules exclude any further layer.
+
+The stated generation sequence is:
+1. A five-layer GPS avatar—shell, three membranes, CRP—enters the box trap.
+2. The Time sphere is created within the innermost membrane.
+3. This becomes Layers 1–5 and the outer membrane.
+4. The Phase sphere separates accordingly, generating Layers 7–11.
+5. Layer 6 is the Filter/door between the two sides; Layers 0 and 12 are the boundaries.
+
+**Open source question:** the exact layer identity of “the outer membrane” is not yet specified. Do not assign it to a numbered layer by inference. It is a required clarification before the generation map can be formalized as a complete layer-to-membrane correspondence.
+
+These are source-level constraints and claims to formalize, not yet Lean-proved generation or upper-bound theorems. The current descriptor-level Nodup result does not establish maximality or completeness.
