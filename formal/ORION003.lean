@@ -19,7 +19,7 @@ inductive Geometry
 
 inductive Medium
   | liquidCrystalLight | gas | liquidFluctuation | equator
-  | solidMatrix | southernReturn | toroidalFlow | boundary
+  | solidMatrix | phaseReturnSide | southernReturn | toroidalFlow | boundary
   deriving DecidableEq, Repr
 
 inductive Function
@@ -46,7 +46,7 @@ def layerSignatures : List Signature :=
   , ⟨.dodecahedron, .solidMatrix, .product⟩
   , ⟨.cube, .solidMatrix, .partialProductsReturn⟩
   , ⟨.merkaba, .solidMatrix, .byproductsReturn⟩
-  , ⟨.hourglass1551, .southernReturn, .compost⟩
+  , ⟨.hourglass1551, .phaseReturnSide, .compost⟩
   , ⟨.torus, .southernReturn, .rawOrganicsReturn⟩
   , ⟨.asymptoticShell, .boundary, .asymptoticContainment⟩
   ]
@@ -86,6 +86,12 @@ theorem signature_separates (a b : Signature) (h : a ≠ b) :
         exact hg
 
 /-
+Source-structure constraint recorded for the next phase (not yet formalized as transitions):
+- Layers 1–5 form the generative Time-sphere side.
+- Layers 7–11 form its mirror, not a second generative infinity.
+- Layers 0 and 12 are boundaries.
+- Layer 6 is the Filter/door between the sides.
+
 Open obligations:
 1. Replace descriptor-level signatures with operational/observational signatures.
 2. Define each layer's transition relation and interface conditions.
