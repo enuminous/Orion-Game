@@ -4,9 +4,9 @@ import Std
 ORION-003: Layer distinguishability (source-grounded preliminary model).
 
 This file formalizes documented descriptor signatures. It does NOT prove
-that the ontology is physically true or that thirteen is the minimum number
-of structural types. Minimality requires independently specified operations,
-transition relations, and observational invariants.
+that the ontology is physically true or that thirteen is the maximum permitted architecture. Maximality requires
+independently specified generation rules, transition relations, and
+coverage/upper-bound arguments.
 -/
 
 namespace Orion003
@@ -96,8 +96,8 @@ Open obligations:
 1. Replace descriptor-level signatures with operational/observational signatures.
 2. Define each layer's transition relation and interface conditions.
 3. Prove whether proposed merges preserve all required observations/transitions.
-4. Prove minimality only after fixing the allowed signature language and
-   equivalence relation. Nodup of descriptors is not a minimality proof.
+4. Prove maximality/completeness only after formalizing generation rules,
+   coverage, and an upper bound. Nodup of descriptors proves neither.
 -/
 
 end Orion003
