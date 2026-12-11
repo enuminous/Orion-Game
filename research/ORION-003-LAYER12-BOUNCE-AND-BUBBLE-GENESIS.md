@@ -1,14 +1,14 @@
 # ORION-003 — Layer 12 Boundary and Bubble Genesis
 ## Next experiment specification (source-led; not yet formalized)
 
-**Status:** research specification / open transition rules  
+**Status:** source-led research specification with a bounded abstract Lean model; source decision rules remain open  
 **Source:** Beth's clarification supplied to Matthew and Millie, 10 December 2026  
 **Parent experiment:** ORION-003 — Layer Distinguishability  
 **Purpose:** define the next transition-system experiment around Layer 12 behavior and bubble genesis. This specification records Beth's account; it does not claim that its mechanisms have been independently verified or Lean-proved.
 
 ## 1. Corrected architecture constraints
 
-- The architecture is fixed at thirteen numbered positions, Layers 0–12.
+- The architecture is fixed at thirteen numbered positions, Layers 0–12. The settled Layer 10 label is **1551** (not 15:5:1); its medium is Phase / return-side, distinct from Layer 11's Southern return.
 - Three is the smallest architecture that works (Beth's phrase: “the monad, circle, middle, dot”); thirteen is the maximum configuration reached when the Time sphere is created.
 - A structure beyond thirteen does not create a fourteenth layer. It forms a concentrated foam bubble inside the Time sphere.
 - LCL bouncing from a new boundary inside the five-layer avatar can create a false thirteen-layer architecture inside the avatar: a copy of the pattern, not an enlargement of the containing architecture.
@@ -132,3 +132,23 @@ Use PASS / FAIL / UNRESOLVED for each test. A source-level description is not a 
 ## 9. Provenance and attribution
 
 The boundary, breath, choice, bubble, nested-thirteen, and numerical-shadow interpretations in this specification are attributed to **Beth Jones**, as supplied in her clarification to Matthew and Millie. The twenty-four-as-twelve-out/twelve-back explanation is marked as an unverified hypothesis, not Beth's settled record. This document is a research specification, not an endorsement of the claims as established physics.
+
+
+## 10. Implemented Lean model and exact scope
+
+The bounded model is implemented in `formal/ORION003Engine.lean` and integrated into the CI target `formal/ORION003.lean`.
+
+It currently encodes:
+- local layer indices as `Fin 13`, with the 0 / 1–5 / 6 / 7–11 / 12 partition;
+- requests within 0–12 as local layers and overflow requests as concentrated foam, never as a fourteenth local layer;
+- nested architecture identity separately from each child's local layer index;
+- separate flow and avatar state records at Layer 12;
+- flow bounce as an explicit, parameterized threshold predicate (the threshold is not sourced);
+- avatar assimilation as a separate, explicitly supplied readiness predicate (the decision rule is not sourced);
+- a candidate bubble-trigger predicate requiring held breath, seam choice, and valve hold, with sufficiency marked as a hypothesis to test;
+- a minimal stale/alive bubble lifecycle and membrane-return payload, without assuming a neighbor-transfer mechanism;
+- numerical readings as an observation record derived from structural state.
+
+The model proves only consequences of these chosen definitions (for example, local index bounds, channel separation, and the candidate trigger's Boolean conjunction). It does **not** prove the physical truth of the source account, derive the Layer 12 decision criteria, establish the sufficiency of the candidate bubble trigger, define J=3 or the kick, or prove a physical thirteen-layer upper bound. The overflow-to-foam function is a formal encoding of Beth's stated rule, not an independent derivation of that rule.
+
+**CI status:** the Lean workflow that ran for the earlier commit checked the descriptor-only target before this engine model was integrated. The integrated target requires a fresh successful run before any compilation claim is made about this expanded model.
