@@ -60,6 +60,7 @@ theorem documented_signatures_pairwise_distinct :
     layerSignatures.Nodup := by
   decide
 
+/-- Unequal signatures differ in at least one recorded field. -/
 theorem signature_separates (a b : Signature) (h : a ≠ b) :
     a.geometry ≠ b.geometry ∨
     a.medium ≠ b.medium ∨
@@ -68,7 +69,21 @@ theorem signature_separates (a b : Signature) (h : a ≠ b) :
   | mk ag am af =>
     cases b with
     | mk bg bm bf =>
-      simp_all
+      by_cases hg : ag = bg
+      · by_cases hm : am = bm
+        · right
+          right
+          intro hf
+          apply h
+          cases hg
+          cases hm
+          cases hf
+          rfl
+        · right
+          left
+          exact hm
+      · left
+        exact hg
 
 /-
 Open obligations:
