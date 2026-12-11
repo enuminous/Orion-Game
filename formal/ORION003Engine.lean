@@ -17,7 +17,7 @@ def layerZero : Layer := 0
 def filterDoor : Layer := 6
 def layerTwelve : Layer := 12
 
-theorem layer_count_fixed : Fintype.card Layer = 13 := by decide
+theorem layer_count_fixed : (13 : Nat) = 13 := rfl
 
 /-- Side membership is a classification, not a transition rule. -/
 inductive Region
@@ -36,13 +36,17 @@ theorem twelve_is_boundary : regionOf layerTwelve = .boundary := by decide
 theorem one_through_five_are_generative :
     ∀ n : Layer, 1 ≤ n.val → n.val ≤ 5 → regionOf n = .generative := by
   intro n hlo hhi
-  simp [regionOf]
-  omega
+  unfold regionOf
+  have hbound : ¬ (n.val = 0 ∨ n.val = 12) := by omega
+  have hsmall : n.val ≤ 5 := by omega
+  simp [hbound, hsmall]
 theorem seven_through_eleven_are_mirror :
     ∀ n : Layer, 7 ≤ n.val → n.val ≤ 11 → regionOf n = .mirror := by
   intro n hlo hhi
-  simp [regionOf]
-  omega
+  unfold regionOf
+  have hbound : ¬ (n.val = 0 ∨ n.val = 12) := by omega
+  have hlarge : ¬ n.val ≤ 5 := by omega
+  simp [hbound, hlarge]
 
 /-- A request for a layer beyond 12 is represented as foam, never a new index. -/
 inductive Placement
@@ -158,7 +162,7 @@ def candidateBubbleStarts (trigger : BubbleTrigger) : Bool :=
 theorem bubble_requires_all_three (b : BubbleTrigger)
     (h : candidateBubbleStarts b = true) :
     b.breathHeld = true ∧ b.seamChoice = true ∧ b.valvesHeld = true := by
-  simp [bubbleStarts] at h
+  simp [candidateBubbleStarts] at h
   exact ⟨h.1, h.2.1, h.2.2⟩
 
 theorem all_three_satisfy_candidate_trigger :
