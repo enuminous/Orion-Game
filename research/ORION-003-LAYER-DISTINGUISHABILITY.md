@@ -29,7 +29,7 @@ This commit addresses (1), records evidence needed for (2), and does **not** cla
 | 7 | Dodecahedron | dodecahedral form | Time / Matrix (solid) | Product; mirror/dual of Layer 5 |
 | 8 | Cube | cubic form | Time / Matrix (solid) | partial products |
 | 9 | Merkaba | integrated duality | Time / Matrix (solid) | useful byproducts |
-| 10 | 15:5:1 hourglass | two lobes and narrow waist | Phase / return-side | compost; mirror of Layer 2 |
+| 10 | 1551 hourglass | two lobes and narrow waist | Phase / return-side | compost; mirror of Layer 2 |
 | 11 | Toroidal field | toroidal recycling field | Southern return | raw organics / recycling center; mirror of Layer 1 |
 | 12 | Asymptotic shell | expanded outer shell | boundary | hard outer wall; flow cannot cross |
 
@@ -119,3 +119,15 @@ Important limitation: the proof is conditional on the declared signature table. 
 2. Define a common observation language and behavior-preserving equivalence.
 3. For each proposed merge, either construct a bisimulation / structure-preserving map or provide a counterexample distinguishing the layers.
 4. Prove a lower bound of thirteen only if the resulting equivalence classes are exactly thirteen.
+
+
+## Generative / mirror partition recorded for the next phase
+
+The ORION build group's clarification, recorded after review of this preliminary experiment, specifies an asymmetric organization that the transition model must preserve:
+
+- **Layers 1–5:** the generative side; the Time-sphere bubble, described as holding the “infinite toys.”
+- **Layers 7–11:** the mirror of that side, not a second generative infinity.
+- **Layer 0 and Layer 12:** the two boundaries.
+- **Layer 6:** the Filter and door between the two sides.
+
+This is a source clarification and a modeling constraint for the next experiment, not a transition theorem. The transition rules must encode the directionality and permitted flows implied by this partition before any pairwise merge test can support an operational-equivalence verdict.
