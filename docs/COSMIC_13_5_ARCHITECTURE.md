@@ -62,3 +62,8 @@ Where a player-facing encyclopedia mentions astronomy, use independent scientifi
 Source: Beth Jones / TGS:ATE, supplied working theory dated 21 November 2026, including addenda and sync notes through 11 December 2026. This integration is a faithful source crosswalk, not an independent verification of every cited astronomy or mathematics claim. No Lean theorem, physical simulation, observational dataset, or human-subject result is added by this document.
 
 The detailed Field Atlas explainer is maintained in [enuminous/Orion — 13–5 Cosmic Architecture](https://github.com/enuminous/Orion/blob/main/architecture.html).
+
+
+## Companion formalization
+
+The Neutron–Neuron Bridge is treated as a domain-neutral Structural Gatekeeper hypothesis, not a literal identity or established physical law. Its typed system model and the partial 13-layer/five-position interface are specified in [NEUTRON_NEURON_FORMALIZATION.md](NEUTRON_NEURON_FORMALIZATION.md), with the Lean vocabulary artifact at [formal/NeutronNeuronBridge.lean](../formal/NeutronNeuronBridge.lean). The bridge adds no playable mechanics.
