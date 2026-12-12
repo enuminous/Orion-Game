@@ -73,3 +73,13 @@ The sandbox is introductory only. The separate platform progression remains Engi
 ## Full upstream archive — 5 December 2026
 
 The complete [pinned ORION source repository](https://github.com/enuminous/The-ORION-Project/tree/c1aff5a4b0d7c676a90a66da75cadc4c0ddebf2e) is now the reference corpus for the game (4,180 tracked files; 135 Lean files; 150 indexed technical paths). [Source lock](archive/source-lock.json) · [integration crosswalk and limitations](docs/FULL_ARCHIVE_INTEGRATION.md). The Guide links directly to selected source files, the UIAR earpiece demonstrates translation rules, and unsuccessful KRION practices raise persistent assistance automatically. No platform destination is opened, original Lean proof replay is not claimed, and individual content review is partial. Latest December rulings take precedence.
+
+
+## 13–5 cosmic architecture reference
+
+Beth Jones / TGS:ATE's *Black Holes, Stars, Dark Matter and Dark Energy* is integrated as an attributed architecture reference. The crosswalk preserves the source's established / interpretive / speculative distinctions and does not change the approved sandbox route or activate new mechanics. See [13–5 integration and game boundaries](docs/COSMIC_13_5_ARCHITECTURE.md) and the [interactive Field Atlas view](https://github.com/enuminous/Orion/blob/integration/cosmic-13-5-architecture/architecture.html).
+
+
+## Neutron–Neuron Bridge formalization
+
+The companion Structural Gatekeeper model is now documented with typed definitions, a partial 13–5 interface, and two falsifiable research protocols. See [formalization and test plan](docs/NEUTRON_NEURON_FORMALIZATION.md) and [Lean specification](formal/NeutronNeuronBridge.lean). The mapping remains a Tier B proposal, not a proved physical identity.
