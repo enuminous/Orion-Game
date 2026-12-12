@@ -78,3 +78,8 @@ The complete [pinned ORION source repository](https://github.com/enuminous/The-O
 ## 13–5 cosmic architecture reference
 
 Beth Jones / TGS:ATE's *Black Holes, Stars, Dark Matter and Dark Energy* is integrated as an attributed architecture reference. The crosswalk preserves the source's established / interpretive / speculative distinctions and does not change the approved sandbox route or activate new mechanics. See [13–5 integration and game boundaries](docs/COSMIC_13_5_ARCHITECTURE.md) and the [interactive Field Atlas view](https://github.com/enuminous/Orion/blob/integration/cosmic-13-5-architecture/architecture.html).
+
+
+## Neutron–Neuron Bridge formalization
+
+The companion Structural Gatekeeper model is now documented with typed definitions, a partial 13–5 interface, and two falsifiable research protocols. See [formalization and test plan](docs/NEUTRON_NEURON_FORMALIZATION.md) and [Lean specification](formal/NeutronNeuronBridge.lean). The mapping remains a Tier B proposal, not a proved physical identity.
