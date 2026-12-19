@@ -76,3 +76,8 @@ The sandbox is introductory only. The separate platform progression remains Engi
 ## Full upstream archive — 5 December 2026
 
 The complete [pinned ORION source repository](https://github.com/enuminous/The-ORION-Project/tree/c1aff5a4b0d7c676a90a66da75cadc4c0ddebf2e) is now the reference corpus for the game (4,180 tracked files; 135 Lean files; 150 indexed technical paths). [Source lock](archive/source-lock.json) · [integration crosswalk and limitations](docs/FULL_ARCHIVE_INTEGRATION.md). The Guide links directly to selected source files, the UIAR earpiece demonstrates translation rules, and unsuccessful KRION practices raise persistent assistance automatically. No platform destination is opened, original Lean proof replay is not claimed, and individual content review is partial. Latest December rulings take precedence.
+
+
+## Provenance-aware memory integration
+
+[ORION Memory Integration](docs/MEMORY_INTEGRATION.md) specifies a source-preserving memory layer for canonical rulings, recovered lore, design decisions, player-local records, and observable system events. It preserves player privacy and the authorized sandbox sequence; memory retrieval cannot change progression or create new canon. **Specification only:** no backend, cross-project sync, or gameplay change is claimed.
