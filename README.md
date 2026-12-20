@@ -81,3 +81,7 @@ The complete [pinned ORION source repository](https://github.com/enuminous/The-O
 ## Provenance-aware memory integration
 
 [ORION Memory Integration](docs/MEMORY_INTEGRATION.md) specifies a source-preserving memory layer for canonical rulings, recovered lore, design decisions, player-local records, and observable system events. It preserves player privacy and the authorized sandbox sequence; memory retrieval cannot change progression or create new canon. **Specification only:** no backend, cross-project sync, or gameplay change is claimed.
+
+
+## Row 298 architecture terminology
+[Directional breath convention and provenance](docs/ROW-298-DIRECTIONAL-BREATH-CONVENTION.md) records shell-ward inhale and CRP-ward exhale. This is a terminology/source synchronization only; it does not change the authorized sandbox sequence or add game mechanics.
